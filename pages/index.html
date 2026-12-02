@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>document.documentElement.classList.add('js');</script>
+    <title>Fly-Weekender: Visa-Aware Weekend Trip Finder</title>
+    <meta name="description" content="Find visa-free, visa-on-arrival, and eVisa weekend flight deals tailored to your passport and budget.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+        (function () {
+            var script = document.createElement("script");
+            script.async = 1;
+            script.setAttribute("data-cmp-ab", "2");
+            script.src = 'https://emrldtp.com/NjEwNTQ4.js?t=610548';
+            document.head.appendChild(script);
+        })();
+    </script>
+</head>
+<body class="min-h-screen bg-paper text-ink antialiased flex flex-col" x-data="flyWeekenderPages()" x-init="init()">
+    <header class="apple-nav">
+        <div class="app-container h-14 flex items-center justify-between gap-4">
+            <button type="button" @click="goHome()" aria-label="Fly-Weekender home" class="inline-flex items-center gap-2.5 text-ink bg-transparent border-0 p-0 cursor-pointer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-ink shrink-0">
+                    <circle cx="12" cy="12" r="9.5" />
+                    <path d="M12 2.5c2.6 2.5 4 5.8 4 9.5s-1.4 7-4 9.5c-2.6-2.5-4-5.8-4-9.5s1.4-7 4-9.5Z" />
+                    <path d="M3 12h18" />
+                </svg>
+                <span class="font-display text-base font-semibold tracking-tight whitespace-nowrap">Fly-Weekender</span>
+            </button>
+
+            <nav aria-label="Primary navigation" class="flex items-center gap-6">
+                <button type="button" @click="view = 'finder'" class="nav-link bg-transparent border-0 p-0 cursor-pointer" :class="view === 'finder' ? 'is-active' : ''">Finder</button>
+                <button type="button" @click="openTelemetry()" class="nav-link bg-transparent border-0 p-0 cursor-pointer" :class="view === 'telemetry' ? 'is-active' : ''">Telemetry</button>
+                <button type="button" @click="view = 'disclosure'" class="nav-link bg-transparent border-0 p-0 cursor-pointer" :class="view === 'disclosure' ? 'is-active' : ''">Disclosure</button>
+
+                <span role="status" class="hidden sm:inline-flex items-center rounded-pill bg-paper-3 px-3 py-1 text-xs font-medium text-ink-2 whitespace-nowrap">
+                    GitHub Pages Demo
+                </span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <!-- FINDER VIEW -->
+        <div x-show="view === 'finder'">
+            <section class="pt-10 pb-8 sm:pt-14 sm:pb-12">
+                <div class="app-container">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                        <div class="lg:col-span-7 min-w-0">
+                            <h1 class="text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.06] tracking-[-0.03em] font-semibold text-ink max-w-[19ch]">
+                                Find where your passport can fly this weekend.
+                            </h1>
+                            <p class="mt-4 text-base sm:text-lg leading-relaxed text-ink-2 max-w-[46ch]">
+                                Enter your passport, city, days, and budget, or edit filters.
+                            </p>
+
+                            <form @submit.prevent="runQuery()" class="mt-7 max-w-[760px]">
+                                <div class="spotlight-shell">
+                                    <div class="flex items-center flex-1 min-w-0">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-muted shrink-0 ml-2">
+                                            <circle cx="11" cy="11" r="7" />
+                                            <path d="m20 20-3.5-3.5" />
+                                        </svg>
+                                        <input
+                                            type="text"
+                                            x-model="query"
+                                            data-spotlight-input
+                                            aria-label="Describe your weekend trip"
+                                            placeholder="Dubai with an Indian passport, 3 days off, budget 1500 AED"
+                                            class="spotlight-input"
+                                        />
+                                        <span class="kbd-hint mr-2" aria-hidden="true">⌘K</span>
+                                    </div>
+                                    <button type="submit" class="btn-primary shrink-0">Find Trips</button>
+                                </div>
+                            </form>
+
+                            <div class="mt-4 flex flex-wrap items-center gap-2 max-w-[760px]">
+                                <template x-for="sample in sampleQueries" :key="sample">
+                                    <button type="button" @click="pickSample(sample)" class="btn-quiet text-left" x-text="sample"></button>
+                                </template>
+                            </div>
+
+                            <div class="mt-4 flex flex-wrap items-center gap-5">
+                                <button
+                                    type="button"
+                                    @click="showEditor = !showEditor"
+                                    class="text-xs font-medium text-accent hover:text-accent-hover underline underline-offset-4 whitespace-nowrap cursor-pointer bg-transparent border-0 p-0"
+                                >
+                                    <span x-text="showEditor ? 'Hide filters' : 'Manual filters'">Manual filters</span>
+                                </button>
+                                <a :href="renderDeployUrl" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-muted hover:text-ink underline underline-offset-4 whitespace-nowrap">
+                                    Deploy live Gemini backend on Render
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 min-w-0">
+                            <div class="globe-stage">
+                                <canvas
+                                    class="globe-canvas"
+                                    data-flight-globe
+                                    :data-origin="manual.originIata"
+                                    data-routes='[{"iata":"MCT","city":"Muscat","status":"visa_free"},{"iata":"TBS","city":"Tbilisi","status":"evisa"},{"iata":"MLE","city":"Male","status":"visa_on_arrival"},{"iata":"BKK","city":"Bangkok","status":"visa_free"},{"iata":"GYD","city":"Baku","status":"evisa"},{"iata":"EVN","city":"Yerevan","status":"visa_on_arrival"},{"iata":"ALA","city":"Almaty","status":"visa_free"},{"iata":"KUL","city":"Kuala Lumpur","status":"visa_free"},{"iata":"CMB","city":"Colombo","status":"visa_on_arrival"},{"iata":"SIN","city":"Singapore","status":"evisa"}]'
+                                    role="img"
+                                    aria-label="Interactive 3D globe showing weekend flight corridors"
+                                ></canvas>
+                                <div class="globe-hud">
+                                    <span class="rounded-pill bg-paper-2 border border-rule px-3 py-1 text-xs font-medium text-ink-2 tabular-nums">
+                                        <span class="mono-code text-ink" x-text="manual.originIata"></span>
+                                        <span data-globe-caption class="ml-1.5">Drag to orbit</span>
+                                    </span>
+                                    <button type="button" data-globe-toggle aria-pressed="true" class="globe-toggle">
+                                        <span data-globe-toggle-label>Pause globe</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="app-container">
+                <!-- Manual Filter Drawer -->
+                <div class="drawer-grid" :class="showEditor && 'is-open'" x-cloak>
+                    <div class="drawer-inner">
+                        <section aria-label="Deterministic search filters" class="bg-paper-2 rounded-card border border-rule p-6 mb-8">
+                            <div class="flex items-center justify-between gap-4 mb-5">
+                                <div>
+                                    <h2 class="text-base font-semibold text-ink">Deterministic search filters</h2>
+                                    <p class="text-xs text-muted mt-0.5">Adjust any parsed value directly without calling AI.</p>
+                                </div>
+                                <button type="button" @click="showEditor = false" class="btn-quiet">Close</button>
+                            </div>
+
+                            <form @submit.prevent="runManual()" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <div>
+                                    <label for="pg_origin" class="block text-xs font-medium text-ink-2 mb-1.5">Origin airport</label>
+                                    <select id="pg_origin" x-model="manual.originIata" class="field-control">
+                                        <template x-for="ap in popularOrigins" :key="ap.iata">
+                                            <option :value="ap.iata" x-text="`${ap.city} (${ap.iata})`"></option>
+                                        </template>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="pg_passport" class="block text-xs font-medium text-ink-2 mb-1.5">Passport</label>
+                                    <select id="pg_passport" x-model="manual.passportCountry" class="field-control">
+                                        <template x-for="[code, label] in Object.entries(passports)" :key="code">
+                                            <option :value="code" x-text="label"></option>
+                                        </template>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="pg_depart" class="block text-xs font-medium text-ink-2 mb-1.5">Departure date</label>
+                                    <input id="pg_depart" type="date" x-model="manual.departDate" class="field-control tabular-nums">
+                                </div>
+                                <div>
+                                    <label for="pg_days" class="block text-xs font-medium text-ink-2 mb-1.5">Trip days (1 to 30)</label>
+                                    <input id="pg_days" type="number" min="1" max="30" x-model.number="manual.tripDays" class="field-control tabular-nums">
+                                </div>
+                                <div>
+                                    <label for="pg_budget" class="block text-xs font-medium text-ink-2 mb-1.5">Max flight budget</label>
+                                    <input id="pg_budget" type="number" min="50" step="50" x-model.number="manual.budgetAmount" class="field-control tabular-nums">
+                                </div>
+                                <div>
+                                    <label for="pg_currency" class="block text-xs font-medium text-ink-2 mb-1.5">Currency</label>
+                                    <select id="pg_currency" x-model="manual.budgetCurrency" class="field-control">
+                                        <option value="AED">AED</option>
+                                        <option value="USD">USD</option>
+                                        <option value="INR">INR</option>
+                                        <option value="GBP">GBP</option>
+                                        <option value="EUR">EUR</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="pg_visa" class="block text-xs font-medium text-ink-2 mb-1.5">Visa preference</label>
+                                    <select id="pg_visa" x-model="manual.visaPreference" class="field-control">
+                                        <option value="any_eligible">Any Eligible (Visa-Free / VOA / eVisa)</option>
+                                        <option value="visa_free">Visa-Free Only</option>
+                                        <option value="visa_on_arrival">Visa on Arrival Only</option>
+                                        <option value="evisa">eVisa Only</option>
+                                    </select>
+                                </div>
+                                <div class="flex flex-col justify-between gap-2">
+                                    <div>
+                                        <label for="pg_pax" class="block text-xs font-medium text-ink-2 mb-1.5">Travelers</label>
+                                        <input id="pg_pax" type="number" min="1" max="9" x-model.number="manual.passengers" class="field-control tabular-nums">
+                                    </div>
+                                    <label class="inline-flex items-center gap-2 text-xs font-medium text-ink-2 cursor-pointer">
+                                        <input type="checkbox" x-model="manual.directOnly" class="rounded border-rule-2 text-accent">
+                                        <span>Non-stop flights only</span>
+                                    </label>
+                                </div>
+                                <div class="sm:col-span-2 lg:col-span-4 flex justify-end pt-2">
+                                    <button type="submit" class="btn-ink">Apply filters</button>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- RESULTS -->
+                <template x-if="result !== null">
+                    <div>
+                        <section aria-label="Active search filters" class="bg-paper-3 rounded-tray p-4 sm:p-5 mb-6">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap items-center gap-2 text-xs">
+                                    <span class="font-semibold text-ink-2 mr-1">Active filters</span>
+                                    <span class="rounded-pill bg-paper-2 px-3 py-1 font-medium text-ink" x-text="`From: ${result.intent.originIata}`"></span>
+                                    <span class="rounded-pill bg-paper-2 px-3 py-1 font-medium text-ink" x-text="`Passport: ${result.intent.passportCountry}`"></span>
+                                    <span class="rounded-pill bg-paper-2 px-3 py-1 font-medium text-ink tabular-nums" x-text="`${result.intent.departDate} to ${result.intent.returnDate} (${result.intent.tripDays}d)`"></span>
+                                    <span class="rounded-pill bg-paper-2 px-3 py-1 font-medium text-ink tabular-nums" x-text="`Budget: ${Number(result.intent.budgetAmount).toLocaleString()} ${result.intent.budgetCurrency}`"></span>
+                                    <span class="rounded-pill bg-info-tint px-3 py-1 font-medium text-info" x-text="`Visa: ${result.intent.visaPreference.replaceAll('_', ' ')}`"></span>
+                                    <span class="rounded-pill bg-paper-2 px-3 py-1 font-medium text-ink" x-text="`Direct: ${result.intent.directOnly ? 'Yes' : 'No'}`"></span>
+                                    <span class="rounded-pill bg-paper-2 px-3 py-1 font-medium text-ink tabular-nums" x-text="`${result.intent.passengers} ${result.intent.passengers === 1 ? 'Traveler' : 'Travelers'}`"></span>
+                                </div>
+                                <button type="button" @click="showEditor = !showEditor" class="btn-quiet bg-paper-2 shrink-0">Edit filters</button>
+                            </div>
+                            <dl class="mt-3.5 pt-3 border-t border-rule flex flex-wrap items-center gap-x-6 gap-y-1.5 text-xs text-muted">
+                                <div class="flex items-center gap-1.5"><dt>Parser</dt><dd class="font-medium text-ink-2" x-text="result.intent.parserUsed"></dd></div>
+                                <div class="flex items-center gap-1.5"><dt>Provider</dt><dd class="font-medium text-ink-2" x-text="result.providerUsed"></dd></div>
+                                <div class="flex items-center gap-1.5"><dt>Latency</dt><dd class="font-medium text-ink-2 tabular-nums" x-text="`${result.latencyMs} ms`"></dd></div>
+                                <div class="flex items-center gap-1.5"><dt>Eligible destinations</dt><dd class="font-medium text-ink-2 tabular-nums" x-text="result.eligibleCount"></dd></div>
+                            </dl>
+                        </section>
+
+                        <div class="mb-5 rounded-control bg-warning-tint px-5 py-3.5 text-xs sm:text-sm text-warning">
+                            <strong class="font-semibold">Static GitHub Pages Mode:</strong> Running offline deterministic passport checks and sample fares in your browser.
+                            <a :href="renderDeployUrl" target="_blank" rel="noopener noreferrer" class="underline font-semibold ml-1">Launch live Gemini &amp; Travelpayouts backend on Render</a>.
+                        </div>
+
+                        <template x-if="result.targetCheck">
+                            <div class="mb-8">
+                                <section class="rounded-card bg-paper-2 border border-rule p-6">
+                                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                                        <div :class="result.targetCheck.offer ? 'md:col-span-8' : 'md:col-span-12'" class="space-y-2.5 min-w-0">
+                                            <div class="flex flex-wrap items-center gap-2.5">
+                                                <span class="inline-flex items-center rounded-pill px-3 py-1 text-xs font-semibold" :class="targetBadgeClass(result.targetCheck)" x-text="statusLabel(result.targetCheck.status)"></span>
+                                                <span class="text-xs font-medium text-muted" x-text="`Passport: ${result.intent.passportCountry}`"></span>
+                                            </div>
+                                            <h2 class="text-lg sm:text-xl font-semibold text-ink leading-snug" x-text="targetHeadline(result.targetCheck, result.intent.passportCountry)"></h2>
+                                            <p class="text-sm text-ink-2 leading-relaxed max-w-[65ch]" x-text="result.targetCheck.notes || 'Visa rules not yet curated for this country. Verify with the destination embassy or IATA Timatic.'"></p>
+                                            <div class="flex flex-wrap items-center gap-4 pt-1 text-xs text-muted" x-show="result.targetCheck.verifiedAt || result.targetCheck.sourceUrl">
+                                                <span x-text="`Verified ${result.targetCheck.verifiedAt || 'N/A'}`"></span>
+                                                <template x-if="result.targetCheck.sourceUrl">
+                                                    <a :href="result.targetCheck.sourceUrl" target="_blank" rel="noopener noreferrer" class="text-ink-2 underline underline-offset-4 hover:text-ink">Official visa source</a>
+                                                </template>
+                                            </div>
+                                        </div>
+
+                                        <template x-if="result.targetCheck.offer">
+                                            <div class="md:col-span-4 md:border-l md:border-rule md:pl-6 space-y-2 min-w-0">
+                                                <p class="text-xs font-medium text-muted">
+                                                    Indicative flight to <span x-text="result.targetCheck.offer.destinationCity"></span>
+                                                    <span class="mono-code" x-text="`(${result.targetCheck.offer.destinationIata})`"></span>
+                                                </p>
+                                                <p class="text-2xl font-semibold text-ink tabular-nums">
+                                                    <span x-text="Number(result.targetCheck.offer.price).toLocaleString()"></span>
+                                                    <span class="text-sm font-medium text-muted" x-text="result.targetCheck.offer.currency"></span>
+                                                </p>
+                                                <p class="text-xs text-ink-2" x-text="`${result.targetCheck.offer.airline}, ${result.targetCheck.offer.transfers === 0 ? 'Non-stop' : result.targetCheck.offer.transfers + ' stop'}`"></p>
+                                                <div class="pt-2">
+                                                    <a :href="result.targetCheck.links.flight" @click="trackClick(result.targetCheck.offer, 'flight', 'aviasales')" target="_blank" rel="noopener noreferrer" class="btn-ink w-full" x-text="`Check ${result.targetCheck.countryName} flights`"></a>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </section>
+                                <h3 x-show="!result.targetCheck.eligible && result.recommendations.length > 0" class="text-base font-semibold text-ink mt-6">
+                                    Visa-Free, VOA &amp; eVisa Alternatives You Can Book Right Now
+                                </h3>
+                            </div>
+                        </template>
+
+                        <template x-if="result.recommendations.length > 0">
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                                <template x-for="(rec, idx) in result.recommendations" :key="rec.offer.destinationIata">
+                                    <article
+                                        class="boarding-pass flex flex-col justify-between p-6"
+                                        :data-globe-focus="rec.offer.destinationIata"
+                                        data-reveal
+                                        :style="`--i: ${idx}`"
+                                    >
+                                        <div>
+                                            <div class="flex items-center justify-between gap-2">
+                                                <div class="flex items-center gap-2 text-xs mono-code text-ink-2">
+                                                    <span x-text="rec.offer.originIata"></span>
+                                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-muted">
+                                                        <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
+                                                    </svg>
+                                                    <span class="text-ink" x-text="rec.offer.destinationIata"></span>
+                                                </div>
+                                                <span class="inline-flex items-center rounded-pill px-2.5 py-1 text-xs font-semibold" :class="visaBadgeClass(rec.visaRule.status)" x-text="statusLabel(rec.visaRule.status)"></span>
+                                            </div>
+
+                                            <div class="mt-3">
+                                                <h3 class="text-xl font-semibold text-ink leading-tight">
+                                                    <span x-text="rec.offer.destinationCity"></span>
+                                                    <span class="mono-code text-sm font-medium text-muted ml-1" x-text="`(${rec.offer.destinationIata})`"></span>
+                                                </h3>
+                                                <div class="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+                                                    <span x-text="rec.offer.destinationCountry"></span>
+                                                    <span class="tabular-nums" x-show="rec.visaRule.maxStay" x-text="`Up to ${rec.visaRule.maxStay} days`"></span>
+                                                </div>
+                                            </div>
+
+                                            <div class="pass-divider my-4"></div>
+
+                                            <div class="flex items-baseline justify-between gap-3">
+                                                <div>
+                                                    <p class="text-2xl font-semibold text-ink tabular-nums">
+                                                        <span x-text="Number(rec.offer.price).toLocaleString()"></span>
+                                                        <span class="text-sm font-medium text-muted" x-text="rec.offer.currency"></span>
+                                                    </p>
+                                                    <p class="text-xs text-muted tabular-nums mt-0.5" x-text="`Round-trip for ${result.intent.passengers} ${result.intent.passengers === 1 ? 'traveler' : 'travelers'}`"></p>
+                                                </div>
+                                                <span class="rounded-pill px-2.5 py-1 text-xs font-semibold whitespace-nowrap" :class="rec.fitsBudget ? 'bg-success-tint text-success' : 'bg-error-tint text-error'" x-text="rec.fitsBudget ? 'Within Budget' : 'Over Budget'"></span>
+                                            </div>
+
+                                            <dl class="mt-4 pt-3 border-t border-rule grid grid-cols-3 gap-2 text-xs">
+                                                <div class="min-w-0">
+                                                    <dt class="text-muted">Carrier</dt>
+                                                    <dd class="font-medium text-ink truncate mt-0.5" x-text="rec.offer.airline"></dd>
+                                                </div>
+                                                <div>
+                                                    <dt class="text-muted">Routing</dt>
+                                                    <dd class="font-medium text-ink mt-0.5" x-text="rec.offer.transfers === 0 ? 'Non-stop' : `${rec.offer.transfers} stop`"></dd>
+                                                </div>
+                                                <div>
+                                                    <dt class="text-muted">Flight time</dt>
+                                                    <dd class="font-medium text-ink tabular-nums mt-0.5" x-text="`${rec.offer.hours}h ${rec.offer.mins}m`"></dd>
+                                                </div>
+                                            </dl>
+
+                                            <p class="mt-3 text-xs text-ink-2 leading-relaxed" x-text="rec.visaRule.notes"></p>
+                                            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+                                                <span x-text="`Verified ${rec.visaRule.verifiedAt}`"></span>
+                                                <a :href="rec.visaRule.sourceUrl" target="_blank" rel="noopener noreferrer" class="text-ink-2 underline underline-offset-4 hover:text-ink">Official source</a>
+                                            </div>
+                                        </div>
+
+                                        <div class="mt-5 pt-4 border-t border-rule space-y-2">
+                                            <a :href="rec.links.flight" @click="trackClick(rec.offer, 'flight', 'aviasales')" target="_blank" rel="noopener noreferrer" class="btn-ink w-full">Check flight deal</a>
+                                            <div class="grid grid-cols-3 gap-2">
+                                                <a :href="rec.links.hotel" @click="trackClick(rec.offer, 'hotel', 'hotellook')" target="_blank" rel="noopener noreferrer" class="btn-quiet">Hotels</a>
+                                                <a :href="rec.links.esim" @click="trackClick(rec.offer, 'esim', 'airalo')" target="_blank" rel="noopener noreferrer" class="btn-quiet">eSIM</a>
+                                                <a :href="rec.links.activity" @click="trackClick(rec.offer, 'activity', 'viator')" target="_blank" rel="noopener noreferrer" class="btn-quiet">Tours</a>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </template>
+                            </div>
+                        </template>
+
+                        <template x-if="result.recommendations.length === 0">
+                            <div class="bg-paper-2 rounded-card border border-rule p-8 text-center">
+                                <h3 class="text-base font-semibold text-ink">No matching flights found for those exact filters</h3>
+                                <p class="mt-1.5 text-sm text-muted max-w-[48ch] mx-auto">Try switching Visa Preference to Any Eligible or unchecking Non-stop flights only.</p>
+                                <button type="button" @click="showEditor = true" class="btn-ink mt-5">Adjust filters</button>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- LANDING BELOW HERO -->
+                <template x-if="result === null">
+                    <div>
+                        <section class="mt-8 pt-12 border-t border-rule" data-scroll-item>
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                                <div class="lg:col-span-5 sticky-pane">
+                                    <h2 class="text-[clamp(1.5rem,2.5vw,2rem)] leading-tight tracking-[-0.025em] font-semibold text-ink">Popular weekend routes</h2>
+                                    <p class="mt-3 text-sm sm:text-base text-ink-2 max-w-[38ch]">
+                                        Open curated visa-free, visa-on-arrival, and eVisa weekend corridors by departure hub and passport with zero AI latency.
+                                    </p>
+                                </div>
+                                <div class="lg:col-span-7 border-t border-rule">
+                                    <template x-for="item in popularRoutes" :key="`${item.origin}-${item.passport}`">
+                                        <button
+                                            type="button"
+                                            @click="runPreset(item.origin, item.passport)"
+                                            :data-globe-focus="item.origin"
+                                            class="route-row w-full text-left bg-transparent border-x-0 border-t-0 cursor-pointer"
+                                        >
+                                            <span class="text-sm font-medium text-ink" x-text="item.originLabel"></span>
+                                            <span class="text-xs text-muted" x-text="item.passportLabel"></span>
+                                        </button>
+                                    </template>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section aria-label="How Fly-Weekender works" class="mt-14 pt-10 border-t border-rule" data-scroll-item>
+                            <dl class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                <div>
+                                    <dt class="text-base font-semibold text-ink">Deterministic visa rules</dt>
+                                    <dd class="mt-2 text-sm text-ink-2 leading-relaxed">AI never invents visa policies. Every destination passes through curated passport tables with official embassy links and verification dates.</dd>
+                                </div>
+                                <div>
+                                    <dt class="text-base font-semibold text-ink">Editable search filters</dt>
+                                    <dd class="mt-2 text-sm text-ink-2 leading-relaxed">Every extracted origin, passport, travel window, and budget renders as a visible filter chip you can adjust directly.</dd>
+                                </div>
+                                <div>
+                                    <dt class="text-base font-semibold text-ink">Full live backend ready</dt>
+                                    <dd class="mt-2 text-sm text-ink-2 leading-relaxed">This static build runs on GitHub Pages with 39 airports and 86 visa rules; deploy the Laravel container on Render for live Gemini and Travelpayouts APIs.</dd>
+                                </div>
+                            </dl>
+                        </section>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- TELEMETRY VIEW -->
+        <div x-show="view === 'telemetry'" x-cloak>
+            <div class="app-container py-10">
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+                    <div>
+                        <h1 class="text-[clamp(1.75rem,3vw,2.35rem)] leading-tight tracking-[-0.025em] font-semibold text-ink">Observability &amp; Attribution Telemetry</h1>
+                        <p class="mt-2 text-sm sm:text-base text-ink-2">Browser session search logs, latency, and outbound Travelpayouts clicks.</p>
+                    </div>
+                    <button type="button" @click="view = 'finder'" class="btn-quiet self-start sm:self-auto">Back to finder</button>
+                </div>
+
+                <dl class="stat-ledger mb-8">
+                    <div class="stat-cell">
+                        <dt class="text-xs font-medium text-muted">Total searches</dt>
+                        <dd class="mt-1 text-3xl font-semibold text-ink tabular-nums" x-text="telemetry.totalSearches"></dd>
+                    </div>
+                    <div class="stat-cell">
+                        <dt class="text-xs font-medium text-muted">Average latency</dt>
+                        <dd class="mt-1 text-3xl font-semibold text-ink tabular-nums" x-text="`${telemetry.avgLatency} ms`"></dd>
+                    </div>
+                    <div class="stat-cell">
+                        <dt class="text-xs font-medium text-muted">With offers</dt>
+                        <dd class="mt-1 text-3xl font-semibold text-ink tabular-nums" x-text="telemetry.searchesWithResults"></dd>
+                    </div>
+                    <div class="stat-cell">
+                        <dt class="text-xs font-medium text-muted">Outbound clicks</dt>
+                        <dd class="mt-1 text-3xl font-semibold text-ink tabular-nums" x-text="telemetry.totalClicks"></dd>
+                    </div>
+                </dl>
+
+                <section class="mb-12">
+                    <h2 class="text-lg font-semibold text-ink mb-3">Recent searches (latest 15)</h2>
+                    <div class="overflow-x-auto border-t border-rule">
+                        <table class="apple-table">
+                            <thead><tr><th>ID</th><th>Query</th><th>Parser</th><th>Results</th><th>Latency</th></tr></thead>
+                            <tbody>
+                                <template x-if="telemetry.recentSearches.length === 0">
+                                    <tr><td colspan="5" class="py-8 text-center text-muted">No searches logged in this browser yet. Run a search on Finder.</td></tr>
+                                </template>
+                                <template x-for="log in telemetry.recentSearches" :key="log.id">
+                                    <tr>
+                                        <td class="mono-code text-xs text-muted tabular-nums" x-text="`#${log.id}`"></td>
+                                        <td class="text-ink max-w-md truncate" x-text="log.rawQuery"></td>
+                                        <td class="font-medium text-ink-2" x-text="log.parserUsed"></td>
+                                        <td class="text-ink tabular-nums" x-text="log.resultsCount"></td>
+                                        <td class="text-ink tabular-nums" x-text="`${log.latencyMs} ms`"></td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- DISCLOSURE VIEW -->
+        <div x-show="view === 'disclosure'" x-cloak>
+            <div class="app-container py-12 sm:py-16">
+                <article class="max-w-[65ch] mx-auto">
+                    <header class="pb-8 border-b border-rule">
+                        <h1 class="text-[clamp(1.75rem,3vw,2.5rem)] leading-tight tracking-[-0.025em] font-semibold text-ink">Privacy Policy, Terms of Use &amp; Affiliate Disclosure</h1>
+                        <p class="mt-3 text-base text-ink-2">Transparency and safety commitments for Fly-Weekender.</p>
+                    </header>
+                    <section class="py-7 border-b border-rule space-y-2.5">
+                        <h2 class="text-lg font-semibold text-ink">Affiliate Disclosure</h2>
+                        <p class="text-base text-ink-2 leading-relaxed">Fly-Weekender participates in travel affiliate programs (including Travelpayouts, Aviasales, Hotellook, Airalo, and Viator). When you click an outbound deal link and complete a booking, we may earn a commission at no extra cost to you. Outbound links are generated deterministically with partner tracking IDs.</p>
+                    </section>
+                    <section class="py-7 border-b border-rule space-y-2.5">
+                        <h2 class="text-lg font-semibold text-ink">Visa Accuracy Disclaimer</h2>
+                        <p class="text-base text-ink-2 leading-relaxed">Visa eligibility labels (Visa-Free, Visa on Arrival, eVisa) come from a curated database with official source links and verification dates, not AI generation. Entry rules can change without notice based on residency permits, transit airports, or passport validity. Always verify requirements with the destination’s official embassy or airline prior to travel.</p>
+                    </section>
+                    <section class="py-7 border-b border-rule space-y-2.5">
+                        <h2 class="text-lg font-semibold text-ink">Terms of Use</h2>
+                        <p class="text-base text-ink-2 leading-relaxed">Fly-Weekender is an informational metasearch tool. All flight bookings, hotel reservations, eSIM purchases, and tour tickets are fulfilled directly on third-party partner websites under their respective terms, pricing, and refund policies.</p>
+                    </section>
+                    <div class="pt-8">
+                        <button type="button" @click="view = 'finder'" class="btn-quiet">Back to trip finder</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-rule mt-16">
+        <div class="app-container py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted">
+            <p class="max-w-[65ch]">
+                <strong class="font-semibold text-ink-2">Visa notice:</strong> Visa rules change frequently. Always verify entry requirements with the destination embassy or IATA Timatic before booking.
+            </p>
+            <div class="shrink-0 flex items-center gap-5">
+                <a :href="renderDeployUrl" target="_blank" rel="noopener noreferrer" class="text-ink-2 underline underline-offset-4 hover:text-ink whitespace-nowrap">Deploy live Laravel backend</a>
+                <button type="button" @click="view = 'disclosure'" class="text-ink-2 underline underline-offset-4 hover:text-ink whitespace-nowrap bg-transparent border-0 p-0 cursor-pointer">Disclosure</button>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/main.js"></script>
+</body>
+</html>

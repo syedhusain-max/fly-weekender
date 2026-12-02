@@ -1,37 +1,13 @@
-export function initAppleMotion() {
+export function bindInteractiveCards() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(pointer: fine)').matches;
 
-    // 1. Frosted nav scroll elevation
-    const nav = document.querySelector('.apple-nav');
-    if (nav) {
-        const updateNav = () => {
-            nav.classList.toggle('is-scrolled', window.scrollY > 8);
-        };
-        updateNav();
-        window.addEventListener('scroll', updateNav, { passive: true });
-    }
-
-    // 2. Spotlight Cmd+K / '/' shortcut
-    const spotlightInput = document.querySelector('[data-spotlight-input]');
-    if (spotlightInput) {
-        window.addEventListener('keydown', (event) => {
-            const activeTag = document.activeElement?.tagName?.toLowerCase();
-            const isEditingField = activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select';
-
-            if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-                event.preventDefault();
-                spotlightInput.focus();
-                spotlightInput.select?.();
-            } else if (event.key === '/' && !isEditingField && !event.metaKey && !event.ctrlKey) {
-                event.preventDefault();
-                spotlightInput.focus();
-            }
-        });
-    }
-
-    // 3. Tactile 3D Wallet boarding-pass tilt + globe focus sync
+    // Tactile 3D Wallet boarding-pass tilt + globe focus sync
     document.querySelectorAll('.boarding-pass').forEach((card) => {
+        if (card.dataset.tiltBound === '1') {
+            return;
+        }
+        card.dataset.tiltBound = '1';
         const focusIata = card.dataset.globeFocus || '';
 
         const emitGlobeFocus = () => {
@@ -69,20 +45,22 @@ export function initAppleMotion() {
 
     // Also focus globe when hovering/focusing popular route rows
     document.querySelectorAll('[data-globe-focus]').forEach((el) => {
-        if (el.classList.contains('boarding-pass')) {
+        if (el.classList.contains('boarding-pass') || el.dataset.focusBound === '1') {
             return;
         }
-        const iata = el.dataset.globeFocus || '';
+        el.dataset.focusBound = '1';
         el.addEventListener('mouseenter', () => {
+            const iata = el.dataset.globeFocus || '';
             window.dispatchEvent(new CustomEvent('globe:focus', { detail: { iata } }));
         });
         el.addEventListener('focusin', () => {
+            const iata = el.dataset.globeFocus || '';
             window.dispatchEvent(new CustomEvent('globe:focus', { detail: { iata } }));
         });
     });
 
-    // 4. IntersectionObserver fallback for staggered card reveals
-    const revealEls = document.querySelectorAll('[data-reveal]');
+    // IntersectionObserver fallback for staggered card reveals
+    const revealEls = document.querySelectorAll('[data-reveal]:not(.is-in)');
     if (revealEls.length > 0) {
         if (reducedMotion || typeof IntersectionObserver === 'undefined') {
             revealEls.forEach((el) => el.classList.add('is-in'));
@@ -101,6 +79,41 @@ export function initAppleMotion() {
             revealEls.forEach((el) => io.observe(el));
         }
     }
+}
+
+export function initAppleMotion() {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Frosted nav scroll elevation
+    const nav = document.querySelector('.apple-nav');
+    if (nav) {
+        const updateNav = () => {
+            nav.classList.toggle('is-scrolled', window.scrollY > 8);
+        };
+        updateNav();
+        window.addEventListener('scroll', updateNav, { passive: true });
+    }
+
+    // 2. Spotlight Cmd+K / '/' shortcut
+    const spotlightInput = document.querySelector('[data-spotlight-input]');
+    if (spotlightInput) {
+        window.addEventListener('keydown', (event) => {
+            const activeTag = document.activeElement?.tagName?.toLowerCase();
+            const isEditingField = activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select';
+
+            if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+                event.preventDefault();
+                spotlightInput.focus();
+                spotlightInput.select?.();
+            } else if (event.key === '/' && !isEditingField && !event.metaKey && !event.ctrlKey) {
+                event.preventDefault();
+                spotlightInput.focus();
+            }
+        });
+    }
+
+    // 3. Boarding pass 3D tilt, route focus, and scroll reveals
+    bindInteractiveCards();
 
     // 5. Telemetry KPI number tick (real DB numbers only)
     document.querySelectorAll('[data-count-up]').forEach((el) => {
@@ -129,3 +142,4 @@ export function initAppleMotion() {
         requestAnimationFrame(step);
     });
 }
+

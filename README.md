@@ -1,8 +1,13 @@
 # Fly-Weekender
 
-**Visa-Aware Weekend Trip Finder** built with **Laravel 13**, **Tailwind CSS v4**, **Alpine.js**, **Google Gemini (`gemini-3.5-flash-lite`)**, and **Travelpayouts**.
+**Visa-Aware Weekend Trip Finder** built with **Laravel 13**, **Tailwind CSS v4**, **Alpine.js**, **Three.js**, **Google Gemini (`gemini-3.5-flash-lite`)**, and **Travelpayouts**.
 
 > **Architecture Principle (AI FDE Playbook):** AI translates messy natural-language travel requests into a strict JSON schema; deterministic Laravel code owns airport IATA validation, curated SQL visa eligibility rules, live flight lookup, short-TTL caching, signed affiliate URLs, rate limits, and click-to-outcome telemetry.
+
+## Live Demo & 1-Click Deploy
+- **Interactive GitHub Pages Demo:** <https://syedhusain-max.github.io/fly-weekender/> (Apple Cupertino UI + interactive Three.js 3D flight globe + all 39 airports & 86 visa rules + Travelpayouts links, running client-side with zero secrets)
+- **1-Click Deploy Full Live Backend (Render):** <https://render.com/deploy?repo=https://github.com/syedhusain-max/fly-weekender>
+  - After clicking **Deploy to Render**, set your secret env vars from `.env`: `APP_KEY` (run `php artisan key:generate --show`), `APP_URL`, `GEMINI_API_KEY`, `TRAVELPAYOUTS_API_TOKEN`, `TRAVELPAYOUTS_MARKER`, and `TRAVELPAYOUTS_DRIVE_SCRIPT_URL`.
 
 ---
 

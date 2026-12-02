@@ -24,3 +24,4 @@ Defined in `resources/css/tokens.css` using OKLCH (`hue: 250`):
 3. Recessed trays: `--color-paper-3` (`oklch(93.6% 0.007 250)`, no border)
 4. Elevated cards/passes: `--color-paper-2` (`oklch(99.2% 0.003 250)` + `1px` `--color-rule`)
 5. Primary CTA (1 filled accent per page): `--color-accent` (`oklch(53.5% 0.205 255)`) with `--color-accent-ink`
+
