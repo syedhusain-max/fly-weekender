@@ -1,0 +1,185 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Airport;
+use App\Models\VisaRule;
+use Illuminate\Database\Seeder;
+
+class TravelReferenceSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $airports = [
+            // Popular Origins
+            ['iata' => 'DXB', 'city' => 'Dubai', 'country_code' => 'AE', 'country_name' => 'United Arab Emirates', 'name' => 'Dubai International Airport', 'is_popular_origin' => true],
+            ['iata' => 'AUH', 'city' => 'Abu Dhabi', 'country_code' => 'AE', 'country_name' => 'United Arab Emirates', 'name' => 'Zayed International Airport', 'is_popular_origin' => true],
+            ['iata' => 'SHJ', 'city' => 'Sharjah', 'country_code' => 'AE', 'country_name' => 'United Arab Emirates', 'name' => 'Sharjah International Airport', 'is_popular_origin' => true],
+            ['iata' => 'DOH', 'city' => 'Doha', 'country_code' => 'QA', 'country_name' => 'Qatar', 'name' => 'Hamad International Airport', 'is_popular_origin' => true],
+            ['iata' => 'RUH', 'city' => 'Riyadh', 'country_code' => 'SA', 'country_name' => 'Saudi Arabia', 'name' => 'King Khalid International Airport', 'is_popular_origin' => true],
+            ['iata' => 'JED', 'city' => 'Jeddah', 'country_code' => 'SA', 'country_name' => 'Saudi Arabia', 'name' => 'King Abdulaziz International Airport', 'is_popular_origin' => true],
+            ['iata' => 'BOM', 'city' => 'Mumbai', 'country_code' => 'IN', 'country_name' => 'India', 'name' => 'Chhatrapati Shivaji Maharaj International Airport', 'is_popular_origin' => true],
+            ['iata' => 'DEL', 'city' => 'Delhi', 'country_code' => 'IN', 'country_name' => 'India', 'name' => 'Indira Gandhi International Airport', 'is_popular_origin' => true],
+            ['iata' => 'LHR', 'city' => 'London', 'country_code' => 'GB', 'country_name' => 'United Kingdom', 'name' => 'London Heathrow Airport', 'is_popular_origin' => true],
+            ['iata' => 'SIN', 'city' => 'Singapore', 'country_code' => 'SG', 'country_name' => 'Singapore', 'name' => 'Singapore Changi Airport', 'is_popular_origin' => true],
+
+            // Popular Weekend & Short-Haul Destinations
+            ['iata' => 'TBS', 'city' => 'Tbilisi', 'country_code' => 'GE', 'country_name' => 'Georgia', 'name' => 'Tbilisi International Airport', 'is_popular_origin' => false],
+            ['iata' => 'EVN', 'city' => 'Yerevan', 'country_code' => 'AM', 'country_name' => 'Armenia', 'name' => 'Zvartnots International Airport', 'is_popular_origin' => false],
+            ['iata' => 'ALA', 'city' => 'Almaty', 'country_code' => 'KZ', 'country_name' => 'Kazakhstan', 'name' => 'Almaty International Airport', 'is_popular_origin' => false],
+            ['iata' => 'MCT', 'city' => 'Muscat', 'country_code' => 'OM', 'country_name' => 'Oman', 'name' => 'Muscat International Airport', 'is_popular_origin' => false],
+            ['iata' => 'BKK', 'city' => 'Bangkok', 'country_code' => 'TH', 'country_name' => 'Thailand', 'name' => 'Suvarnabhumi Airport', 'is_popular_origin' => false],
+            ['iata' => 'CMB', 'city' => 'Colombo', 'country_code' => 'LK', 'country_name' => 'Sri Lanka', 'name' => 'Bandaranaike International Airport', 'is_popular_origin' => false],
+            ['iata' => 'MLE', 'city' => 'Male', 'country_code' => 'MV', 'country_name' => 'Maldives', 'name' => 'Velana International Airport', 'is_popular_origin' => false],
+            ['iata' => 'KUL', 'city' => 'Kuala Lumpur', 'country_code' => 'MY', 'country_name' => 'Malaysia', 'name' => 'Kuala Lumpur International Airport', 'is_popular_origin' => false],
+            ['iata' => 'IST', 'city' => 'Istanbul', 'country_code' => 'TR', 'country_name' => 'Turkey', 'name' => 'Istanbul Airport', 'is_popular_origin' => false],
+            ['iata' => 'AMM', 'city' => 'Amman', 'country_code' => 'JO', 'country_name' => 'Jordan', 'name' => 'Queen Alia International Airport', 'is_popular_origin' => false],
+            ['iata' => 'DPS', 'city' => 'Bali', 'country_code' => 'ID', 'country_name' => 'Indonesia', 'name' => 'Ngurah Rai International Airport', 'is_popular_origin' => false],
+            ['iata' => 'BAH', 'city' => 'Manama', 'country_code' => 'BH', 'country_name' => 'Bahrain', 'name' => 'Bahrain International Airport', 'is_popular_origin' => false],
+            ['iata' => 'CAI', 'city' => 'Cairo', 'country_code' => 'EG', 'country_name' => 'Egypt', 'name' => 'Cairo International Airport', 'is_popular_origin' => false],
+            ['iata' => 'LCA', 'city' => 'Larnaca', 'country_code' => 'CY', 'country_name' => 'Cyprus', 'name' => 'Larnaca International Airport', 'is_popular_origin' => false],
+            ['iata' => 'TIA', 'city' => 'Tirana', 'country_code' => 'AL', 'country_name' => 'Albania', 'name' => 'Tirana International Airport', 'is_popular_origin' => false],
+            ['iata' => 'BEG', 'city' => 'Belgrade', 'country_code' => 'RS', 'country_name' => 'Serbia', 'name' => 'Belgrade Nikola Tesla Airport', 'is_popular_origin' => false],
+            ['iata' => 'PRG', 'city' => 'Prague', 'country_code' => 'CZ', 'country_name' => 'Czechia', 'name' => 'Vaclav Havel Airport Prague', 'is_popular_origin' => false],
+            ['iata' => 'LON', 'city' => 'London (All Airports)', 'country_code' => 'GB', 'country_name' => 'United Kingdom', 'name' => 'London Metropolitan Area', 'is_popular_origin' => false],
+            ['iata' => 'CDG', 'city' => 'Paris', 'country_code' => 'FR', 'country_name' => 'France', 'name' => 'Charles de Gaulle Airport', 'is_popular_origin' => false],
+            ['iata' => 'SYD', 'city' => 'Sydney', 'country_code' => 'AU', 'country_name' => 'Australia', 'name' => 'Sydney Kingsford Smith Airport', 'is_popular_origin' => false],
+            ['iata' => 'MEL', 'city' => 'Melbourne', 'country_code' => 'AU', 'country_name' => 'Australia', 'name' => 'Melbourne Airport', 'is_popular_origin' => false],
+            ['iata' => 'NRT', 'city' => 'Tokyo', 'country_code' => 'JP', 'country_name' => 'Japan', 'name' => 'Narita International Airport', 'is_popular_origin' => false],
+            ['iata' => 'JFK', 'city' => 'New York', 'country_code' => 'US', 'country_name' => 'United States', 'name' => 'John F. Kennedy International Airport', 'is_popular_origin' => false],
+            ['iata' => 'ZRH', 'city' => 'Zurich', 'country_code' => 'CH', 'country_name' => 'Switzerland', 'name' => 'Zurich Airport', 'is_popular_origin' => false],
+            ['iata' => 'FCO', 'city' => 'Rome', 'country_code' => 'IT', 'country_name' => 'Italy', 'name' => 'Leonardo da Vinci-Fiumicino Airport', 'is_popular_origin' => false],
+            ['iata' => 'BCN', 'city' => 'Barcelona', 'country_code' => 'ES', 'country_name' => 'Spain', 'name' => 'Josep Tarradellas Barcelona-El Prat Airport', 'is_popular_origin' => false],
+            ['iata' => 'GYD', 'city' => 'Baku', 'country_code' => 'AZ', 'country_name' => 'Azerbaijan', 'name' => 'Heydar Aliyev International Airport', 'is_popular_origin' => false],
+            ['iata' => 'TAS', 'city' => 'Tashkent', 'country_code' => 'UZ', 'country_name' => 'Uzbekistan', 'name' => 'Islam Karimov Tashkent International Airport', 'is_popular_origin' => false],
+            ['iata' => 'SGN', 'city' => 'Ho Chi Minh City', 'country_code' => 'VN', 'country_name' => 'Vietnam', 'name' => 'Tan Son Nhat International Airport', 'is_popular_origin' => false],
+        ];
+
+        foreach ($airports as $airport) {
+            Airport::query()->updateOrCreate(
+                ['iata' => $airport['iata']],
+                $airport
+            );
+        }
+
+        $verifiedAt = '2026-11-15';
+
+        $rules = [
+            // Indian Passport (IN)
+            ['IN', 'TH', 'BKK', 'visa_free', 60, 'Visa-free entry under tourist exemption; confirm return ticket & funds.', 'https://www.thaievisa.go.th/'],
+            ['IN', 'MY', 'KUL', 'visa_free', 30, 'Visa-free entry; complete MDAC online before arrival.', 'https://imigresen-online.imi.gov.my/mdac/main'],
+            ['IN', 'MV', 'MLE', 'visa_on_arrival', 30, 'Free 30-day visa on arrival with hotel booking & IMUGA form.', 'https://immigration.gov.mv/'],
+            ['IN', 'KZ', 'ALA', 'visa_free', 14, 'Visa-free up to 14 days per stay.', 'https://www.gov.kz/memleket/entities/mfa'],
+            ['IN', 'ID', 'DPS', 'visa_on_arrival', 30, 'Visa on arrival (~500,000 IDR) or e-VOA online.', 'https://molina.imigrasi.go.id/'],
+            ['IN', 'LK', 'CMB', 'evisa', 30, 'Online ETA required before departure.', 'https://eta.gov.lk/'],
+            ['IN', 'OM', 'MCT', 'evisa', 14, 'GCC residents often eligible for simplified eVisa/VOA; verify residency terms.', 'https://evisa.rop.gov.om/'],
+            ['IN', 'GE', 'TBS', 'evisa', 30, 'Georgia eVisa required unless holding valid UAE/US/UK/Schengen visa or residence.', 'https://www.evisa.gov.ge/'],
+            ['IN', 'AM', 'EVN', 'evisa', 21, 'Armenia eVisa online or VOA for eligible GCC/US/EU residence holders.', 'https://evisa.mfa.am/'],
+            ['IN', 'JO', 'AMM', 'visa_on_arrival', 30, 'VOA available at Queen Alia Airport; Jordan Pass waives fee for 3+ nights.', 'https://international.visitjordan.com/'],
+            ['IN', 'BH', 'BAH', 'evisa', 14, 'eVisa online or VOA for eligible GCC residents.', 'https://www.evisa.gov.bh/'],
+            ['IN', 'TR', 'IST', 'visa_required', 30, 'Sticker visa required (eVisa only if holding valid US/UK/Schengen/IE visa).', 'https://www.evisa.gov.tr/'],
+            ['IN', 'FR', 'CDG', 'visa_required', 90, 'Schengen Type-C visa required before travel.', 'https://france-visas.gouv.fr/'],
+            ['IN', 'GB', 'LHR', 'visa_required', 180, 'UK Standard Visitor Visa required prior to travel.', 'https://www.gov.uk/standard-visitor'],
+            ['IN', 'CZ', 'PRG', 'visa_required', 90, 'Schengen visa required prior to travel.', 'https://mzv.gov.cz/'],
+            ['IN', 'AU', 'SYD', 'visa_required', 90, 'Visitor Visa (Subclass 600) required online before travel; processing typically takes 2-4 weeks.', 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600'],
+            ['IN', 'AZ', 'GYD', 'evisa', 30, 'ASAN eVisa online (~3 business days standard or urgent 3h processing).', 'https://evisa.gov.az/en/'],
+            ['IN', 'UZ', 'TAS', 'evisa', 30, 'Uzbekistan eVisa required online prior to departure.', 'https://e-visa.gov.uz/'],
+            ['IN', 'VN', 'SGN', 'evisa', 90, 'Vietnam eVisa online valid up to 90 days.', 'https://evisa.gov.vn/'],
+            ['IN', 'JP', 'NRT', 'visa_required', 90, 'Japan tourist eVisa/sticker visa required via embassy/VFS before travel.', 'https://www.mofa.go.jp/j_info/visit/visa/'],
+            ['IN', 'US', 'JFK', 'visa_required', 180, 'US B1/B2 Visitor Visa required prior to travel.', 'https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html'],
+            ['IN', 'CH', 'ZRH', 'visa_required', 90, 'Schengen visa required prior to travel.', 'https://www.sem.admin.ch/sem/en/home.html'],
+            ['IN', 'IT', 'FCO', 'visa_required', 90, 'Schengen visa required prior to travel.', 'https://vistoperitalia.esteri.it/'],
+            ['IN', 'ES', 'BCN', 'visa_required', 90, 'Schengen visa required prior to travel.', 'https://www.exteriores.gob.es/'],
+
+            // Pakistani Passport (PK)
+            ['PK', 'MV', 'MLE', 'visa_on_arrival', 30, '30-day visa on arrival with confirmed hotel & return flight.', 'https://immigration.gov.mv/'],
+            ['PK', 'QA', 'DOH', 'visa_on_arrival', 30, 'VOA with confirmed Discover Qatar hotel booking & return ticket.', 'https://visitqatar.com/'],
+            ['PK', 'LK', 'CMB', 'evisa', 30, 'Online ETA required prior to arrival.', 'https://eta.gov.lk/'],
+            ['PK', 'TH', 'BKK', 'evisa', 60, 'Thailand eVisa required before departure.', 'https://www.thaievisa.go.th/'],
+            ['PK', 'MY', 'KUL', 'evisa', 30, 'Malaysia eVisa + MDAC arrival card required.', 'https://malaysiavisa.imi.gov.my/'],
+            ['PK', 'BH', 'BAH', 'evisa', 14, 'eVisa available online; check GCC residency exemptions.', 'https://www.evisa.gov.bh/'],
+            ['PK', 'OM', 'MCT', 'evisa', 14, 'Oman eVisa required; GCC residents have expedited categories.', 'https://evisa.rop.gov.om/'],
+            ['PK', 'AZ', 'GYD', 'evisa', 30, 'Azerbaijan ASAN eVisa online prior to travel.', 'https://evisa.gov.az/en/'],
+            ['PK', 'UZ', 'TAS', 'evisa', 30, 'Uzbekistan eVisa online.', 'https://e-visa.gov.uz/'],
+            ['PK', 'VN', 'SGN', 'evisa', 90, 'Vietnam eVisa online.', 'https://evisa.gov.vn/'],
+            ['PK', 'AU', 'SYD', 'visa_required', 90, 'Australia Visitor Visa (Subclass 600) required prior to travel.', 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600'],
+            ['PK', 'JP', 'NRT', 'visa_required', 90, 'Japan tourist visa required prior to travel.', 'https://www.mofa.go.jp/j_info/visit/visa/'],
+            ['PK', 'US', 'JFK', 'visa_required', 180, 'US B1/B2 Visitor Visa required prior to travel.', 'https://travel.state.gov/'],
+            ['PK', 'GE', 'TBS', 'visa_required', 30, 'Advance visa required unless holding qualifying residence permit.', 'https://www.geoconsul.gov.ge/'],
+            ['PK', 'FR', 'CDG', 'visa_required', 90, 'Schengen visa required.', 'https://france-visas.gouv.fr/'],
+
+            // Philippine Passport (PH)
+            ['PH', 'TH', 'BKK', 'visa_free', 60, 'Visa-free tourist entry.', 'https://www.thaievisa.go.th/'],
+            ['PH', 'MY', 'KUL', 'visa_free', 30, 'Visa-free up to 30 days; complete MDAC online.', 'https://imigresen-online.imi.gov.my/mdac/main'],
+            ['PH', 'ID', 'DPS', 'visa_free', 30, 'ASEAN visa-free entry up to 30 days.', 'https://www.imigrasi.go.id/'],
+            ['PH', 'SG', 'SIN', 'visa_free', 30, 'Visa-free entry; submit SG Arrival Card 3 days prior.', 'https://www.ica.gov.sg/'],
+            ['PH', 'VN', 'SGN', 'visa_free', 21, 'ASEAN visa-free entry up to 21 days.', 'https://evisa.gov.vn/'],
+            ['PH', 'MV', 'MLE', 'visa_on_arrival', 30, 'Free 30-day VOA with IMUGA declaration.', 'https://immigration.gov.mv/'],
+            ['PH', 'AM', 'EVN', 'evisa', 21, 'Armenia eVisa online prior to travel.', 'https://evisa.mfa.am/'],
+            ['PH', 'OM', 'MCT', 'evisa', 14, 'eVisa required; check GCC resident eligibility.', 'https://evisa.rop.gov.om/'],
+            ['PH', 'AZ', 'GYD', 'visa_required', 30, 'Embassy visa or qualifying UAE residence VOA rules apply.', 'https://evisa.gov.az/en/'],
+            ['PH', 'AU', 'SYD', 'visa_required', 90, 'Australia Visitor Visa (Subclass 600) required prior to travel.', 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600'],
+            ['PH', 'JP', 'NRT', 'visa_required', 90, 'Japan tourist visa required prior to travel.', 'https://www.mofa.go.jp/j_info/visit/visa/'],
+            ['PH', 'FR', 'CDG', 'visa_required', 90, 'Schengen visa required.', 'https://france-visas.gouv.fr/'],
+
+            // UAE Passport (AE)
+            ['AE', 'GE', 'TBS', 'visa_free', 365, 'Visa-free entry up to 1 year.', 'https://www.geoconsul.gov.ge/'],
+            ['AE', 'AM', 'EVN', 'visa_free', 180, 'Visa-free entry up to 180 days.', 'https://www.mfa.am/'],
+            ['AE', 'TH', 'BKK', 'visa_free', 60, 'Visa-free entry.', 'https://www.thaievisa.go.th/'],
+            ['AE', 'MY', 'KUL', 'visa_free', 90, 'Visa-free entry up to 90 days; complete MDAC.', 'https://imigresen-online.imi.gov.my/mdac/main'],
+            ['AE', 'TR', 'IST', 'visa_free', 90, 'Visa-free up to 90 days within 180-day period.', 'https://www.mfa.gov.tr/'],
+            ['AE', 'FR', 'CDG', 'visa_free', 90, 'Schengen visa-free up to 90 days (verify ETIAS start date).', 'https://travel-europe.europa.eu/'],
+            ['AE', 'CZ', 'PRG', 'visa_free', 90, 'Schengen visa-free up to 90 days.', 'https://travel-europe.europa.eu/'],
+            ['AE', 'CH', 'ZRH', 'visa_free', 90, 'Schengen visa-free up to 90 days.', 'https://www.sem.admin.ch/'],
+            ['AE', 'IT', 'FCO', 'visa_free', 90, 'Schengen visa-free up to 90 days.', 'https://vistoperitalia.esteri.it/'],
+            ['AE', 'ES', 'BCN', 'visa_free', 90, 'Schengen visa-free up to 90 days.', 'https://www.exteriores.gob.es/'],
+            ['AE', 'AZ', 'GYD', 'visa_free', 90, 'Visa-free entry up to 90 days.', 'https://mfa.gov.az/'],
+            ['AE', 'UZ', 'TAS', 'visa_free', 30, 'Visa-free entry up to 30 days.', 'https://e-visa.gov.uz/'],
+            ['AE', 'JP', 'NRT', 'visa_free', 30, 'Visa-free up to 30 days for UAE e-passport holders.', 'https://www.mofa.go.jp/j_info/visit/visa/'],
+            ['AE', 'GB', 'LHR', 'evisa', 180, 'UK Electronic Travel Authorisation (ETA) required online.', 'https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta'],
+            ['AE', 'AU', 'SYD', 'visa_required', 90, 'Visitor Visa (Subclass 600) required online before travel.', 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600'],
+            ['AE', 'MV', 'MLE', 'visa_on_arrival', 30, 'Free 30-day VOA.', 'https://immigration.gov.mv/'],
+
+            // UK Passport (GB)
+            ['GB', 'GE', 'TBS', 'visa_free', 365, 'Visa-free up to 1 year.', 'https://www.geoconsul.gov.ge/'],
+            ['GB', 'AM', 'EVN', 'visa_free', 180, 'Visa-free up to 180 days.', 'https://www.mfa.am/'],
+            ['GB', 'TH', 'BKK', 'visa_free', 60, 'Visa-free entry.', 'https://www.thaievisa.go.th/'],
+            ['GB', 'TR', 'IST', 'visa_free', 90, 'Visa-free up to 90 days in 180.', 'https://www.mfa.gov.tr/'],
+            ['GB', 'AE', 'DXB', 'visa_on_arrival', 30, 'Free VOA on arrival in UAE.', 'https://u.ae/en/information-and-services/visa-and-emirates-id'],
+            ['GB', 'OM', 'MCT', 'visa_free', 14, 'Visa-free up to 14 days with confirmed hotel & return flight.', 'https://evisa.rop.gov.om/'],
+            ['GB', 'FR', 'CDG', 'visa_free', 90, 'Schengen 90/180 rule.', 'https://travel-europe.europa.eu/'],
+            ['GB', 'JP', 'NRT', 'visa_free', 90, 'Visa-free tourist stay up to 90 days.', 'https://www.mofa.go.jp/j_info/visit/visa/'],
+            ['GB', 'VN', 'SGN', 'visa_free', 45, 'Visa-free tourist entry up to 45 days.', 'https://evisa.gov.vn/'],
+            ['GB', 'AU', 'SYD', 'evisa', 90, 'Australia eVisitor (Subclass 651) required free online before travel.', 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/evisitor-651'],
+
+            // US Passport (US)
+            ['US', 'GE', 'TBS', 'visa_free', 365, 'Visa-free up to 1 year.', 'https://www.geoconsul.gov.ge/'],
+            ['US', 'AM', 'EVN', 'visa_free', 180, 'Visa-free up to 180 days.', 'https://www.mfa.am/'],
+            ['US', 'TH', 'BKK', 'visa_free', 60, 'Visa-free entry.', 'https://www.thaievisa.go.th/'],
+            ['US', 'MY', 'KUL', 'visa_free', 90, 'Visa-free up to 90 days; complete MDAC.', 'https://imigresen-online.imi.gov.my/mdac/main'],
+            ['US', 'AE', 'DXB', 'visa_on_arrival', 30, 'Free 30-day VOA in UAE.', 'https://u.ae/en/information-and-services/visa-and-emirates-id'],
+            ['US', 'FR', 'CDG', 'visa_free', 90, 'Schengen 90/180 rule.', 'https://travel-europe.europa.eu/'],
+            ['US', 'JP', 'NRT', 'visa_free', 90, 'Visa-free tourist stay up to 90 days.', 'https://www.mofa.go.jp/j_info/visit/visa/'],
+            ['US', 'GB', 'LHR', 'evisa', 180, 'UK Electronic Travel Authorisation (ETA) required.', 'https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta'],
+            ['US', 'AU', 'SYD', 'evisa', 90, 'Australia ETA (Subclass 601) required online before travel.', 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601'],
+        ];
+
+        foreach ($rules as [$passport, $destCountry, $destIata, $status, $maxStay, $notes, $sourceUrl]) {
+            VisaRule::query()->updateOrCreate(
+                [
+                    'passport_country' => $passport,
+                    'destination_country' => $destCountry,
+                ],
+                [
+                    'destination_iata' => $destIata,
+                    'status' => $status,
+                    'max_stay_days' => $maxStay,
+                    'notes' => $notes,
+                    'source_url' => $sourceUrl,
+                    'verified_at' => $verifiedAt,
+                ]
+            );
+        }
+    }
+}
+

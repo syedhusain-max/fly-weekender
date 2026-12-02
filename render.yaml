@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: fly-weekender
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: APP_NAME
+        value: Fly-Weekender
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_URL
+        sync: false
+      - key: APP_KEY
+        sync: false
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: CACHE_STORE
+        value: database
+      - key: SESSION_DRIVER
+        value: database
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_DAILY_CALL_CAP
+        value: "50"
+      - key: GEMINI_CACHE_PARSES
+        value: "true"
+      - key: TRAVELPAYOUTS_API_TOKEN
+        sync: false
+      - key: TRAVELPAYOUTS_MARKER
+        sync: false
+      - key: TRAVELPAYOUTS_DRIVE_SCRIPT_URL
+        sync: false
+      - key: TELEMETRY_ACCESS_TOKEN
+        sync: false
+

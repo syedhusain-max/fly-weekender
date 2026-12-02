@@ -1,0 +1,109 @@
+/* Hallmark custom system tokens — Apple Titanium-Alabaster palette (hue 250) */
+
+@theme static {
+    /* Surfaces */
+    --color-paper: oklch(96.8% 0.005 250);
+    --color-paper-2: oklch(99.2% 0.003 250);
+    --color-paper-3: oklch(93.6% 0.007 250);
+    --color-glass: oklch(97.5% 0.004 250 / 0.80);
+    --color-glass-scrolled: oklch(97.5% 0.004 250 / 0.92);
+
+    /* Ink & Rules */
+    --color-ink: oklch(17.5% 0.010 250);
+    --color-ink-2: oklch(37.5% 0.010 250);
+    --color-muted: oklch(48.5% 0.010 250);
+    --color-rule: oklch(87.5% 0.008 250);
+    --color-rule-2: oklch(68.0% 0.010 250);
+
+    /* Apple Blue Signal */
+    --color-accent: oklch(53.5% 0.205 255);
+    --color-accent-hover: oklch(47.5% 0.205 255);
+    --color-accent-ink: oklch(98.5% 0.003 250);
+    --color-focus: oklch(53.5% 0.205 255);
+
+    /* Semantic Status Tones */
+    --color-success: oklch(40.0% 0.13 155);
+    --color-success-tint: oklch(94.5% 0.025 155);
+    --color-info: oklch(42.0% 0.14 245);
+    --color-info-tint: oklch(94.5% 0.025 245);
+    --color-warning: oklch(43.0% 0.12 68);
+    --color-warning-tint: oklch(95.0% 0.03 78);
+    --color-error: oklch(45.0% 0.165 24);
+    --color-error-tint: oklch(95.0% 0.025 24);
+
+    /* Studio Specular & Stage Wash */
+    --color-sheen: oklch(99.5% 0.002 250 / 0.72);
+    --color-stage-halo: oklch(93.8% 0.012 250 / 0.55);
+
+    /* Typography */
+    --font-display: 'Albert Sans', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Albert Sans', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Albert Sans', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-outlier: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Text Scale (1.25 ratio from 16px body) */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-md: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+    --text-section: clamp(1.5rem, 2.5vw, 2rem);
+    --text-display-s: clamp(2rem, 3.6vw, 2.75rem);
+    --text-display: clamp(2.25rem, 4.5vw, 3.5rem);
+    --tracking-display: -0.03em;
+
+    /* Radii */
+    --radius-card: 22px;
+    --radius-tray: 18px;
+    --radius-control: 12px;
+    --radius-spotlight: 9999px;
+    --radius-pill: 9999px;
+
+    /* Shadows (single elevation rung, never paired with border+heavy blur) */
+    --shadow-card: 0 1px 2px oklch(20% 0.010 250 / 0.05);
+    --shadow-spotlight: 0 8px 24px oklch(20% 0.012 250 / 0.07), 0 1px 3px oklch(20% 0.010 250 / 0.05);
+    --shadow-nav: 0 1px 0 oklch(20% 0.010 250 / 0.06);
+
+    /* Motion Curves */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root {
+    /* Space Scale */
+    --space-3xs: 2px;
+    --space-2xs: 4px;
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 40px;
+    --space-2xl: 64px;
+    --space-3xl: 96px;
+    --space-4xl: 144px;
+
+    /* Layout */
+    --container: 1120px;
+    --gutter: clamp(1rem, 3vw, 1.5rem);
+    --gap-columns: 20px;
+    --banner-height: 56px;
+    --section-gap: 64px;
+
+    /* Motion Durations */
+    --dur-micro: 120ms;
+    --dur-short: 220ms;
+    --dur-long: 420ms;
+
+    /* Z-Index Scale */
+    --z-base: 1;
+    --z-raised: 10;
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-sticky-nav: 300;
+    --z-modal: 400;
+    --z-toast: 500;
+    --z-tooltip: 600;
+}

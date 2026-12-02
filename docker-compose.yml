@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    env_file:
+      - .env
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      CACHE_STORE: redis
+      REDIS_HOST: redis
+    volumes:
+      - fly_weekender_backups:/var/www/html/storage/app/backups
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+volumes:
+  fly_weekender_backups:
+

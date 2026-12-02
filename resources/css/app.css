@@ -1,0 +1,503 @@
+/* Hallmark · redesign: full · theme: custom · idea: "Apple Maps 3D Globe meets macOS Spotlight and Apple Wallet boarding passes for visa-verified weekend flights" · vibe: "quiet sunlit titanium and tactile boarding passes" · genre: modern-minimal · posture: restrained · axes: light/grotesk-sans/cool · hero: Spotlight Stage (/) · nav: frosted glass · footer: quiet legal hairline · shape: Spotlight & Pass Ledger · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: none; cut all dark indigo gradients, eyebrows, decorative status dots, uppercase tracked labels, middle-dot chains, and generic 3-card tiles for an interactive Three.js globe and Apple Wallet boarding-pass surface system */
+/* Hallmark · dismissed 29 · translucent frosted-glass navigation bar on .apple-nav is an Apple chrome surface over scrolling content, not a glow orb behind text */
+
+@import 'tailwindcss';
+@import './tokens.css';
+@import './base.css' layer(base);
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+[x-cloak] {
+    display: none !important;
+}
+
+.app-container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* Frosted-Glass Apple Top Navigation */
+.apple-nav {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky-nav);
+    background-color: var(--color-glass);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--color-rule);
+    transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.apple-nav.is-scrolled {
+    background-color: var(--color-glass-scrolled);
+    box-shadow: var(--shadow-nav);
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--space-xl);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-muted);
+    white-space: nowrap;
+    transition: color var(--dur-micro) var(--ease-out);
+}
+
+.nav-link:hover {
+    color: var(--color-ink);
+}
+
+.nav-link.is-active {
+    color: var(--color-ink);
+    font-weight: 600;
+}
+
+/* Spotlight Search Bar */
+.spotlight-shell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-xs);
+    border-radius: var(--radius-card);
+    background-color: var(--color-paper-2);
+    box-shadow: var(--shadow-spotlight);
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+}
+
+@media (min-width: 40rem) {
+    .spotlight-shell {
+        flex-direction: row;
+        align-items: center;
+        border-radius: var(--radius-spotlight);
+        padding-left: var(--space-md);
+        padding-right: var(--space-xs);
+        padding-block: var(--space-xs);
+    }
+}
+
+.spotlight-shell:focus-within {
+    outline-color: var(--color-focus);
+}
+
+.spotlight-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 48px;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+    font-size: var(--text-md);
+    padding-inline: var(--space-sm);
+}
+
+.spotlight-input::placeholder {
+    color: var(--color-muted);
+}
+
+.spotlight-input:focus-visible {
+    outline: none;
+}
+
+.kbd-hint {
+    display: none;
+    align-items: center;
+    padding: var(--space-2xs) var(--space-xs);
+    border-radius: var(--space-xs);
+    background-color: var(--color-paper-3);
+    color: var(--color-muted);
+    font-family: var(--font-outlier);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+@media (min-width: 40rem) {
+    .kbd-hint {
+        display: inline-flex;
+    }
+
+    .spotlight-shell:focus-within .kbd-hint {
+        opacity: 0;
+    }
+}
+
+/* Interactive Three.js Globe Stage */
+.globe-stage {
+    position: relative;
+    border-radius: var(--radius-card);
+    background: radial-gradient(circle at 50% 45%, var(--color-paper-2) 0%, var(--color-stage-halo) 78%, var(--color-paper) 100%);
+    border: 1px solid var(--color-rule);
+    aspect-ratio: 1 / 1;
+    min-height: 300px;
+    max-height: 380px;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.globe-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+.globe-canvas:active {
+    cursor: grabbing;
+}
+
+.globe-hud {
+    position: absolute;
+    inset-inline: var(--space-md);
+    bottom: var(--space-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    pointer-events: none;
+}
+
+.globe-hud > * {
+    pointer-events: auto;
+}
+
+.globe-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-height: 32px;
+    padding: var(--space-2xs) var(--space-sm);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-rule);
+    background-color: var(--color-paper-2);
+    color: var(--color-ink-2);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.globe-toggle:hover {
+    background-color: var(--color-paper-3);
+    color: var(--color-ink);
+}
+
+.globe-toggle:active {
+    transform: translateY(1px);
+}
+
+/* Buttons (Single Filled Accent CTA per Page: .btn-primary) */
+.btn-primary,
+.btn-ink,
+.btn-quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    font-family: var(--font-body);
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.btn-primary {
+    min-height: 48px;
+    padding-inline: var(--space-lg);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-accent-hover);
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+}
+
+.btn-primary:disabled,
+.btn-ink:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-ink {
+    min-height: 44px;
+    padding-inline: var(--space-lg);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-rule-2);
+    background-color: var(--color-paper-2);
+    color: var(--color-accent-hover);
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+.btn-ink:hover {
+    background-color: var(--color-paper-3);
+    color: var(--color-accent-hover);
+}
+
+.btn-ink:active {
+    transform: translateY(1px);
+}
+
+.btn-quiet {
+    min-height: 36px;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-paper-3);
+    color: var(--color-ink);
+    font-size: var(--text-xs);
+}
+
+.btn-quiet:hover {
+    background-color: var(--color-rule);
+}
+
+.btn-quiet:active {
+    transform: translateY(1px);
+}
+
+/* Form Controls */
+.field-control {
+    width: 100%;
+    min-height: 44px;
+    padding-inline: var(--space-sm);
+    padding-block: var(--space-xs);
+    border: 1px solid var(--color-rule-2);
+    border-radius: var(--radius-control);
+    background-color: var(--color-paper-2);
+    color: var(--color-ink);
+    font-size: var(--text-sm);
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    transition: border-color var(--dur-micro) var(--ease-out);
+}
+
+.field-control:focus-visible {
+    outline-color: var(--color-focus);
+}
+
+/* Smooth Accordion Grid Drawer (Never Animates Height) */
+.drawer-grid {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+}
+
+.drawer-grid.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.drawer-inner {
+    overflow: hidden;
+}
+
+/* Apple Wallet Boarding Pass Card */
+.boarding-pass {
+    position: relative;
+    border-radius: var(--radius-card);
+    background-color: var(--color-paper-2);
+    border: 1px solid var(--color-rule);
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    overflow: hidden;
+}
+
+.boarding-pass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 20%), var(--color-sheen), transparent 70%);
+    transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.boarding-pass:hover {
+    border-color: var(--color-rule-2);
+}
+
+.boarding-pass:hover::before {
+    opacity: 1;
+}
+
+.pass-divider {
+    border-top: 1px dashed var(--color-rule);
+}
+
+.mono-code {
+    font-family: var(--font-outlier);
+    font-weight: 500;
+}
+
+/* Sticky Diptych & Route Ledger */
+.sticky-pane {
+    position: static;
+}
+
+@media (min-width: 60rem) {
+    .sticky-pane {
+        position: sticky;
+        top: calc(var(--banner-height) + var(--space-lg));
+        align-self: start;
+        z-index: var(--z-sticky);
+    }
+}
+
+.route-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-block: var(--space-md);
+    padding-inline: var(--space-xs);
+    border-bottom: 1px solid var(--color-rule);
+    transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.route-row:hover {
+    background-color: var(--color-paper-2);
+}
+
+/* Single Scroll Choreography Pattern (Scroll-Driven + IO Fallback, Static Base Mandatory) */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
+        [data-scroll-item] {
+            animation: apple-rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 35%;
+        }
+
+        @keyframes apple-rise {
+            from {
+                opacity: 0.25;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    }
+}
+
+.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 40ms);
+}
+
+.js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .boarding-pass::before {
+        display: none;
+    }
+}
+
+/* Telemetry Hairline Ledger & Apple Table */
+.stat-ledger {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    border-block: 1px solid var(--color-rule);
+}
+
+@media (min-width: 40rem) {
+    .stat-ledger {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 64rem) {
+    .stat-ledger {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.stat-cell {
+    padding-block: var(--space-lg);
+    border-top: 1px solid var(--color-rule);
+}
+
+.stat-cell:first-child {
+    border-top: 0;
+}
+
+@media (min-width: 64rem) {
+    .stat-cell {
+        border-top: 0;
+        border-left: 1px solid var(--color-rule);
+        padding-inline: var(--space-lg);
+    }
+
+    .stat-cell:first-child {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .stat-cell:last-child {
+        padding-right: 0;
+    }
+}
+
+.apple-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+}
+
+.apple-table th {
+    padding-block: var(--space-sm);
+    padding-inline: var(--space-md);
+    text-align: left;
+    font-weight: 600;
+    color: var(--color-muted);
+    border-bottom: 1px solid var(--color-rule);
+    white-space: nowrap;
+}
+
+.apple-table td {
+    padding-block: var(--space-sm);
+    padding-inline: var(--space-md);
+    border-bottom: 1px solid var(--color-rule);
+    vertical-align: middle;
+}
+
+.apple-table th:first-child,
+.apple-table td:first-child {
+    padding-left: 0;
+}
+
+.apple-table th:last-child,
+.apple-table td:last-child {
+    padding-right: 0;
+}

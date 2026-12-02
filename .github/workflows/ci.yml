@@ -1,0 +1,46 @@
+name: Fly-Weekender CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, curl, openssl
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: |
+          cp .env.example .env
+          composer install --prefer-dist --no-progress --no-interaction
+          php artisan key:generate
+          touch database/database.sqlite
+          php artisan migrate --force
+          php artisan db:seed --force
+          npm ci
+          npm run build
+
+      - name: Run PHPUnit Suite
+        run: php artisan test
+
+      - name: Run Offline Intent Evals
+        run: php artisan travel:eval
+
+      - name: Run 16-Item FDE Preflight Gate
+        run: php artisan travel:preflight
+

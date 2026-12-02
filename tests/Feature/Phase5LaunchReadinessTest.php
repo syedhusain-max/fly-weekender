@@ -1,0 +1,174 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\SearchLog;
+use App\Services\AI\RuleBasedFallbackParser;
+use App\Services\Flights\TravelpayoutsFlightProvider;
+use Database\Seeders\TravelReferenceSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Http;
+use Tests\TestCase;
+
+class Phase5LaunchReadinessTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(TravelReferenceSeeder::class);
+        config()->set('travel.flight_provider', 'fixture');
+        config()->set('travel.ai_parser', 'fallback');
+    }
+
+    public function test_travelpayouts_provider_formats_known_airline_codes(): void
+    {
+        config()->set('travel.travelpayouts.api_token', 'test-token');
+
+        Http::fake([
+            'api.travelpayouts.com/*' => Http::response([
+                'success' => true,
+                'data' => [
+                    [
+                        'destination' => 'MCT',
+                        'price' => 500,
+                        'airline' => 'WY',
+                        'transfers' => 0,
+                        'duration' => 70,
+                    ],
+                    [
+                        'destination' => 'TBS',
+                        'price' => 980,
+                        'airline' => 'FZ',
+                        'transfers' => 0,
+                        'duration' => 210,
+                    ],
+                ],
+            ], 200),
+        ]);
+
+        $intent = app(RuleBasedFallbackParser::class)->parse('Dubai Indian passport 3 days 1500 AED');
+        $offers = app(TravelpayoutsFlightProvider::class)->search($intent, ['MCT', 'TBS']);
+
+        $this->assertCount(2, $offers);
+        $this->assertSame('Oman Air (WY)', $offers[0]->airline);
+        $this->assertSame('flydubai (FZ)', $offers[1]->airline);
+    }
+
+    public function test_seo_landing_route_renders_with_meta_tags_and_skips_ai(): void
+    {
+        $response = $this->get('/weekend-from/dxb/in');
+
+        $response->assertOk();
+        $response->assertSee('Visa-Free Weekend Trips from Dubai (DXB) for India Passport Holders', false);
+        $response->assertSee('<meta name="description"', false);
+        $response->assertSee('og:title', false);
+        $response->assertSee('Muscat');
+        $response->assertDontSee('Paris');
+        $response->assertDontSee('(CDG)');
+
+        $this->assertDatabaseHas('search_logs', [
+            'parser_used' => 'manual',
+            'had_fallback' => 0,
+        ]);
+    }
+
+    public function test_seo_landing_route_returns_404_for_unknown_origin_or_passport(): void
+    {
+        $this->get('/weekend-from/zzz/xx')->assertNotFound();
+    }
+
+    public function test_sitemap_xml_lists_home_disclosure_and_popular_landing_routes(): void
+    {
+        $response = $this->get('/sitemap.xml');
+
+        $response->assertOk();
+        $response->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
+        $response->assertSee('/weekend-from/dxb/in', false);
+        $response->assertSee('/disclosure', false);
+    }
+
+    public function test_export_failures_command_exports_fallback_and_zero_result_logs(): void
+    {
+        SearchLog::query()->create([
+            'raw_query' => 'dubaai weird query fail',
+            'parser_used' => 'rule_fallback',
+            'validated_json' => ['origin_iata' => 'DXB', 'passport_country' => 'IN', 'trip_days' => 3, 'budget_currency' => 'AED'],
+            'provider_used' => 'fixture',
+            'latency_ms' => 12,
+            'results_count' => 0,
+            'had_fallback' => true,
+            'error_code' => 'gemini_http_error',
+        ]);
+
+        $tmpFile = storage_path('framework/testing/eval_export_' . uniqid('', true) . '.json');
+
+        try {
+            $this->artisan('travel:export-failures', ['--output' => $tmpFile])
+                ->assertExitCode(0);
+
+            $this->assertFileExists($tmpFile);
+            $decoded = json_decode((string) file_get_contents($tmpFile), true, 512, JSON_THROW_ON_ERROR);
+            $this->assertCount(1, $decoded);
+            $this->assertSame('dubaai weird query fail', $decoded[0]['query']);
+            $this->assertSame('gemini_http_error', $decoded[0]['category']);
+        } finally {
+            File::delete($tmpFile);
+        }
+    }
+
+    public function test_specific_country_question_for_visa_required_australia_shows_direct_answer_and_alternatives(): void
+    {
+        $response = $this->get('/?q=' . urlencode('I am in Dubai with an Indian passport, 10 days off, budget 5500 AED can i go to australia?'));
+
+        $response->assertOk();
+        $response->assertSee('Advance Visa Required for Australia (AU)', false);
+        $response->assertSee('Visitor Visa (Subclass 600)', false);
+        $response->assertSee('https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600', false);
+        $response->assertSee('Visa-Free, VOA &amp; eVisa Alternatives You Can Book Right Now', false);
+        $response->assertSee('Muscat');
+        $response->assertSee('Bangkok');
+    }
+
+    public function test_specific_country_question_for_eligible_thailand_shows_yes_banner(): void
+    {
+        $response = $this->get('/?q=' . urlencode('Can I go to Thailand from Dubai with an Indian passport for 5 days under 2500 AED?'));
+
+        $response->assertOk();
+        $response->assertSee('Yes &mdash; Thailand (TH) is Visa-Free for IN Passports', false);
+        $response->assertSee('Bangkok');
+    }
+
+    public function test_travelpayouts_provider_falls_back_to_month_search_when_exact_dates_are_sparse(): void
+    {
+        config()->set('travel.travelpayouts.api_token', 'test-token');
+
+        Http::fake([
+            'api.travelpayouts.com/*' => Http::sequence()
+                ->push([
+                    'success' => true,
+                    'data' => [
+                        ['destination' => 'MLE', 'price' => 2410, 'airline' => 'FZ', 'transfers' => 1, 'duration' => 800],
+                    ],
+                ], 200)
+                ->push([
+                    'success' => true,
+                    'data' => [
+                        ['destination' => 'MCT', 'price' => 939, 'airline' => 'WY', 'transfers' => 0, 'duration' => 70],
+                        ['destination' => 'BKK', 'price' => 2310, 'airline' => 'WY', 'transfers' => 0, 'duration' => 380],
+                        ['destination' => 'TBS', 'price' => 1290, 'airline' => 'FZ', 'transfers' => 0, 'duration' => 210],
+                    ],
+                ], 200),
+        ]);
+
+        $intent = app(RuleBasedFallbackParser::class)->parse('Dubai Indian passport 10 days 5500 AED');
+        $offers = app(TravelpayoutsFlightProvider::class)->search($intent, ['MLE', 'MCT', 'BKK', 'TBS']);
+
+        $this->assertCount(4, $offers);
+        Http::assertSentCount(2);
+        $this->assertSame('Oman Air (WY)', $offers[0]->airline);
+        $this->assertSame('MCT', $offers[0]->destinationIata);
+    }
+}
