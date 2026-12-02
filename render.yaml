@@ -2,7 +2,7 @@ services:
   - type: web
     name: fly-weekender
     runtime: docker
-    plan: starter
+    plan: free
     healthCheckPath: /health
     envVars:
       - key: APP_NAME
@@ -11,12 +11,16 @@ services:
         value: production
       - key: APP_DEBUG
         value: "false"
+      - key: LOG_CHANNEL
+        value: stderr
       - key: APP_URL
         sync: false
       - key: APP_KEY
         sync: false
       - key: DB_CONNECTION
         value: sqlite
+      - key: DB_DATABASE
+        value: /var/www/html/database/database.sqlite
       - key: CACHE_STORE
         value: database
       - key: SESSION_DRIVER
@@ -37,4 +41,3 @@ services:
         sync: false
       - key: TELEMETRY_ACCESS_TOKEN
         sync: false
-
