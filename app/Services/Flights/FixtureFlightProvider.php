@@ -33,6 +33,15 @@ class FixtureFlightProvider implements FlightProviderInterface
         'CDG' => ['price_aed' => 2280, 'airline' => 'Air France', 'transfers' => 0, 'duration' => 435],
         'SIN' => ['price_aed' => 1950, 'airline' => 'Singapore Airlines', 'transfers' => 0, 'duration' => 440],
         'DOH' => ['price_aed' => 540, 'airline' => 'Qatar Airways', 'transfers' => 0, 'duration' => 75],
+        'JED' => ['price_aed' => 690, 'airline' => 'Saudia / flydubai', 'transfers' => 0, 'duration' => 175],
+        'RUH' => ['price_aed' => 640, 'airline' => 'flynas / Emirates', 'transfers' => 0, 'duration' => 130],
+        'DXB' => ['price_aed' => 620, 'airline' => 'Emirates', 'transfers' => 0, 'duration' => 130],
+        'AUH' => ['price_aed' => 590, 'airline' => 'Etihad Airways', 'transfers' => 0, 'duration' => 125],
+        'GYD' => ['price_aed' => 890, 'airline' => 'Azerbaijan Airlines', 'transfers' => 0, 'duration' => 185],
+        'TAS' => ['price_aed' => 1080, 'airline' => 'Centrum Air', 'transfers' => 0, 'duration' => 215],
+        'SGN' => ['price_aed' => 1590, 'airline' => 'Vietjet / Emirates', 'transfers' => 0, 'duration' => 410],
+        'SYD' => ['price_aed' => 3890, 'airline' => 'Emirates', 'transfers' => 0, 'duration' => 840],
+        'MEL' => ['price_aed' => 3790, 'airline' => 'Emirates', 'transfers' => 0, 'duration' => 820],
     ];
 
     private const FX_FROM_AED = [

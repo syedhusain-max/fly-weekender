@@ -224,4 +224,62 @@ class Phase5LaunchReadinessTest extends TestCase
         $nlSearch->assertSee('Passport: JO');
         $nlSearch->assertSee('From: RUH');
     }
+
+    public function test_destination_first_free_grammar_jeddah_from_dubai_resolves_origin_target_and_unlocks(): void
+    {
+        $parser = app(RuleBasedFallbackParser::class);
+        $intent = $parser->parse('jeddah with indian passport from dubai, budget 5000 aed');
+
+        $this->assertSame('DXB', $intent->originIata);
+        $this->assertSame('IN', $intent->passportCountry);
+        $this->assertSame(5000.0, $intent->budgetAmount);
+        $this->assertSame('AED', $intent->budgetCurrency);
+        $this->assertSame('SA', $intent->targetCountry);
+        $this->assertSame('JED', $intent->targetIata);
+
+        $lockedResponse = $this->get('/?q=' . urlencode('jeddah with indian passport from dubai, budget 5000 aed'));
+        $lockedResponse->assertOk();
+        $lockedResponse->assertSee('Advance Visa Required for Saudi Arabia (SA)', false);
+        $lockedResponse->assertSee('Jeddah');
+        $lockedResponse->assertSee('Unlock Jeddah', false);
+        $lockedResponse->assertSee('Muscat');
+        $lockedResponse->assertSee('Bangkok');
+
+        $unlockedResponse = $this->get('/?q=' . urlencode('jeddah with indian passport from dubai, budget 5000 aed') . '&has_gcc_residency=1');
+        $unlockedResponse->assertOk();
+        $unlockedResponse->assertSee('Yes &mdash; Saudi Arabia (SA) is eVisa for IN Passports', false);
+        $unlockedResponse->assertSee('GCC ID Unlock');
+        $unlockedResponse->assertSee('Jeddah');
+    }
+
+    public function test_resilient_flight_provider_falls_back_to_fixtures_when_travelpayouts_returns_empty_in_auto_mode(): void
+    {
+        config()->set('travel.flight_provider', 'auto');
+        config()->set('travel.travelpayouts.api_token', 'bad-token');
+
+        Http::fake([
+            'api.travelpayouts.com/*' => Http::response(['error' => 'Unauthorized'], 401),
+        ]);
+
+        $response = $this->get('/?q=' . urlencode('jeddah with a budget of 2000 aed from dubai'));
+
+        $response->assertOk();
+        $response->assertSee('From: DXB');
+        $response->assertSee('Muscat');
+        $response->assertDontSee('0 Eligible Weekend Trips');
+    }
+
+    public function test_conversational_passengers_and_dhs_currency_parsing(): void
+    {
+        $parser = app(RuleBasedFallbackParser::class);
+        $intent = $parser->parse('me and my wife want beach trip from sharjah paki passport uae residency 2500 dhs');
+
+        $this->assertSame('SHJ', $intent->originIata);
+        $this->assertSame('PK', $intent->passportCountry);
+        $this->assertSame(2, $intent->passengers);
+        $this->assertTrue($intent->hasGccResidency);
+        $this->assertSame(2500.0, $intent->budgetAmount);
+        $this->assertSame('AED', $intent->budgetCurrency);
+        $this->assertSame('beach', $intent->vibe);
+    }
 }

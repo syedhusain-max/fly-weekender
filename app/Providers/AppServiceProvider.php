@@ -9,6 +9,7 @@ use App\Services\Affiliate\TravelpayoutsLinkBuilder;
 use App\Services\AI\GeminiIntentParser;
 use App\Services\AI\RuleBasedFallbackParser;
 use App\Services\Flights\FixtureFlightProvider;
+use App\Services\Flights\ResilientFlightProvider;
 use App\Services\Flights\TravelpayoutsFlightProvider;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -36,10 +37,14 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->bind(FlightProviderInterface::class, function ($app) {
             $mode = (string) config('travel.flight_provider', 'auto');
-            $hasToken = trim((string) config('travel.travelpayouts.api_token', '')) !== '';
+            $hasToken = trim((string) config('travel.travelpayouts.api_token', ''), " \t\n\r\0\x0B\"'") !== '';
 
-            if ($mode === 'travelpayouts' || ($mode === 'auto' && $hasToken)) {
+            if ($mode === 'travelpayouts') {
                 return $app->make(TravelpayoutsFlightProvider::class);
+            }
+
+            if ($mode === 'auto' && $hasToken) {
+                return $app->make(ResilientFlightProvider::class);
             }
 
             return $app->make(FixtureFlightProvider::class);

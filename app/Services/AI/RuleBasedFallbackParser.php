@@ -24,6 +24,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
         'bombay' => 'BOM',
         'riyadh' => 'RUH',
         'jeddah' => 'JED',
+        'dammam' => 'RUH',
         'london' => 'LHR',
         'delhi' => 'DEL',
         'doha' => 'DOH',
@@ -87,24 +88,37 @@ class RuleBasedFallbackParser implements IntentParserInterface
     private const TARGET_COUNTRY_ALIASES = [
         'united kingdom' => 'GB',
         'united states' => 'US',
-        'kuala lumpur' => 'MY',
+        'sharm el sheikh' => 'EG',
         'ho chi minh' => 'VN',
+        'kuala lumpur' => 'MY',
+        'saudi arabia' => 'SA',
         'switzerland' => 'CH',
         'azerbaijan' => 'AZ',
         'uzbekistan' => 'UZ',
         'kazakhstan' => 'KZ',
-        'australia' => 'AU',
+        'cappadocia' => 'TR',
+        'santorini' => 'GR',
+        'samarkand' => 'UZ',
+        'melbourne' => 'AU',
         'indonesia' => 'ID',
         'singapore' => 'SG',
         'sri lanka' => 'LK',
         'barcelona' => 'ES',
-        'melbourne' => 'AU',
+        'australia' => 'AU',
+        'abu dhabi' => 'AE',
+        'hurghada' => 'EG',
+        'amsterdam' => 'NL',
+        'netherlands' => 'NL',
         'malaysia' => 'MY',
         'thailand' => 'TH',
         'maldives' => 'MV',
         'tashkent' => 'UZ',
         'istanbul' => 'TR',
+        'kathmandu' => 'NP',
+        'langkawi' => 'MY',
         'new york' => 'US',
+        'abudhabi' => 'AE',
+        'antalya' => 'TR',
         'armenia' => 'AM',
         'georgia' => 'GE',
         'vietnam' => 'VN',
@@ -116,35 +130,85 @@ class RuleBasedFallbackParser implements IntentParserInterface
         'yerevan' => 'AM',
         'colombo' => 'LK',
         'america' => 'US',
-        'sydney' => 'AU',
+        'germany' => 'DE',
+        'lebanon' => 'LB',
+        'madinah' => 'SA',
+        'makkah' => 'SA',
+        'medina' => 'SA',
+        'salalah' => 'OM',
+        'sharjah' => 'AE',
+        'da nang' => 'VN',
+        'athens' => 'GR',
+        'batumi' => 'GE',
+        'beirut' => 'LB',
+        'greece' => 'GR',
+        'jeddah' => 'SA',
         'jordan' => 'JO',
+        'madrid' => 'ES',
+        'phuket' => 'TH',
+        'riyadh' => 'SA',
+        'sydney' => 'AU',
         'turkey' => 'TR',
-        'france' => 'FR',
-        'cyprus' => 'CY',
-        'serbia' => 'RS',
-        'muscat' => 'OM',
+        'venice' => 'IT',
         'almaty' => 'KZ',
-        'zurich' => 'CH',
-        'prague' => 'CZ',
-        'tirana' => 'AL',
+        'amman' => 'JO',
+        'alula' => 'SA',
         'belgrade' => 'RS',
+        'cairo' => 'EG',
+        'cyprus' => 'CY',
+        'dubai' => 'AE',
+        'egypt' => 'EG',
+        'france' => 'FR',
+        'hanoi' => 'VN',
+        'italy' => 'IT',
+        'japan' => 'JP',
+        'krabi' => 'TH',
         'larnaca' => 'CY',
         'london' => 'GB',
-        'amman' => 'JO',
-        'egypt' => 'EG',
-        'cairo' => 'EG',
-        'japan' => 'JP',
-        'tokyo' => 'JP',
-        'italy' => 'IT',
-        'spain' => 'ES',
+        'mecca' => 'SA',
+        'milan' => 'IT',
+        'muscat' => 'OM',
+        'nepal' => 'NP',
         'paris' => 'FR',
-        'oman' => 'OM',
+        'petra' => 'JO',
+        'prague' => 'CZ',
+        'qatar' => 'QA',
+        'saudi' => 'SA',
+        'serbia' => 'RS',
+        'sharm' => 'EG',
+        'spain' => 'ES',
+        'tirana' => 'AL',
+        'tokyo' => 'JP',
+        'umrah' => 'SA',
+        'zurich' => 'CH',
         'bali' => 'ID',
-        'male' => 'MV',
         'baku' => 'AZ',
+        'doha' => 'QA',
+        'male' => 'MV',
+        'oman' => 'OM',
         'rome' => 'IT',
+        'ksa' => 'SA',
+        'uae' => 'AE',
         'usa' => 'US',
         'uk' => 'GB',
+    ];
+
+    private const TARGET_CITY_IATA_ALIASES = [
+        'abu dhabi' => 'AUH',
+        'abudhabi' => 'AUH',
+        'melbourne' => 'MEL',
+        'sharjah' => 'SHJ',
+        'madinah' => 'JED',
+        'makkah' => 'JED',
+        'medina' => 'JED',
+        'jeddah' => 'JED',
+        'riyadh' => 'RUH',
+        'sydney' => 'SYD',
+        'alula' => 'JED',
+        'dubai' => 'DXB',
+        'mecca' => 'JED',
+        'umrah' => 'JED',
+        'doha' => 'DOH',
     ];
 
     public function parse(string $rawQuery, array $defaults = []): SearchIntentDTO
@@ -170,7 +234,12 @@ class RuleBasedFallbackParser implements IntentParserInterface
         $visaPreference = $this->extractVisaPreference($normalized, (string) ($defaults['visa_preference'] ?? 'any_eligible'));
         $directOnly = (bool) preg_match('/\b(non[\s-]?stop|nonstop|direct)\b/i', $rawQuery);
         $passengers = $this->extractPassengers($normalized, (int) ($defaults['passengers'] ?? 1));
-        $targetCountry = $this->extractTargetCountry($normalized, $defaults['target_country'] ?? null);
+        [$targetCountry, $targetIata] = $this->extractTargetCountryAndIata(
+            $normalized,
+            $originIata,
+            $defaults['target_country'] ?? null,
+            $defaults['target_iata'] ?? null,
+        );
         $hasGccResidency = (bool) ($defaults['has_gcc_residency'] ?? false) || $this->extractGccResidency($normalized);
         $hasUsUkSchengen = (bool) ($defaults['has_us_uk_schengen'] ?? false) || $this->extractUsUkSchengen($normalized);
         $vibe = $this->extractVibe($normalized, isset($defaults['vibe']) ? (string) $defaults['vibe'] : null);
@@ -188,6 +257,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
                 'direct_only' => $directOnly,
                 'passengers' => $passengers,
                 'target_country' => $targetCountry,
+                'target_iata' => $targetIata,
                 'has_gcc_residency' => $hasGccResidency,
                 'has_us_uk_schengen' => $hasUsUkSchengen,
                 'companion_passports' => $companionPassports,
@@ -267,6 +337,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
         $passengers = max(1, min(9, (int) ($candidate['passengers'] ?? 1)));
         $directOnly = (bool) ($candidate['direct_only'] ?? false);
         $targetCountry = $this->normalizeTargetCountry($candidate['target_country'] ?? null, $originCandidate);
+        $targetIata = $this->normalizeTargetIata($candidate['target_iata'] ?? null, $originCandidate, $targetCountry);
         $hasGccResidency = (bool) ($candidate['has_gcc_residency'] ?? false);
         $hasUsUkSchengen = (bool) ($candidate['has_us_uk_schengen'] ?? false);
 
@@ -307,6 +378,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
             hasUsUkSchengenVisa: $hasUsUkSchengen,
             companionPassports: $companionPassports,
             vibe: $vibe,
+            targetIata: $targetIata,
         );
     }
 
@@ -333,34 +405,129 @@ class RuleBasedFallbackParser implements IntentParserInterface
         return $clean;
     }
 
-    private function extractTargetCountry(string $normalized, mixed $default): ?string
+    private function normalizeTargetIata(mixed $rawIata, string $originIata, ?string $targetCountry): ?string
     {
-        if (preg_match_all('/\b(?:go\s+to|fly\s+to|travel\s+to|trip\s+to|trips\s+to|visit|visiting|to|about)\s+(?:the\s+)?([a-z][a-z\s]{1,28})/i', $normalized, $matches)) {
+        if (! is_string($rawIata) || trim($rawIata) === '') {
+            return null;
+        }
+
+        $clean = strtoupper(trim($rawIata));
+        if (! preg_match('/^[A-Z]{3}$/', $clean)) {
+            $clean = self::TARGET_CITY_IATA_ALIASES[strtolower(trim($rawIata))] ?? '';
+        }
+
+        if ($clean === '' || $clean === $originIata) {
+            return null;
+        }
+
+        $airport = Airport::query()->where('iata', $clean)->first();
+        if ($airport === null) {
+            return null;
+        }
+
+        if ($targetCountry !== null && strtoupper($airport->country_code) !== $targetCountry) {
+            return null;
+        }
+
+        return $clean;
+    }
+
+    /**
+     * @return array{0: ?string, 1: ?string}
+     */
+    private function extractTargetCountryAndIata(
+        string $normalized,
+        string $originIata,
+        mixed $defaultCountry,
+        mixed $defaultIata,
+    ): array {
+        $originCountry = strtoupper((string) (Airport::query()->where('iata', $originIata)->value('country_code') ?? ''));
+
+        // Strip explicit origin preposition phrases and passport words so only destination mentions remain
+        $cleaned = $normalized;
+        foreach (array_keys(self::ORIGIN_ALIASES) as $alias) {
+            $cleaned = preg_replace(
+                '/\b(?:from|living\s+in|live\s+in|staying\s+in|based\s+in|in|leaving(?:\s+from)?|departing(?:\s+from)?|flying\s+from|out\s+of)\s+(?:the\s+)?' . preg_quote($alias, '/') . '\b/i',
+                ' ',
+                $cleaned
+            ) ?? $cleaned;
+            $cleaned = preg_replace('/^' . preg_quote($alias, '/') . '\s+(?:to|departure|origin)\b/i', ' ', trim($cleaned)) ?? $cleaned;
+        }
+        $cleaned = preg_replace('/\b[a-z]+(?:\s+[a-z]+)?\s+passports?\b/i', ' ', $cleaned) ?? $cleaned;
+        $cleaned = preg_replace('/\bpassports?\s+[a-z]{2}\b/i', ' ', $cleaned) ?? $cleaned;
+
+        // Pass 1: Explicit target phrase prepositions ("go to jeddah", "visit bali", "trip to oman")
+        if (preg_match_all('/\b(?:go\s+to|fly\s+to|travel\s+to|trip\s+to|trips\s+to|visit|visiting|to|about)\s+(?:the\s+)?([a-z][a-z\s]{1,28})/i', $cleaned, $matches)) {
             foreach ($matches[1] as $fragment) {
                 $fragment = trim($fragment);
                 foreach (self::TARGET_COUNTRY_ALIASES as $alias => $iso2) {
-                    if (preg_match('/^' . preg_quote($alias, '/') . '\b/', $fragment)) {
-                        return $iso2;
+                    if ($iso2 !== $originCountry && preg_match('/^' . preg_quote($alias, '/') . '\b/', $fragment)) {
+                        return [$iso2, self::TARGET_CITY_IATA_ALIASES[$alias] ?? null];
                     }
                 }
             }
         }
 
-        return is_string($default) && $default !== '' ? strtoupper($default) : null;
+        // Pass 2: Free-grammar destination mention anywhere ("jeddah with a budget of 2000 aed from dubai")
+        foreach (self::TARGET_COUNTRY_ALIASES as $alias => $iso2) {
+            if ($iso2 === $originCountry) {
+                continue;
+            }
+            if (preg_match('/\b' . preg_quote($alias, '/') . '\b/', $cleaned)) {
+                return [$iso2, self::TARGET_CITY_IATA_ALIASES[$alias] ?? null];
+            }
+        }
+
+        return [
+            is_string($defaultCountry) && $defaultCountry !== '' ? strtoupper($defaultCountry) : null,
+            is_string($defaultIata) && $defaultIata !== '' ? strtoupper($defaultIata) : null,
+        ];
     }
 
     private function extractOriginIata(string $rawQuery, string $normalized): ?string
     {
-        foreach (self::ORIGIN_ALIASES as $city => $iata) {
-            if (preg_match('/\b' . preg_quote($city, '/') . '\b/', $normalized)) {
-                return $iata;
+        // Priority 1: Explicit origin prepositions ("from dubai", "in abu dhabi", "out of riyadh")
+        if (preg_match_all('/\b(?:from|living\s+in|live\s+in|staying\s+in|based\s+in|in|leaving(?:\s+from)?|departing(?:\s+from)?|flying\s+from|out\s+of)\s+(?:the\s+)?([a-z]{2,14}(?:\s+[a-z]{2,14})?)/i', $normalized, $matches)) {
+            foreach ($matches[1] as $phrase) {
+                $phrase = trim($phrase);
+                foreach (self::ORIGIN_ALIASES as $city => $iata) {
+                    if (preg_match('/^' . preg_quote($city, '/') . '\b/', $phrase)) {
+                        return $iata;
+                    }
+                }
+                if (preg_match('/^([a-z]{3})\b/', $phrase, $codeMatch)) {
+                    $codeUpper = strtoupper($codeMatch[1]);
+                    if (Airport::query()->where('iata', $codeUpper)->exists()) {
+                        return $codeUpper;
+                    }
+                }
             }
         }
 
+        // Priority 2: Leading directional/origin phrases ("jeddah to somewhere", "doha departure", "singapore origin")
+        if (preg_match_all('/\b([a-z]{2,14}(?:\s+[a-z]{2,14})?)\s+(?:to|departure|origin)\b/i', $normalized, $matches)) {
+            foreach ($matches[1] as $phrase) {
+                $phrase = trim($phrase);
+                foreach (self::ORIGIN_ALIASES as $city => $iata) {
+                    if ($phrase === $city || str_ends_with($phrase, ' ' . $city)) {
+                        return $iata;
+                    }
+                }
+            }
+        }
+
+        // Priority 3: Check explicit uppercase 3-letter IATA codes near start or anywhere
         if (preg_match_all('/\b([A-Z]{3})\b/', $rawQuery, $matches)) {
             $known = Airport::query()->whereIn('iata', $matches[1])->pluck('iata')->all();
             if ($known !== []) {
                 return $known[0];
+            }
+        }
+
+        // Priority 4: Standalone city name scan
+        foreach (self::ORIGIN_ALIASES as $city => $iata) {
+            if (preg_match('/\b' . preg_quote($city, '/') . '\b/', $normalized)) {
+                return $iata;
             }
         }
 
@@ -418,7 +585,16 @@ class RuleBasedFallbackParser implements IntentParserInterface
     private function extractBudget(string $rawQuery, array $defaults): array
     {
         $defaultCurrency = strtoupper((string) ($defaults['budget_currency'] ?? config('travel.default_currency', 'AED')));
-        $symbolMap = ['$' => 'USD', '₹' => 'INR', '£' => 'GBP', '€' => 'EUR'];
+        $symbolMap = [
+            '$' => 'USD',
+            '₹' => 'INR',
+            '£' => 'GBP',
+            '€' => 'EUR',
+            'DHS' => 'AED',
+            'DH' => 'AED',
+            'DIRHAMS' => 'AED',
+            'DIRHAM' => 'AED',
+        ];
 
         // Reject explicit negative amounts like "-500 AED" or "$-500"
         $sanitized = preg_replace('/(?:^|(?<=[\s$₹£€]))-\s*\d[\d,]*(?:\.\d+)?k?\b/iu', ' ', $rawQuery) ?? $rawQuery;
@@ -432,8 +608,8 @@ class RuleBasedFallbackParser implements IntentParserInterface
             return $val;
         };
 
-        // Pattern 1: "1500 AED", "1.5k AED", "300 USD", "500$", "350£", "700€"
-        if (preg_match('/(?<!-)\b(\d[\d,]*(?:\.\d+)?)(k)?\s*(?:(aed|usd|inr|gbp|eur)\b|(\$|₹|£|€))/iu', $sanitized, $match)) {
+        // Pattern 1: "1500 AED", "1.5k AED", "2500 dhs", "2000 dirhams", "300 USD", "500$"
+        if (preg_match('/(?<!-)\b(\d[\d,]*(?:\.\d+)?)(k)?\s*(?:(aed|usd|inr|gbp|eur|dhs?|dirhams?)\b|(\$|₹|£|€))/iu', $sanitized, $match)) {
             $amount = $parseScaledNumber($match[1], $match[2] ?? null);
             $rawCur = strtoupper(($match[3] ?? '') !== '' ? $match[3] : ($match[4] ?? ''));
             $currency = $symbolMap[$rawCur] ?? $rawCur;
@@ -441,8 +617,8 @@ class RuleBasedFallbackParser implements IntentParserInterface
             return [$amount > 0 ? $amount : null, $currency];
         }
 
-        // Pattern 2: "$300", "AED 1500", "under $300", "budget 1.5k"
-        if (preg_match('/(?:under|below|max|budget(?:\s+of)?)\s*(aed|usd|inr|gbp|eur|\$|₹|£|€)?\s*(?<!-)(\d[\d,]*(?:\.\d+)?)(k)?\b/iu', $sanitized, $match)) {
+        // Pattern 2: "$300", "AED 1500", "under $300", "around 2000", "budget of 1.5k"
+        if (preg_match('/(?:under|below|max|around|approx(?:imately)?|budget(?:\s+of)?)\s*(aed|usd|inr|gbp|eur|dhs?|dirhams?|\$|₹|£|€)?\s*(?<!-)(\d[\d,]*(?:\.\d+)?)(k)?\b/iu', $sanitized, $match)) {
             $rawCur = strtoupper(trim($match[1]));
             $currency = $rawCur !== '' ? ($symbolMap[$rawCur] ?? $rawCur) : $defaultCurrency;
             $amount = $parseScaledNumber($match[2], $match[3] ?? null);
@@ -450,7 +626,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
             return [$amount > 0 ? $amount : null, $currency];
         }
 
-        if (preg_match('/(\$|₹|£|€|aed|usd|inr|gbp|eur)\s*(?<!-)(\d[\d,]*(?:\.\d+)?)(k)?\b/iu', $sanitized, $match)) {
+        if (preg_match('/(\$|₹|£|€|aed|usd|inr|gbp|eur|dhs?|dirhams?)\s*(?<!-)(\d[\d,]*(?:\.\d+)?)(k)?\b/iu', $sanitized, $match)) {
             $rawCur = strtoupper($match[1]);
             $currency = $symbolMap[$rawCur] ?? $rawCur;
             $amount = $parseScaledNumber($match[2], $match[3] ?? null);
@@ -485,14 +661,12 @@ class RuleBasedFallbackParser implements IntentParserInterface
         $working = $normalized;
         $children = 0;
 
-        // Age-qualified singular child (e.g. "2yrs child", "3 year old toddler", "18 months baby") counts as 1 child, not N.
         $ageChildPattern = '/\b\d+\s*[-]?\s*(?:yrs?|years?|yo|y\/o|months?|mos?)(?:\s*[-]?\s*old)?\s*(?:child|kid|toddler|infant|baby)\b/i';
         if (preg_match_all($ageChildPattern, $working, $ageMatches) > 0) {
             $children += count($ageMatches[0]);
             $working = preg_replace($ageChildPattern, ' ', $working) ?? $working;
         }
 
-        // Explicitly counted children (e.g. "2 kids", "1 child", "2 infants")
         $countedChildPattern = '/\b(\d+)\s*(?:children|child|kids?|toddlers?|infants?|babies|baby)\b/i';
         if (preg_match_all($countedChildPattern, $working, $kidMatches) > 0) {
             foreach ($kidMatches[1] as $count) {
@@ -501,7 +675,6 @@ class RuleBasedFallbackParser implements IntentParserInterface
             $working = preg_replace($countedChildPattern, ' ', $working) ?? $working;
         }
 
-        // Uncounted singular child (e.g. "and a child", "with baby")
         if (preg_match_all('/\b(?:and|with|\+|a|an)\s+(?:child|kid|toddler|infant|baby)\b/i', $working, $singleKidMatches) > 0) {
             $children += count($singleKidMatches[0]);
         }
@@ -512,6 +685,18 @@ class RuleBasedFallbackParser implements IntentParserInterface
 
         if (preg_match('/\b(?:family|group)\s+of\s+(\d+)\b/i', $working, $match)) {
             return max(1, min(9, (int) $match[1]));
+        }
+
+        if (preg_match('/\b(?:me\s+and\s+(?:my\s+)?(?:wife|husband|partner|spouse|friend|fiance|girlfriend|boyfriend)|(?:my\s+)?(?:wife|husband|partner|spouse|friend)\s+and\s+(?:i|me)|(?:2|two)\s+of\s+us)\b/i', $working)) {
+            return max(1, min(9, 2 + $children));
+        }
+
+        if (preg_match('/\b(?:3|three)\s+of\s+us\b/i', $working)) {
+            return max(1, min(9, 3 + $children));
+        }
+
+        if (preg_match('/\b(?:4|four)\s+of\s+us\b/i', $working)) {
+            return max(1, min(9, 4 + $children));
         }
 
         if (preg_match('/\bcouple\b/i', $working)) {
@@ -550,7 +735,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
         if (preg_match('/\b(kid[\s-]?friendly|family|toddler|children|child|kids)\b/i', $normalized)) {
             return 'family';
         }
-        if (preg_match('/\b(halal|islamic|muslim[\s-]?friendly)\b/i', $normalized)) {
+        if (preg_match('/\b(halal|islamic|muslim[\s-]?friendly|umrah|makkah|madinah)\b/i', $normalized)) {
             return 'halal';
         }
         if (preg_match('/\b(city\s+break|shopping|nightlife|food|culture)\b/i', $normalized)) {
@@ -560,4 +745,3 @@ class RuleBasedFallbackParser implements IntentParserInterface
         return $default;
     }
 }
-

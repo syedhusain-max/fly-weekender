@@ -395,13 +395,6 @@
             @endphp
 
             <section class="app-container-wide py-5 sm:py-7 space-y-5">
-                @if ($intent->hadFallback)
-                    <div role="status" class="rounded-[14px] bg-warning-tint border border-warning/30 px-4 py-3 text-xs sm:text-sm text-warning flex flex-wrap items-center gap-2">
-                        <strong class="font-semibold">Graceful Fallback Active:</strong>
-                        <span>{{ implode(' ', $intent->notes) }}</span>
-                    </div>
-                @endif
-
                 {{-- Direct Target Country Answer Banner --}}
                 @if ($targetCheck !== null)
                     @php
@@ -411,6 +404,15 @@
                         $tcStatus = (string) ($targetCheck['status'] ?? 'unknown');
                         $tcStatusLabel = $visaLabels[$tcStatus] ?? ucfirst(str_replace('_', ' ', $tcStatus));
                         $tcUnlockedBy = $targetCheck['unlocked_by'] ?? null;
+                        $tcCanUnlockGcc = (bool) ($targetCheck['can_unlock_with_gcc'] ?? false);
+                        $tcCanUnlockVisa = (bool) ($targetCheck['can_unlock_with_visa'] ?? false);
+                        $tcDestCity = (string) ($targetCheck['destination_city'] ?? $tcName);
+                        $gccUnlockHref = $rawQuery !== ''
+                            ? route('home', ['q' => $rawQuery, 'origin_iata' => $activeOrigin, 'passport_country' => $activePassport, 'has_gcc_residency' => 1, 'has_us_uk_schengen' => $activeUsUkSchengen ? 1 : 0])
+                            : $buildFilterUrl(['has_gcc_residency' => 1]);
+                        $visaUnlockHref = $rawQuery !== ''
+                            ? route('home', ['q' => $rawQuery, 'origin_iata' => $activeOrigin, 'passport_country' => $activePassport, 'has_gcc_residency' => $activeGccResidency ? 1 : 0, 'has_us_uk_schengen' => 1])
+                            : $buildFilterUrl(['has_us_uk_schengen' => 1]);
                     @endphp
                     <div class="rounded-[16px] border {{ $tcEligible ? 'bg-success-tint border-success/30' : 'bg-danger-tint border-danger/30' }} p-4 sm:p-5 space-y-3">
                         <div class="flex flex-wrap items-start justify-between gap-3">
@@ -438,6 +440,22 @@
                                 @if (!empty($targetCheck['notes']))
                                     <p class="text-sm text-ink-2 max-w-[76ch] leading-relaxed">{{ $targetCheck['notes'] }}</p>
                                 @endif
+
+                                @if (!$tcEligible && ($tcCanUnlockGcc || $tcCanUnlockVisa))
+                                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                                        @if ($tcCanUnlockGcc)
+                                            <a href="{{ $gccUnlockHref }}" class="btn-primary py-2 px-3.5 text-xs">
+                                                I hold UAE / GCC Residency &mdash; Unlock {{ $tcDestCity }}
+                                            </a>
+                                        @endif
+                                        @if ($tcCanUnlockVisa)
+                                            <a href="{{ $visaUnlockHref }}" class="btn-quiet py-2 px-3.5 text-xs">
+                                                I hold US / UK / Schengen Visa &mdash; Unlock {{ $tcDestCity }}
+                                            </a>
+                                        @endif
+                                    </div>
+                                @endif
+
                                 @if (!empty($targetCheck['source_url']))
                                     <p class="text-xs text-muted">
                                         Official source:
@@ -514,6 +532,9 @@
                         </h2>
                         <p class="text-xs text-muted tabular-nums mt-0.5">
                             {{ $result['eligible_count'] }} verified visa-eligible hubs &middot; {{ $result['latency_ms'] }} ms &middot; {{ $result['cache_hit'] ? 'Cached' : 'Live' }} ({{ $result['provider_used'] }})
+                            @if ($intent->hadFallback)
+                                &middot; <span>Graceful Fallback Active: deterministic parser</span>
+                            @endif
                         </p>
                     </div>
                 </div>

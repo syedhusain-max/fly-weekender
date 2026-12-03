@@ -30,6 +30,7 @@ readonly class SearchIntentDTO
         public bool $hasUsUkSchengenVisa = false,
         public array $companionPassports = [],
         public ?string $vibe = null,
+        public ?string $targetIata = null,
     ) {
         $this->promptTokens = $promptTokens;
         $this->outputTokens = $outputTokens;
@@ -74,6 +75,7 @@ readonly class SearchIntentDTO
             'has_us_uk_schengen' => $this->hasUsUkSchengenVisa,
             'companion_passports' => $this->companionPassports,
             'vibe' => $this->vibe,
+            'target_iata' => $this->targetIata,
         ];
     }
 }

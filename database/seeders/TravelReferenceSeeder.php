@@ -270,6 +270,31 @@ class TravelReferenceSeeder extends Seeder
             ['NG', 'QA', 'DOH', 'evisa', 30, 'Hayya eVisa online with confirmed hotel booking.', 'https://hayya.qa/'],
             ['NG', 'OM', 'MCT', 'evisa', 14, 'Oman eVisa online; check GCC resident terms.', 'https://evisa.rop.gov.om/'],
             ['NG', 'GE', 'TBS', 'visa_required', 30, 'Advance visa required unless holding valid UAE/GCC residency.', 'https://www.geoconsul.gov.ge/'],
+
+            // Saudi Arabia (SA / JED) curated rules across 18 nationalities (GCC & Visa unlocks upgrade dynamically)
+            ['IN', 'SA', 'JED', 'visa_required', 90, 'Advance Saudi visa required on base passport — OR unlock instant Saudi Tourist eVisa/VOA at ksavisa.sa if you hold UAE/GCC Residency (3+ months) or a valid used US/UK/Schengen visa.', 'https://ksavisa.sa/'],
+            ['PK', 'SA', 'JED', 'visa_required', 90, 'Advance Saudi visa required on base passport — OR unlock online Saudi Tourist eVisa/VOA if holding UAE/GCC Residency or valid US/UK/Schengen visa.', 'https://ksavisa.sa/'],
+            ['PH', 'SA', 'JED', 'visa_required', 90, 'Advance Saudi visa required on base passport — OR unlock online Saudi Tourist eVisa/VOA with valid UAE/GCC Residency or US/UK/Schengen visa.', 'https://ksavisa.sa/'],
+            ['EG', 'SA', 'JED', 'visa_required', 90, 'Advance Saudi visa required on base passport — OR unlock online Saudi Tourist eVisa/VOA with valid UAE/GCC Residency or US/UK/Schengen visa.', 'https://ksavisa.sa/'],
+            ['JO', 'SA', 'JED', 'visa_required', 90, 'Advance Saudi visa required on base passport — OR unlock online Saudi Tourist eVisa/VOA with valid UAE/GCC Residency or US/UK/Schengen visa.', 'https://ksavisa.sa/'],
+            ['LB', 'SA', 'JED', 'visa_required', 90, 'Advance Saudi visa required on base passport — OR unlock online Saudi Tourist eVisa/VOA with valid UAE/GCC Residency or US/UK/Schengen visa.', 'https://ksavisa.sa/'],
+            ['BD', 'SA', 'JED', 'visa_required', 90, 'Advance Saudi visa required on base passport — OR unlock online Saudi Tourist eVisa/VOA with valid UAE/GCC Residency or US/UK/Schengen visa.', 'https://ksavisa.sa/'],
+            ['NP', 'SA', 'JED', 'visa_required', 90, 'Advance Saudi visa required on base passport — OR unlock online Saudi Tourist eVisa/VOA with valid UAE/GCC Residency or US/UK/Schengen visa.', 'https://ksavisa.sa/'],
+            ['LK', 'SA', 'JED', 'visa_required', 90, 'Advance Saudi visa required on base passport — OR unlock online Saudi Tourist eVisa/VOA with valid UAE/GCC Residency or US/UK/Schengen visa.', 'https://ksavisa.sa/'],
+            ['ZA', 'SA', 'JED', 'visa_required', 90, 'Advance Saudi visa required on base passport — OR unlock online Saudi Tourist eVisa/VOA with valid UAE/GCC Residency or US/UK/Schengen visa.', 'https://ksavisa.sa/'],
+            ['NG', 'SA', 'JED', 'visa_required', 90, 'Advance Saudi visa required on base passport — OR unlock online Saudi Tourist eVisa/VOA with valid UAE/GCC Residency or US/UK/Schengen visa.', 'https://ksavisa.sa/'],
+            ['AE', 'SA', 'JED', 'visa_free', 90, 'GCC citizen freedom of movement — enter with valid Emirates ID or passport.', 'https://ksavisa.sa/'],
+            ['QA', 'SA', 'JED', 'visa_free', 90, 'GCC citizen freedom of movement.', 'https://ksavisa.sa/'],
+            ['KW', 'SA', 'JED', 'visa_free', 90, 'GCC citizen freedom of movement.', 'https://ksavisa.sa/'],
+            ['GB', 'SA', 'JED', 'evisa', 90, 'Eligible for instant Saudi Tourist eVisa or Visa on Arrival (valid 1 year, multiple entry).', 'https://ksavisa.sa/'],
+            ['US', 'SA', 'JED', 'evisa', 90, 'Eligible for instant Saudi Tourist eVisa or Visa on Arrival (valid 1 year, multiple entry).', 'https://ksavisa.sa/'],
+            ['CA', 'SA', 'JED', 'evisa', 90, 'Eligible for instant Saudi Tourist eVisa or Visa on Arrival (valid 1 year, multiple entry).', 'https://ksavisa.sa/'],
+
+            // UAE (AE / DXB) rules for outbound travelers from Saudi Arabia, Doha, Mumbai, London
+            ['SA', 'AE', 'DXB', 'visa_free', 90, 'GCC citizen freedom of movement.', 'https://u.ae/'],
+            ['US', 'AE', 'DXB', 'visa_on_arrival', 30, 'Free 30-day UAE Visa on Arrival.', 'https://u.ae/'],
+            ['GB', 'AE', 'DXB', 'visa_on_arrival', 30, 'Free 30-day UAE Visa on Arrival.', 'https://u.ae/'],
+            ['IN', 'AE', 'DXB', 'visa_required', 14, 'Pre-arranged UAE visa required — OR unlock 14-day UAE VOA with valid US/UK/Schengen visa or residence permit.', 'https://u.ae/'],
         ];
 
         foreach ($rules as [$passport, $destCountry, $destIata, $status, $maxStay, $notes, $sourceUrl]) {

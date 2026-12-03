@@ -49,7 +49,7 @@ class TravelpayoutsFlightProvider implements FlightProviderInterface
 
     public function search(SearchIntentDTO $intent, array $destinationIatas): array
     {
-        $token = trim((string) config('travel.travelpayouts.api_token', ''));
+        $token = trim((string) config('travel.travelpayouts.api_token', ''), " \t\n\r\0\x0B\"'");
         if ($token === '' || $destinationIatas === []) {
             return [];
         }
@@ -63,7 +63,7 @@ class TravelpayoutsFlightProvider implements FlightProviderInterface
             ->keyBy('iata');
         $fetchedAt = CarbonImmutable::now()->toIso8601String();
 
-        $exactRows = $this->fetchRows($baseUrl, $token, $timeout, [
+        [$exactRows, $exactOk] = $this->fetchRows($baseUrl, $token, $timeout, [
             'origin' => $intent->originIata,
             'departure_at' => $intent->departDate,
             'return_at' => $intent->returnDate,
@@ -77,8 +77,9 @@ class TravelpayoutsFlightProvider implements FlightProviderInterface
         $offersByDest = $this->mapRowsToOffers($exactRows, $allowed, $airports, $intent, $fetchedAt);
 
         // Sparse-date fallback: if exact date pair returns < 4 eligible routes, supplement from month-level fares
+        $monthOk = false;
         if (count($offersByDest) < 4 && count($allowed) > count($offersByDest)) {
-            $monthRows = $this->fetchRows($baseUrl, $token, $timeout, [
+            [$monthRows, $monthOk] = $this->fetchRows($baseUrl, $token, $timeout, [
                 'origin' => $intent->originIata,
                 'departure_at' => substr($intent->departDate, 0, 7),
                 'currency' => strtolower($intent->budgetCurrency),
@@ -95,6 +96,24 @@ class TravelpayoutsFlightProvider implements FlightProviderInterface
             }
         }
 
+        // 3rd-tier undated route fare lookup when exact + month returned < 4 results despite API connectivity
+        if (($exactOk || $monthOk) && count($offersByDest) < 4 && count($allowed) > count($offersByDest)) {
+            [$anyRows] = $this->fetchRows($baseUrl, $token, $timeout, [
+                'origin' => $intent->originIata,
+                'currency' => strtolower($intent->budgetCurrency),
+                'sorting' => 'price',
+                'direct' => $intent->directOnly ? 'true' : 'false',
+                'unique' => 'true',
+                'limit' => 100,
+            ]);
+
+            foreach ($this->mapRowsToOffers($anyRows, $allowed, $airports, $intent, $fetchedAt) as $dest => $offer) {
+                if (! isset($offersByDest[$dest])) {
+                    $offersByDest[$dest] = $offer;
+                }
+            }
+        }
+
         $offers = array_values($offersByDest);
         usort($offers, fn (FlightOfferDTO $a, FlightOfferDTO $b): int => $a->price <=> $b->price);
 
@@ -103,7 +122,7 @@ class TravelpayoutsFlightProvider implements FlightProviderInterface
 
     /**
      * @param  array<string, mixed>  $queryParams
-     * @return array<int, array<string, mixed>>
+     * @return array{0: array<int, array<string, mixed>>, 1: bool}
      */
     private function fetchRows(string $baseUrl, string $token, int $timeout, array $queryParams): array
     {
@@ -123,19 +142,19 @@ class TravelpayoutsFlightProvider implements FlightProviderInterface
                     'status' => $response->status(),
                 ]);
 
-                return [];
+                return [[], false];
             }
 
             $rows = data_get($response->json(), 'data', []);
 
-            return is_array($rows) ? $rows : [];
+            return [is_array($rows) ? $rows : [], true];
         } catch (\Throwable $e) {
             Log::warning('travel.provider.failed', [
                 'provider' => $this->name(),
                 'error' => $e->getMessage(),
             ]);
 
-            return [];
+            return [[], false];
         }
     }
 

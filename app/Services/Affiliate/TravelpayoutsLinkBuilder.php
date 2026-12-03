@@ -10,7 +10,7 @@ class TravelpayoutsLinkBuilder implements AffiliateLinkBuilderInterface
 {
     public function buildLinks(FlightOfferDTO $offer, string $subId): array
     {
-        $marker = trim((string) config('travel.travelpayouts.marker', 'dev-marker')) ?: 'dev-marker';
+        $marker = trim((string) config('travel.travelpayouts.marker', 'dev-marker'), " \t\n\r\0\x0B\"'") ?: 'dev-marker';
 
         $departCompact = CarbonImmutable::parse($offer->departDate)->format('dm');
         $returnCompact = CarbonImmutable::parse($offer->returnDate)->format('dm');

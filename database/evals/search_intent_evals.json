@@ -519,6 +519,46 @@
       "target_country": "AU"
     },
     "forbidden_destinations": ["SYD", "MEL"]
+  },
+  {
+    "id": "PROD-002",
+    "category": "prod_feedback",
+    "query": "jeddah with a budget of 2000 aed from dubai",
+    "expected": {
+      "origin_iata": "DXB",
+      "passport_country": "IN",
+      "budget_amount": 2000,
+      "budget_currency": "AED",
+      "target_country": "SA",
+      "target_iata": "JED"
+    }
+  },
+  {
+    "id": "PROD-003",
+    "category": "prod_feedback",
+    "query": "jeddah with indian passport from dubai, budget 5000 aed",
+    "expected": {
+      "origin_iata": "DXB",
+      "passport_country": "IN",
+      "budget_amount": 5000,
+      "budget_currency": "AED",
+      "target_country": "SA",
+      "target_iata": "JED"
+    }
+  },
+  {
+    "id": "PROD-004",
+    "category": "prod_feedback",
+    "query": "me and my wife want beach trip from sharjah paki passport uae residency 2500 dhs",
+    "expected": {
+      "origin_iata": "SHJ",
+      "passport_country": "PK",
+      "passengers": 2,
+      "has_gcc_residency": true,
+      "budget_amount": 2500,
+      "budget_currency": "AED",
+      "vibe": "beach"
+    }
   }
 ]
 

@@ -111,19 +111,24 @@ class TripSearchOrchestrator
         $rulesByIata = $visaData['rules_by_iata'];
         $groupBreakdownByIata = $visaData['group_breakdown_by_iata'];
 
-        $cacheHit = true;
+        $cacheHit = false;
         $ttl = max(60, (int) config('travel.cache_ttl_seconds', 900));
         $cacheKey = $this->buildCacheKey($intent, $eligibleIatas);
 
-        /** @var array<int, array<string, mixed>> $cachedRows */
-        $cachedRows = Cache::remember($cacheKey, $ttl, function () use ($intent, $eligibleIatas, &$cacheHit): array {
-            $cacheHit = false;
-
-            return array_map(
+        /** @var mixed $cachedValue */
+        $cachedValue = Cache::get($cacheKey);
+        if (is_array($cachedValue) && $cachedValue !== []) {
+            $cacheHit = true;
+            $cachedRows = $cachedValue;
+        } else {
+            $cachedRows = array_map(
                 static fn (FlightOfferDTO $offer): array => $offer->toArray(),
                 $this->flightProvider->search($intent, $eligibleIatas),
             );
-        });
+            if ($cachedRows !== []) {
+                Cache::put($cacheKey, $cachedRows, $ttl);
+            }
+        }
 
         /** @var array<int, FlightOfferDTO> $offers */
         $offers = array_map(
@@ -180,6 +185,7 @@ class TripSearchOrchestrator
                 targetCountry: $targetCountry,
                 hasGccResidency: $intent->hasGccResidency,
                 hasUsUkSchengenVisa: $intent->hasUsUkSchengenVisa,
+                preferredIata: $intent->targetIata,
             );
         }
 
@@ -221,12 +227,18 @@ class TripSearchOrchestrator
 
             if ($targetOffer === null) {
                 $targetKey = $this->buildCacheKey($intent, [$targetIata]);
-                $targetRows = Cache::remember($targetKey, $ttl, function () use ($intent, $targetIata): array {
-                    return array_map(
+                $cachedTarget = Cache::get($targetKey);
+                if (is_array($cachedTarget) && $cachedTarget !== []) {
+                    $targetRows = $cachedTarget;
+                } else {
+                    $targetRows = array_map(
                         static fn (FlightOfferDTO $o): array => $o->toArray(),
                         $this->flightProvider->search($intent, [$targetIata]),
                     );
-                });
+                    if ($targetRows !== []) {
+                        Cache::put($targetKey, $targetRows, $ttl);
+                    }
+                }
                 if ($targetRows !== []) {
                     $targetOffer = FlightOfferDTO::fromArray($targetRows[0]);
                 }
@@ -259,6 +271,7 @@ class TripSearchOrchestrator
 
         $latencyMs = max(1, (int) round((microtime(true) - $startedAt) * 1000));
         $fetchedAt = $offers[0]->fetchedAt ?? now()->toIso8601String();
+        $providerUsed = $offers[0]->provider ?? $this->flightProvider->name();
         $errorCode = $this->resolveErrorCode($intent, count($recommendations));
 
         $searchLog = SearchLog::query()->create([
@@ -269,7 +282,7 @@ class TripSearchOrchestrator
             'latency_ms' => $latencyMs,
             'prompt_tokens' => $intent->promptTokens,
             'output_tokens' => $intent->outputTokens,
-            'provider_used' => $this->flightProvider->name(),
+            'provider_used' => $providerUsed,
             'results_count' => count($recommendations),
             'had_fallback' => $intent->hadFallback,
             'error_code' => $errorCode,
@@ -281,7 +294,7 @@ class TripSearchOrchestrator
             'search_log_id' => $searchLog->id,
             'cache_hit' => $cacheHit,
             'latency_ms' => $latencyMs,
-            'provider_used' => $this->flightProvider->name(),
+            'provider_used' => $providerUsed,
             'eligible_count' => count($eligibleIatas),
             'fetched_at' => $fetchedAt,
             'target_check' => $targetCheck,

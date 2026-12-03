@@ -69,6 +69,27 @@ class VisaEligibilityService
             'notes' => 'Free 30-day Visa on Arrival for all nationalities with confirmed hotel booking & IMUGA declaration.',
             'source_url' => 'https://immigration.gov.mv/',
         ],
+        'JED' => [
+            'country' => 'SA',
+            'status' => VisaRule::STATUS_EVISA,
+            'max_stay' => 90,
+            'notes' => 'Unlocked by GCC Residency: Valid UAE/GCC residents (3+ months validity) qualify for the online Saudi Tourist eVisa (also valid for Umrah outside Hajj) at ksavisa.sa.',
+            'source_url' => 'https://ksavisa.sa/',
+        ],
+        'RUH' => [
+            'country' => 'SA',
+            'status' => VisaRule::STATUS_EVISA,
+            'max_stay' => 90,
+            'notes' => 'Unlocked by GCC Residency: Valid UAE/GCC residents (3+ months validity) qualify for the online Saudi Tourist eVisa at ksavisa.sa.',
+            'source_url' => 'https://ksavisa.sa/',
+        ],
+        'DOH' => [
+            'country' => 'QA',
+            'status' => VisaRule::STATUS_VISA_ON_ARRIVAL,
+            'max_stay' => 30,
+            'notes' => 'Unlocked by GCC Residency: GCC residents qualify for 30-day Qatar Hayya / resident Visa on Arrival.',
+            'source_url' => 'https://hayya.qa/',
+        ],
     ];
 
     /**
@@ -118,6 +139,27 @@ class VisaEligibilityService
             'max_stay' => 21,
             'notes' => 'Unlocked by US/UK/Schengen Visa: Eligible for Armenia Visa on Arrival or simplified eVisa.',
             'source_url' => 'https://evisa.mfa.am/',
+        ],
+        'JED' => [
+            'country' => 'SA',
+            'status' => VisaRule::STATUS_VISA_ON_ARRIVAL,
+            'max_stay' => 90,
+            'notes' => 'Unlocked by US/UK/Schengen Visa: Holders of a valid used US, UK, or Schengen visa qualify for Saudi Visa on Arrival or online eVisa.',
+            'source_url' => 'https://ksavisa.sa/',
+        ],
+        'RUH' => [
+            'country' => 'SA',
+            'status' => VisaRule::STATUS_VISA_ON_ARRIVAL,
+            'max_stay' => 90,
+            'notes' => 'Unlocked by US/UK/Schengen Visa: Holders of a valid used US, UK, or Schengen visa qualify for Saudi Visa on Arrival or online eVisa.',
+            'source_url' => 'https://ksavisa.sa/',
+        ],
+        'DXB' => [
+            'country' => 'AE',
+            'status' => VisaRule::STATUS_VISA_ON_ARRIVAL,
+            'max_stay' => 14,
+            'notes' => 'Unlocked by US/UK/Schengen Visa: Indian nationals with a valid US, UK, or Schengen residence/tourist visa (6+ months) qualify for a 14-day UAE Visa on Arrival.',
+            'source_url' => 'https://u.ae/',
         ],
     ];
 
@@ -256,18 +298,29 @@ class VisaEligibilityService
         string $targetCountry,
         bool $hasGccResidency = false,
         bool $hasUsUkSchengenVisa = false,
+        ?string $preferredIata = null,
     ): array {
         $passport = strtoupper($passportCountry);
         $target = strtoupper($targetCountry);
+        $preferredUpper = $preferredIata !== null && $preferredIata !== '' ? strtoupper($preferredIata) : null;
 
         $rule = VisaRule::query()
             ->where('passport_country', $passport)
             ->where('destination_country', $target)
             ->first();
 
-        $airport = $rule !== null
-            ? Airport::query()->where('iata', strtoupper($rule->destination_iata))->first()
-            : Airport::query()->where('country_code', $target)->first();
+        $airport = null;
+        if ($preferredUpper !== null) {
+            $airport = Airport::query()
+                ->where('iata', $preferredUpper)
+                ->where('country_code', $target)
+                ->first();
+        }
+        if ($airport === null) {
+            $airport = $rule !== null
+                ? Airport::query()->where('iata', strtoupper($rule->destination_iata))->first()
+                : Airport::query()->where('country_code', $target)->first();
+        }
 
         $status = $rule?->status ?? 'unknown';
         $maxStay = $rule?->max_stay_days;
@@ -275,7 +328,10 @@ class VisaEligibilityService
         $sourceUrl = $rule?->source_url;
         $verifiedAt = $rule?->verified_at?->toDateString();
         $unlockedBy = null;
-        $destIata = $rule?->destination_iata ?? $airport?->iata;
+        $destIata = $airport?->iata ?? $rule?->destination_iata;
+
+        $canUnlockWithGcc = false;
+        $canUnlockWithVisa = false;
 
         if ($destIata !== null) {
             $iataUpper = strtoupper($destIata);
@@ -302,6 +358,13 @@ class VisaEligibilityService
                     $unlockedBy = 'us_uk_schengen';
                 }
             }
+
+            if (! $hasGccResidency && isset(self::GCC_RESIDENCY_UNLOCKS[$iataUpper])) {
+                $canUnlockWithGcc = $this->statusRank(self::GCC_RESIDENCY_UNLOCKS[$iataUpper]['status']) > $this->statusRank($status);
+            }
+            if (! $hasUsUkSchengenVisa && isset(self::US_UK_SCHENGEN_UNLOCKS[$iataUpper])) {
+                $canUnlockWithVisa = $this->statusRank(self::US_UK_SCHENGEN_UNLOCKS[$iataUpper]['status']) > $this->statusRank($status);
+            }
         }
 
         $eligible = in_array($status, [
@@ -323,6 +386,8 @@ class VisaEligibilityService
             'source_url' => $sourceUrl,
             'verified_at' => $verifiedAt,
             'unlocked_by' => $unlockedBy,
+            'can_unlock_with_gcc' => $canUnlockWithGcc,
+            'can_unlock_with_visa' => $canUnlockWithVisa,
         ];
     }
 
