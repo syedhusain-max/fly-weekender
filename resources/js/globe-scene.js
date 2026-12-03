@@ -53,10 +53,10 @@ const AIRPORT_COORDS = {
 };
 
 const STATUS_COLORS = {
-    visa_free: 0x168053,
-    visa_on_arrival: 0x0071e3,
-    evisa: 0xb4690e,
-    visa_required: 0xc43b3b,
+    visa_free: 0x30d158,
+    visa_on_arrival: 0x2997ff,
+    evisa: 0xffd60a,
+    visa_required: 0xff453a,
 };
 
 function latLonToVector3(lat, lon, radius) {
@@ -139,15 +139,15 @@ export function initFlightGlobe() {
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
     camera.position.set(0, 0.12, 4.45);
 
-    // Studio Cupertino lighting
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xd4dfec, 1.35));
+    // High-contrast Apple Weather / Flighty obsidian studio lighting
+    scene.add(new THREE.HemisphereLight(0xdbeafe, 0x0c1424, 1.45));
 
-    const keyLight = new THREE.DirectionalLight(0xfffcf8, 1.35);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.65);
     keyLight.position.set(4.5, 5.2, 5.8);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x5da4ff, 0.72);
-    rimLight.position.set(-4.8, -1.8, -3.5);
+    const rimLight = new THREE.DirectionalLight(0x2997ff, 1.35);
+    rimLight.position.set(-4.8, -1.6, -3.2);
     scene.add(rimLight);
 
     const globeGroup = new THREE.Group();
@@ -156,50 +156,51 @@ export function initFlightGlobe() {
     const routesGroup = new THREE.Group();
     globeGroup.add(routesGroup);
 
-    // Sunlit titanium-porcelain sphere
+    // Deep midnight sapphire-titanium globe
     const sphereGeo = new THREE.SphereGeometry(GLOBE_RADIUS, 64, 64);
     const sphereMat = new THREE.MeshPhysicalMaterial({
-        color: 0xf4f6f9,
-        roughness: 0.62,
-        metalness: 0.08,
-        clearcoat: 0.3,
-        clearcoatRoughness: 0.35,
+        color: 0x15233d,
+        emissive: 0x081020,
+        roughness: 0.46,
+        metalness: 0.22,
+        clearcoat: 0.45,
+        clearcoatRoughness: 0.28,
     });
     globeGroup.add(new THREE.Mesh(sphereGeo, sphereMat));
 
-    // Delicate latitude/longitude wireframe ribs
+    // Crisp illuminated latitude/longitude graticule ribs
     [-0.5, 0, 0.5].forEach((latRatio) => {
         const y = latRatio * GLOBE_RADIUS * 0.85;
-        const r = Math.sqrt(Math.max(0.05, GLOBE_RADIUS * GLOBE_RADIUS - y * y)) + 0.004;
-        const ring = buildGraticuleRing(r, 0, 0, 0xcad3e0, 0.45);
+        const r = Math.sqrt(Math.max(0.05, GLOBE_RADIUS * GLOBE_RADIUS - y * y)) + 0.005;
+        const ring = buildGraticuleRing(r, 0, 0, 0x3b5988, 0.55);
         ring.position.y = y;
         globeGroup.add(ring);
     });
 
     for (let i = 0; i < 6; i++) {
-        globeGroup.add(buildGraticuleRing(GLOBE_RADIUS + 0.004, Math.PI / 2, (i * Math.PI) / 6, 0xcad3e0, 0.28));
+        globeGroup.add(buildGraticuleRing(GLOBE_RADIUS + 0.005, Math.PI / 2, (i * Math.PI) / 6, 0x334d75, 0.4));
     }
 
-    // Ambient outer orbital ring
-    const orbitRing = buildGraticuleRing(GLOBE_RADIUS + 0.24, 0.32, -0.18, 0xb8c5d9, 0.52);
+    // Subtle outer orbital trajectory ring
+    const orbitRing = buildGraticuleRing(GLOBE_RADIUS + 0.24, 0.32, -0.18, 0x4b74b5, 0.45);
     scene.add(orbitRing);
 
-    // Soft blue atmospheric rim
-    const haloGeo = new THREE.SphereGeometry(GLOBE_RADIUS + 0.08, 48, 48);
+    // Luminous sapphire atmospheric edge rim
+    const haloGeo = new THREE.SphereGeometry(GLOBE_RADIUS + 0.1, 48, 48);
     const haloMat = new THREE.MeshBasicMaterial({
-        color: 0x0071e3,
+        color: 0x2997ff,
         transparent: true,
-        opacity: 0.045,
+        opacity: 0.12,
         side: THREE.BackSide,
     });
     globeGroup.add(new THREE.Mesh(haloGeo, haloMat));
 
-    // Ambient world hubs (quiet titanium dots for global scale)
-    const ambientDotGeo = new THREE.SphereGeometry(0.014, 10, 10);
-    const ambientDotMat = new THREE.MeshBasicMaterial({ color: 0xb7c2d2 });
+    // Bright global city anchor dots
+    const ambientDotGeo = new THREE.SphereGeometry(0.017, 10, 10);
+    const ambientDotMat = new THREE.MeshBasicMaterial({ color: 0x87a9da });
     Object.values(AIRPORT_COORDS).forEach(([lat, lon]) => {
         const dot = new THREE.Mesh(ambientDotGeo, ambientDotMat);
-        dot.position.copy(latLonToVector3(lat, lon, GLOBE_RADIUS + 0.008));
+        dot.position.copy(latLonToVector3(lat, lon, GLOBE_RADIUS + 0.01));
         globeGroup.add(dot);
     });
 
@@ -209,9 +210,9 @@ export function initFlightGlobe() {
     let pulseRing = null;
     let pulseRingMat = null;
     const routeObjects = new Map();
-    const beadGeo = new THREE.SphereGeometry(0.023, 12, 12);
-    const destGeo = new THREE.SphereGeometry(0.028, 14, 14);
-    const pulseRingGeo = new THREE.RingGeometry(0.055, 0.075, 28);
+    const beadGeo = new THREE.SphereGeometry(0.034, 14, 14);
+    const destGeo = new THREE.SphereGeometry(0.036, 14, 14);
+    const pulseRingGeo = new THREE.RingGeometry(0.06, 0.088, 32);
 
     const rebuildRoutes = (nextOriginIata, nextRoutes) => {
         routeObjects.clear();
@@ -229,22 +230,22 @@ export function initFlightGlobe() {
         activeOriginIata = (nextOriginIata || 'DXB').toUpperCase();
         activeOriginCoord = AIRPORT_COORDS[activeOriginIata] || AIRPORT_COORDS.DXB;
 
-        const originVec = latLonToVector3(activeOriginCoord[0], activeOriginCoord[1], GLOBE_RADIUS + 0.02);
+        const originVec = latLonToVector3(activeOriginCoord[0], activeOriginCoord[1], GLOBE_RADIUS + 0.025);
         const originBeacon = new THREE.Mesh(
-            new THREE.SphereGeometry(0.042, 18, 18),
-            new THREE.MeshBasicMaterial({ color: 0x0071e3 }),
+            new THREE.SphereGeometry(0.052, 18, 18),
+            new THREE.MeshBasicMaterial({ color: 0x2997ff }),
         );
         originBeacon.position.copy(originVec);
         routesGroup.add(originBeacon);
 
         pulseRingMat = new THREE.MeshBasicMaterial({
-            color: 0x0071e3,
+            color: 0x64b5ff,
             transparent: true,
-            opacity: 0.6,
+            opacity: 0.85,
             side: THREE.DoubleSide,
         });
         pulseRing = new THREE.Mesh(pulseRingGeo, pulseRingMat);
-        pulseRing.position.copy(originVec.clone().normalize().multiplyScalar(GLOBE_RADIUS + 0.014));
+        pulseRing.position.copy(originVec.clone().normalize().multiplyScalar(GLOBE_RADIUS + 0.018));
         pulseRing.lookAt(originVec.clone().multiplyScalar(2));
         routesGroup.add(pulseRing);
 
@@ -256,29 +257,28 @@ export function initFlightGlobe() {
             }
 
             const colorHex = STATUS_COLORS[route.status] || STATUS_COLORS.visa_on_arrival;
-            const start = latLonToVector3(activeOriginCoord[0], activeOriginCoord[1], GLOBE_RADIUS + 0.012);
-            const end = latLonToVector3(destCoord[0], destCoord[1], GLOBE_RADIUS + 0.012);
+            const start = latLonToVector3(activeOriginCoord[0], activeOriginCoord[1], GLOBE_RADIUS + 0.015);
+            const end = latLonToVector3(destCoord[0], destCoord[1], GLOBE_RADIUS + 0.015);
             const distance = start.distanceTo(end);
-            const arcLift = Math.min(0.88, Math.max(0.22, distance * 0.34));
+            const arcLift = Math.min(0.88, Math.max(0.24, distance * 0.36));
 
             const mid = start.clone().add(end).multiplyScalar(0.5).normalize().multiplyScalar(GLOBE_RADIUS + arcLift);
             const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
-            const curvePoints = curve.getPoints(44);
-            const arcGeo = new THREE.BufferGeometry().setFromPoints(curvePoints);
-            const arcMat = new THREE.LineBasicMaterial({
+            const arcGeo = new THREE.TubeGeometry(curve, 36, 0.013, 8, false);
+            const arcMat = new THREE.MeshBasicMaterial({
                 color: colorHex,
                 transparent: true,
-                opacity: 0.56,
+                opacity: 0.78,
             });
-            const arcLine = new THREE.Line(arcGeo, arcMat);
-            routesGroup.add(arcLine);
+            const arcMesh = new THREE.Mesh(arcGeo, arcMat);
+            routesGroup.add(arcMesh);
 
             const destMat = new THREE.MeshBasicMaterial({ color: colorHex });
             const destMesh = new THREE.Mesh(destGeo, destMat);
             destMesh.position.copy(end);
             routesGroup.add(destMesh);
 
-            const beadMat = new THREE.MeshBasicMaterial({ color: colorHex });
+            const beadMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
             const beadMesh = new THREE.Mesh(beadGeo, beadMat);
             routesGroup.add(beadMesh);
 
@@ -291,7 +291,7 @@ export function initFlightGlobe() {
                 destMesh,
                 beadMesh,
                 phase: (idx * 0.19) % 1,
-                speed: 0.18 + (idx % 3) * 0.04,
+                speed: 0.2 + (idx % 3) * 0.04,
             });
         });
     };

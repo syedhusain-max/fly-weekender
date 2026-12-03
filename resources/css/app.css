@@ -61,8 +61,8 @@
 .spotlight-shell {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xs);
-    padding: var(--space-xs);
+    gap: var(--space-sm);
+    padding: var(--space-sm);
     border-radius: var(--radius-card);
     background-color: var(--color-paper-2);
     box-shadow: var(--shadow-spotlight);
@@ -70,11 +70,10 @@
     outline-offset: -2px;
 }
 
-@media (min-width: 40rem) {
+@media (min-width: 48rem) {
     .spotlight-shell {
         flex-direction: row;
         align-items: center;
-        border-radius: var(--radius-spotlight);
         padding-left: var(--space-md);
         padding-right: var(--space-xs);
         padding-block: var(--space-xs);
@@ -88,12 +87,17 @@
 .spotlight-input {
     flex: 1 1 auto;
     min-width: 0;
-    min-height: 48px;
+    width: 100%;
+    min-height: 44px;
     border: 0;
     background: transparent;
     color: var(--color-ink);
     font-size: var(--text-md);
-    padding-inline: var(--space-sm);
+    line-height: 1.45;
+    padding-inline: var(--space-xs);
+    padding-block: var(--space-2xs);
+    resize: none;
+    overflow-y: hidden;
 }
 
 .spotlight-input::placeholder {
@@ -102,6 +106,33 @@
 
 .spotlight-input:focus-visible {
     outline: none;
+}
+
+.prompt-chip {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    width: 100%;
+    min-width: 0;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-control);
+    border: 1px solid var(--color-rule);
+    background-color: var(--color-paper-2);
+    color: var(--color-ink);
+    text-align: left;
+    white-space: normal;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.prompt-chip:hover {
+    background-color: var(--color-paper-3);
+    border-color: var(--color-rule-2);
+}
+
+.prompt-chip:active {
+    transform: translateY(1px);
 }
 
 .kbd-hint {
@@ -117,7 +148,7 @@
     white-space: nowrap;
 }
 
-@media (min-width: 40rem) {
+@media (min-width: 48rem) {
     .kbd-hint {
         display: inline-flex;
     }
@@ -127,20 +158,33 @@
     }
 }
 
-/* Interactive Three.js Globe Stage */
+/* Interactive Three.js Globe Stage (High-Contrast Apple Obsidian Showcase) */
 .globe-stage {
     position: relative;
     border-radius: var(--radius-card);
-    background: radial-gradient(circle at 50% 45%, var(--color-paper-2) 0%, var(--color-stage-halo) 78%, var(--color-paper) 100%);
-    border: 1px solid var(--color-rule);
-    aspect-ratio: 1 / 1;
-    min-height: 300px;
-    max-height: 380px;
+    background: radial-gradient(circle at 50% 42%, var(--color-globe-bg) 0%, var(--color-globe-bg-deep) 100%);
+    border: 1px solid var(--color-globe-border);
+    min-height: 250px;
+    max-height: 290px;
     width: 100%;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+@media (min-width: 64rem) {
+    .globe-stage {
+        aspect-ratio: 1 / 1;
+        min-height: 330px;
+        max-height: 380px;
+    }
+}
+
+.globe-stage--compact {
+    min-height: 220px;
+    max-height: 250px;
+    aspect-ratio: auto;
 }
 
 .globe-canvas {
@@ -170,6 +214,19 @@
     pointer-events: auto;
 }
 
+.globe-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-2xs) var(--space-sm);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-globe-border);
+    background-color: var(--color-globe-hud);
+    color: var(--color-globe-ink);
+    font-size: var(--text-xs);
+    font-weight: 500;
+}
+
 .globe-toggle {
     display: inline-flex;
     align-items: center;
@@ -177,18 +234,18 @@
     min-height: 32px;
     padding: var(--space-2xs) var(--space-sm);
     border-radius: var(--radius-pill);
-    border: 1px solid var(--color-rule);
-    background-color: var(--color-paper-2);
-    color: var(--color-ink-2);
+    border: 1px solid var(--color-globe-border);
+    background-color: var(--color-globe-hud);
+    color: var(--color-globe-ink);
     font-size: var(--text-xs);
     font-weight: 500;
     cursor: pointer;
-    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
 }
 
 .globe-toggle:hover {
-    background-color: var(--color-paper-3);
-    color: var(--color-ink);
+    background-color: var(--color-globe-bg);
+    border-color: var(--color-globe-muted);
 }
 
 .globe-toggle:active {

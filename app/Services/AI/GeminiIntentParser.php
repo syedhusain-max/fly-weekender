@@ -38,7 +38,7 @@ class GeminiIntentParser implements IntentParserInterface
 
         $today = CarbonImmutable::today()->toDateString();
         $cacheParses = (bool) config('travel.gemini.cache_parses', true);
-        $parseCacheKey = 'travel:gemini:parse:v2:' . md5($today . '|' . strtolower($boundedQuery) . '|' . json_encode($defaults));
+        $parseCacheKey = 'travel:gemini:parse:v3:' . md5($today . '|' . strtolower($boundedQuery) . '|' . json_encode($defaults));
 
         if ($cacheParses) {
             $cached = Cache::get($parseCacheKey);
@@ -73,7 +73,7 @@ class GeminiIntentParser implements IntentParserInterface
             'Resolve common typos and slang: dubaai/dubia->DXB, abudhabi->AUH, bombay->BOM, newdelhi->DEL, ldn->LHR, sg->SIN; passports: paki->PK, pinoy->PH, brit->GB, indian->IN, emirati->AE, usa/american->US.',
             'Use 3-letter IATA codes for origin_iata (default DXB if missing/unknown) and ISO-2 codes for passport_country (default IN if missing).',
             'Convert shorthand budgets like 1.5k->1500, 2k->2000. Allowed currencies: AED, USD, INR, GBP, EUR (default AED if unspecified). If no valid positive budget is given or budget is negative, set budget_amount to null.',
-            'Convert traveler phrases: couple->2, solo->1, family of N->N (clamp 1..9, default 1).',
+            'Count total travelers including children and infants: "2 adults and 2yrs child" -> 3 (2yrs is the child age, not count), "2 adults and 2 kids" -> 4, couple->2, solo->1, family of N->N (clamp 1..9, default 1).',
             'Convert durations: long weekend->4 days, default trip_days=3 (clamp 1..30). For relative dates like "next weekend" or missing dates, return YYYY-MM-DD for the upcoming Friday.',
             'If the user asks about visiting a specific destination country or city (e.g. "can I go to Australia?", "trips to Bali"), set target_country to its ISO-2 code (e.g. AU, ID, JP, TH, GE); otherwise set target_country to null. Do NOT put the departure city or passport country in target_country.',
             'Never invent visa eligibility rules; only capture visa_preference (any_eligible, visa_free, visa_on_arrival, evisa).',

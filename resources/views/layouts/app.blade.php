@@ -49,12 +49,12 @@
                 <span class="font-display text-base font-semibold tracking-tight whitespace-nowrap">Fly-Weekender</span>
             </a>
 
-            <nav aria-label="Primary navigation" class="flex items-center gap-6">
+            <nav aria-label="Primary navigation" class="flex items-center gap-4 sm:gap-6">
                 <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'is-active' : '' }}">Finder</a>
-                <a href="{{ route('telemetry') }}" class="nav-link {{ request()->routeIs('telemetry') ? 'is-active' : '' }}">Telemetry</a>
+                <a href="{{ route('telemetry') }}" class="nav-link hidden sm:inline-flex {{ request()->routeIs('telemetry') ? 'is-active' : '' }}">Telemetry</a>
                 <a href="{{ route('disclosure') }}" class="nav-link {{ request()->routeIs('disclosure') ? 'is-active' : '' }}">Disclosure</a>
 
-                <span role="status" class="hidden sm:inline-flex items-center rounded-pill bg-paper-3 px-3 py-1 text-xs font-medium text-ink-2 whitespace-nowrap">
+                <span role="status" class="hidden md:inline-flex items-center rounded-pill bg-paper-3 px-3 py-1 text-xs font-medium text-ink-2 whitespace-nowrap">
                     {{ $liveMode ? 'Live API Mode' : 'Dev Fixture Mode' }}
                 </span>
             </nav>
@@ -70,7 +70,10 @@
             <p class="max-w-[65ch]">
                 <strong class="font-semibold text-ink-2">Visa notice:</strong> Visa rules change frequently. Always verify entry requirements with the destination embassy or IATA Timatic before booking.
             </p>
-            <div class="shrink-0">
+            <div class="shrink-0 flex items-center gap-4">
+                <a href="{{ route('telemetry') }}" class="sm:hidden text-ink-2 underline underline-offset-4 hover:text-ink whitespace-nowrap">
+                    Telemetry
+                </a>
                 <a href="{{ route('disclosure') }}" class="text-ink-2 underline underline-offset-4 hover:text-ink whitespace-nowrap">
                     Privacy, Terms &amp; Affiliate Disclosure
                 </a>

@@ -151,10 +151,35 @@ export function parseNaturalQuery(raw) {
 
     const directOnly = /non[\s-]*stop|direct/i.test(lower);
 
+    let workingPax = lower;
+    let children = 0;
+    const ageChildRe = /\b\d+\s*[-]?\s*(?:yrs?|years?|yo|y\/o|months?|mos?)(?:\s*[-]?\s*old)?\s*(?:child|kid|toddler|infant|baby)\b/gi;
+    const ageChildMatches = workingPax.match(ageChildRe);
+    if (ageChildMatches) {
+        children += ageChildMatches.length;
+        workingPax = workingPax.replace(ageChildRe, ' ');
+    }
+    const countedChildRe = /\b(\d+)\s*(?:children|child|kids?|toddlers?|infants?|babies|baby)\b/gi;
+    for (const m of workingPax.matchAll(countedChildRe)) {
+        children += Number(m[1]) || 0;
+    }
+    workingPax = workingPax.replace(countedChildRe, ' ');
+    const singleChildMatches = workingPax.match(/\b(?:and|with|\+|a|an)\s+(?:child|kid|toddler|infant|baby)\b/gi);
+    if (singleChildMatches) {
+        children += singleChildMatches.length;
+    }
+
     let passengers = 1;
-    const paxMatch = lower.match(/(\d+)\s*(adults?|passengers?|travelers?|travellers?|people)/i);
+    const paxMatch = workingPax.match(/\b(\d+)\s*(?:adults?|passengers?|travelers?|travellers?|people|persons|pax)\b/i);
+    const familyMatch = workingPax.match(/\b(?:family|group)\s+of\s+(\d+)\b/i);
     if (paxMatch) {
-        passengers = Math.min(9, Math.max(1, Number(paxMatch[1])));
+        passengers = Math.min(9, Math.max(1, Number(paxMatch[1]) + children));
+    } else if (familyMatch) {
+        passengers = Math.min(9, Math.max(1, Number(familyMatch[1])));
+    } else if (/\bcouple\b/i.test(workingPax)) {
+        passengers = Math.min(9, Math.max(1, 2 + children));
+    } else if (children > 0) {
+        passengers = Math.min(9, Math.max(1, 1 + children));
     }
 
     let targetCountry = null;
@@ -382,3 +407,4 @@ export function readTelemetrySnapshot() {
         };
     }
 }
+

@@ -35,6 +35,14 @@
     --color-sheen: oklch(99.5% 0.002 250 / 0.72);
     --color-stage-halo: oklch(93.8% 0.012 250 / 0.55);
 
+    /* Dark Obsidian 3D Globe Showcase */
+    --color-globe-bg: oklch(11.5% 0.022 256);
+    --color-globe-bg-deep: oklch(8.0% 0.024 258);
+    --color-globe-ink: oklch(96.0% 0.006 250);
+    --color-globe-muted: oklch(76.0% 0.012 250);
+    --color-globe-hud: oklch(20.0% 0.020 255 / 0.86);
+    --color-globe-border: oklch(30.0% 0.022 255);
+
     /* Typography */
     --font-display: 'Albert Sans', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
     --font-body: 'Albert Sans', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;

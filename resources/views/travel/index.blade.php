@@ -9,6 +9,7 @@
 @php
     $intent = $result['intent'] ?? null;
     $recommendations = $result['recommendations'] ?? [];
+    $hasResults = $result !== null && $intent !== null;
     $selectedOrigin = $intent?->originIata ?? strtoupper((string) request('origin_iata', 'DXB'));
     $selectedPassport = $intent?->passportCountry ?? strtoupper((string) request('passport_country', 'IN'));
     $selectedDepart = $intent?->departDate ?? (string) request('depart_date', now()->next(\Carbon\CarbonInterface::FRIDAY)->toDateString());
@@ -26,8 +27,31 @@
         'evisa' => 'eVisa Only',
     ];
 
+    $promptCards = [
+        [
+            'title' => 'Dubai, Indian passport',
+            'meta' => '3 days next weekend, 1,500 AED',
+            'query' => $sampleQueries[0] ?? 'I am in Dubai with an Indian passport, 3 days off next weekend, budget 1500 AED',
+        ],
+        [
+            'title' => 'Abu Dhabi, Pakistani passport',
+            'meta' => 'Non-stop, 4 days, under 1,800 AED',
+            'query' => $sampleQueries[1] ?? 'Non-stop from Abu Dhabi with a Pakistani passport for 4 days under 1800 AED',
+        ],
+        [
+            'title' => 'Dubai, Filipino passport',
+            'meta' => 'Visa-free, 3 days, under 1,600 AED',
+            'query' => $sampleQueries[2] ?? 'Visa-free from Dubai for 3 days under 1600 AED, Filipino passport',
+        ],
+        [
+            'title' => 'Riyadh, British passport',
+            'meta' => '3 days off, 2 adults, 2,000 AED',
+            'query' => $sampleQueries[3] ?? 'From Riyadh with a British passport, 3 days off, budget 2000 AED, 2 adults',
+        ],
+    ];
+
     $globeRoutes = [];
-    if ($result !== null && count($recommendations) > 0) {
+    if ($hasResults && count($recommendations) > 0) {
         foreach ($recommendations as $recItem) {
             $globeRoutes[] = [
                 'iata' => $recItem->offer->destinationIata,
@@ -43,7 +67,7 @@
                 'status' => $tcGlobe['status'] ?? 'visa_required',
             ];
         }
-    } elseif ($result === null) {
+    } elseif (!$hasResults) {
         $globeRoutes = [
             ['iata' => 'MCT', 'city' => 'Muscat', 'status' => 'visa_free'],
             ['iata' => 'TBS', 'city' => 'Tbilisi', 'status' => 'evisa'],
@@ -63,113 +87,239 @@
     x-data="{
         query: @js($rawQuery),
         showEditor: @js(request('mode') === 'manual'),
+        showGlobeOnResults: false,
         submitting: false,
-        pickSample(text) {
-            this.query = text;
+        resizeInput(el) {
+            if (!el) return;
+            el.style.height = 'auto';
+            el.style.height = Math.min(el.scrollHeight, 128) + 'px';
+        },
+        submitSearch() {
+            if (this.submitting) return;
             this.submitting = true;
             this.$nextTick(() => this.$refs.searchForm.submit());
+        },
+        pickSample(text) {
+            this.query = text;
+            this.submitSearch();
         }
     }"
+    x-init="$nextTick(() => resizeInput($refs.queryInput))"
 >
-    {{-- Apple Spotlight + Interactive 3D Three.js Globe Hero --}}
-    <section class="pt-10 pb-8 sm:pt-14 sm:pb-12">
-        <div class="app-container">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                <div class="lg:col-span-7 min-w-0">
-                    <h1 class="text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.06] tracking-[-0.03em] font-semibold text-ink max-w-[19ch]">
-                        Find where your passport can fly this weekend.
-                    </h1>
-                    <p class="mt-4 text-base sm:text-lg leading-relaxed text-ink-2 max-w-[46ch]">
-                        Enter your passport, city, days, and budget, or edit filters.
-                    </p>
+    @if (!$hasResults)
+        {{-- Landing Hero: Apple Spotlight + High-Contrast Obsidian 3D Globe --}}
+        <section class="pt-8 pb-8 sm:pt-14 sm:pb-12">
+            <div class="app-container">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    <div class="lg:col-span-7 min-w-0">
+                        <h1 class="text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.06] tracking-[-0.03em] font-semibold text-ink max-w-[19ch]">
+                            Find where your passport can fly this weekend.
+                        </h1>
+                        <p class="mt-3.5 text-base sm:text-lg leading-relaxed text-ink-2 max-w-[46ch]">
+                            Enter your passport, city, days, and budget, or edit filters.
+                        </p>
 
-                    <form x-ref="searchForm" method="GET" action="{{ route('home') }}" @submit="submitting = true" class="mt-7 max-w-[760px]">
-                        <div class="spotlight-shell">
-                            <div class="flex items-center flex-1 min-w-0">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-muted shrink-0 ml-2">
-                                    <circle cx="11" cy="11" r="7" />
-                                    <path d="m20 20-3.5-3.5" />
-                                </svg>
-                                <input
-                                    type="text"
-                                    name="q"
-                                    x-model="query"
-                                    data-spotlight-input
-                                    aria-label="Describe your weekend trip"
-                                    placeholder="Dubai with an Indian passport, 3 days off, budget 1500 AED"
-                                    class="spotlight-input"
-                                />
-                                <span class="kbd-hint mr-2" aria-hidden="true">⌘K</span>
+                        <form x-ref="searchForm" method="GET" action="{{ route('home') }}" @submit="submitting = true" class="mt-6 max-w-[760px]">
+                            <div class="spotlight-shell">
+                                <div class="flex items-start flex-1 min-w-0 gap-1.5">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-muted shrink-0 ml-1 mt-3">
+                                        <circle cx="11" cy="11" r="7" />
+                                        <path d="m20 20-3.5-3.5" />
+                                    </svg>
+                                    <textarea
+                                        x-ref="queryInput"
+                                        name="q"
+                                        rows="2"
+                                        x-model="query"
+                                        @input="resizeInput($event.target)"
+                                        @keydown.enter="if (!$event.shiftKey) { $event.preventDefault(); submitSearch(); }"
+                                        data-spotlight-input
+                                        aria-label="Describe your weekend trip"
+                                        placeholder="Dubai with an Indian passport, 3 days off, budget 1500 AED, 2 adults"
+                                        class="spotlight-input"
+                                    ></textarea>
+                                    <button
+                                        type="button"
+                                        x-show="query.length > 0"
+                                        x-cloak
+                                        @click="query = ''; $nextTick(() => { resizeInput($refs.queryInput); $refs.queryInput.focus(); })"
+                                        aria-label="Clear search query"
+                                        class="shrink-0 mt-2.5 px-2 py-1 text-xs font-medium text-muted hover:text-ink cursor-pointer"
+                                    >
+                                        Clear
+                                    </button>
+                                    <span class="kbd-hint mr-1 mt-2.5" aria-hidden="true">⌘K</span>
+                                </div>
+                                <button
+                                    type="submit"
+                                    :disabled="submitting"
+                                    class="btn-primary w-full md:w-auto shrink-0"
+                                >
+                                    <span x-text="submitting ? 'Searching…' : 'Find Trips'">Find Trips</span>
+                                </button>
                             </div>
+                        </form>
+
+                        {{-- Clean 2-Line Wrapped Sample Prompt Grid (Zero Horizontal Clipping on Mobile) --}}
+                        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-[760px]">
+                            @foreach ($promptCards as $card)
+                                <button
+                                    type="button"
+                                    @click="pickSample(@js($card['query']))"
+                                    class="prompt-chip"
+                                >
+                                    <span class="text-xs font-semibold text-ink">{{ $card['title'] }}</span>
+                                    <span class="text-xs text-muted">{{ $card['meta'] }}</span>
+                                </button>
+                            @endforeach
+                        </div>
+
+                        <div class="mt-4">
                             <button
-                                type="submit"
-                                :disabled="submitting"
-                                class="btn-primary shrink-0"
+                                type="button"
+                                @click="showEditor = !showEditor"
+                                class="text-xs font-medium text-accent hover:text-accent-hover underline underline-offset-4 whitespace-nowrap cursor-pointer"
                             >
-                                <span x-text="submitting ? 'Searching…' : 'Find Trips'">Find Trips</span>
+                                <span x-text="showEditor ? 'Hide filters' : 'Manual filters'">Manual filters</span>
                             </button>
                         </div>
-                    </form>
-
-                    <div class="mt-4 flex flex-wrap items-center gap-2 max-w-[760px]">
-                        @foreach ($sampleQueries as $sample)
-                            <button
-                                type="button"
-                                @click="pickSample(@js($sample))"
-                                class="btn-quiet text-left"
-                            >
-                                {{ $sample }}
-                            </button>
-                        @endforeach
                     </div>
 
-                    <div class="mt-4">
-                        <button
-                            type="button"
-                            @click="showEditor = !showEditor"
-                            class="text-xs font-medium text-accent hover:text-accent-hover underline underline-offset-4 whitespace-nowrap cursor-pointer"
-                        >
-                            <span x-text="showEditor ? 'Hide filters' : 'Manual filters'">Manual filters</span>
-                        </button>
-                    </div>
-                </div>
-
-                {{-- Interactive Three.js 3D Globe --}}
-                <div class="lg:col-span-5 min-w-0">
-                    <div class="globe-stage">
-                        <canvas
-                            class="globe-canvas"
-                            data-flight-globe
-                            data-origin="{{ $selectedOrigin }}"
-                            data-routes='@json($globeRoutes)'
-                            role="img"
-                            aria-label="Interactive 3D globe showing weekend flight corridors from {{ $selectedOrigin }}"
-                        ></canvas>
-                        <div class="globe-hud">
-                            <span class="rounded-pill bg-paper-2 border border-rule px-3 py-1 text-xs font-medium text-ink-2 tabular-nums">
-                                <span class="mono-code text-ink">{{ $selectedOrigin }}</span>
-                                <span data-globe-caption class="ml-1.5">Drag to orbit</span>
-                            </span>
-                            <button
-                                type="button"
-                                data-globe-toggle
-                                aria-pressed="true"
-                                class="globe-toggle"
-                            >
-                                <span data-globe-toggle-label>Pause globe</span>
-                            </button>
+                    {{-- High-Contrast Apple Obsidian 3D Globe --}}
+                    <div class="lg:col-span-5 min-w-0">
+                        <div class="globe-stage">
+                            <canvas
+                                class="globe-canvas"
+                                data-flight-globe
+                                data-origin="{{ $selectedOrigin }}"
+                                data-routes='@json($globeRoutes)'
+                                role="img"
+                                aria-label="Interactive 3D globe showing weekend flight corridors from {{ $selectedOrigin }}"
+                            ></canvas>
+                            <div class="globe-hud">
+                                <span class="globe-pill tabular-nums">
+                                    <span class="mono-code">{{ $selectedOrigin }}</span>
+                                    <span data-globe-caption>Drag to orbit</span>
+                                </span>
+                                <button
+                                    type="button"
+                                    data-globe-toggle
+                                    aria-pressed="true"
+                                    class="globe-toggle"
+                                >
+                                    <span data-globe-toggle-label>Pause globe</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    @else
+        {{-- Compact Results Command Bar (Results Appear Immediately Above the Fold on Mobile) --}}
+        <section class="pt-5 pb-4 sm:pt-7 sm:pb-5">
+            <div class="app-container">
+                <form x-ref="searchForm" method="GET" action="{{ route('home') }}" @submit="submitting = true">
+                    <div class="spotlight-shell">
+                        <div class="flex items-start flex-1 min-w-0 gap-1.5">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-muted shrink-0 ml-1 mt-3">
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="m20 20-3.5-3.5" />
+                            </svg>
+                            <textarea
+                                x-ref="queryInput"
+                                name="q"
+                                rows="2"
+                                x-model="query"
+                                @input="resizeInput($event.target)"
+                                @keydown.enter="if (!$event.shiftKey) { $event.preventDefault(); submitSearch(); }"
+                                data-spotlight-input
+                                aria-label="Describe your weekend trip"
+                                placeholder="Dubai with an Indian passport, 3 days off, budget 1500 AED"
+                                class="spotlight-input"
+                            ></textarea>
+                            <button
+                                type="button"
+                                x-show="query.length > 0"
+                                x-cloak
+                                @click="query = ''; $nextTick(() => { resizeInput($refs.queryInput); $refs.queryInput.focus(); })"
+                                aria-label="Clear search query"
+                                class="shrink-0 mt-2.5 px-2 py-1 text-xs font-medium text-muted hover:text-ink cursor-pointer"
+                            >
+                                Clear
+                            </button>
+                            <span class="kbd-hint mr-1 mt-2.5" aria-hidden="true">⌘K</span>
+                        </div>
+                        <button
+                            type="submit"
+                            :disabled="submitting"
+                            class="btn-primary w-full md:w-auto shrink-0"
+                        >
+                            <span x-text="submitting ? 'Searching…' : 'Find Trips'">Find Trips</span>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button
+                            type="button"
+                            @click="showEditor = !showEditor"
+                            class="btn-quiet"
+                        >
+                            <span x-text="showEditor ? 'Hide filters' : 'Edit filters'">Edit filters</span>
+                        </button>
+                        <button
+                            type="button"
+                            @click="showGlobeOnResults = !showGlobeOnResults"
+                            class="btn-quiet"
+                        >
+                            <span x-text="showGlobeOnResults ? 'Hide 3D map' : 'Show 3D route map'">Show 3D route map</span>
+                        </button>
+                    </div>
+                    <a href="{{ route('home') }}" class="text-xs font-medium text-muted hover:text-ink underline underline-offset-4">
+                        Reset search
+                    </a>
+                </div>
+
+                {{-- Collapsible Compact 3D Route Map on Results --}}
+                <div class="drawer-grid" :class="showGlobeOnResults && 'is-open'">
+                    <div class="drawer-inner">
+                        <div class="mt-4 globe-stage globe-stage--compact">
+                            <canvas
+                                class="globe-canvas"
+                                data-flight-globe
+                                data-origin="{{ $selectedOrigin }}"
+                                data-routes='@json($globeRoutes)'
+                                role="img"
+                                aria-label="Interactive 3D globe showing weekend flight corridors from {{ $selectedOrigin }}"
+                            ></canvas>
+                            <div class="globe-hud">
+                                <span class="globe-pill tabular-nums">
+                                    <span class="mono-code">{{ $selectedOrigin }}</span>
+                                    <span data-globe-caption>Drag to orbit</span>
+                                </span>
+                                <button
+                                    type="button"
+                                    data-globe-toggle
+                                    aria-pressed="true"
+                                    class="globe-toggle"
+                                >
+                                    <span data-globe-toggle-label>Pause globe</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endif
 
     <div class="app-container">
         {{-- Manual / Editable Filter Drawer (Grid-Row Smooth Accordion) --}}
         <div class="drawer-grid" :class="showEditor && 'is-open'" x-cloak>
             <div class="drawer-inner">
-                <section aria-label="Deterministic search filters" class="bg-paper-2 rounded-card border border-rule p-6 mb-8">
+                <section aria-label="Deterministic search filters" class="bg-paper-2 rounded-card border border-rule p-5 sm:p-6 mb-6">
                     <div class="flex items-center justify-between gap-4 mb-5">
                         <div>
                             <h2 class="text-base font-semibold text-ink">Deterministic search filters</h2>
@@ -256,31 +406,21 @@
             </div>
         </div>
 
-        @if ($result !== null && $intent !== null)
+        @if ($hasResults)
             {{-- Editable Filter Summary Tray --}}
-            <section aria-label="Active search filters" class="bg-paper-3 rounded-tray p-4 sm:p-5 mb-6">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex flex-wrap items-center gap-2 text-xs">
-                        <span class="font-semibold text-ink-2 mr-1">Active filters</span>
-                        <span class="rounded-pill bg-paper-2 px-3 py-1 font-medium text-ink">From: {{ $intent->originIata }}</span>
-                        <span class="rounded-pill bg-paper-2 px-3 py-1 font-medium text-ink">Passport: {{ $intent->passportCountry }}</span>
-                        <span class="rounded-pill bg-paper-2 px-3 py-1 font-medium text-ink tabular-nums">{{ $intent->departDate }} to {{ $intent->returnDate }} ({{ $intent->tripDays }}d)</span>
-                        <span class="rounded-pill bg-paper-2 px-3 py-1 font-medium text-ink tabular-nums">Budget: {{ $intent->budgetAmount !== null ? number_format($intent->budgetAmount) . ' ' . $intent->budgetCurrency : 'Any (' . $intent->budgetCurrency . ')' }}</span>
-                        <span class="rounded-pill bg-info-tint px-3 py-1 font-medium text-info">Visa: {{ str_replace('_', ' ', ucfirst($intent->visaPreference)) }}</span>
-                        <span class="rounded-pill bg-paper-2 px-3 py-1 font-medium text-ink">Direct: {{ $intent->directOnly ? 'Yes' : 'No' }}</span>
-                        <span class="rounded-pill bg-paper-2 px-3 py-1 font-medium text-ink tabular-nums">{{ $intent->passengers }} {{ $intent->passengers === 1 ? 'Traveler' : 'Travelers' }}</span>
-                    </div>
-
-                    <button
-                        type="button"
-                        @click="showEditor = !showEditor"
-                        class="btn-quiet bg-paper-2 shrink-0"
-                    >
-                        Edit filters
-                    </button>
+            <section aria-label="Active search filters" class="bg-paper-3 rounded-tray p-4 sm:p-5 mb-5">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span class="font-semibold text-ink-2 mr-1">Active filters</span>
+                    <span class="rounded-pill bg-paper-2 px-3 py-1 font-medium text-ink">From: {{ $intent->originIata }}</span>
+                    <span class="rounded-pill bg-paper-2 px-3 py-1 font-medium text-ink">Passport: {{ $intent->passportCountry }}</span>
+                    <span class="rounded-pill bg-paper-2 px-3 py-1 font-medium text-ink tabular-nums">{{ $intent->departDate }} to {{ $intent->returnDate }} ({{ $intent->tripDays }}d)</span>
+                    <span class="rounded-pill bg-paper-2 px-3 py-1 font-medium text-ink tabular-nums">Budget: {{ $intent->budgetAmount !== null ? number_format($intent->budgetAmount) . ' ' . $intent->budgetCurrency : 'Any (' . $intent->budgetCurrency . ')' }}</span>
+                    <span class="rounded-pill bg-info-tint px-3 py-1 font-medium text-info">Visa: {{ str_replace('_', ' ', ucfirst($intent->visaPreference)) }}</span>
+                    <span class="rounded-pill bg-paper-2 px-3 py-1 font-medium text-ink">Direct: {{ $intent->directOnly ? 'Yes' : 'No' }}</span>
+                    <span class="rounded-pill bg-paper-2 px-3 py-1 font-medium text-ink tabular-nums">{{ $intent->passengers }} {{ $intent->passengers === 1 ? 'Traveler' : 'Travelers' }}</span>
                 </div>
 
-                <dl class="mt-3.5 pt-3 border-t border-rule flex flex-wrap items-center gap-x-6 gap-y-1.5 text-xs text-muted">
+                <dl class="mt-3 pt-3 border-t border-rule flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-muted">
                     <div class="flex items-center gap-1.5">
                         <dt>Parser</dt>
                         <dd class="font-medium text-ink-2">{{ $intent->parserUsed }}</dd>
@@ -302,7 +442,7 @@
                         <dd class="font-medium text-ink-2">{{ \Carbon\Carbon::parse($result['fetched_at'] ?? now())->diffForHumans() }}</dd>
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <dt>Eligible destinations</dt>
+                        <dt>Eligible</dt>
                         <dd class="font-medium text-ink-2 tabular-nums">{{ $result['eligible_count'] }}</dd>
                     </div>
                 </dl>
@@ -310,13 +450,13 @@
 
             {{-- Notices for Fixture Mode or AI Fallback --}}
             @if ($result['provider_used'] === 'fixture')
-                <div class="mb-5 rounded-control bg-warning-tint px-5 py-3.5 text-xs sm:text-sm text-warning">
+                <div class="mb-5 rounded-control bg-warning-tint px-4 sm:px-5 py-3.5 text-xs sm:text-sm text-warning">
                     <strong class="font-semibold">Dev Fixture Fares:</strong> Showing sample flight fares offline. Add Gemini and Travelpayouts keys in <code class="mono-code">.env</code> for live pricing.
                 </div>
             @endif
 
             @if ($intent->hadFallback)
-                <div class="mb-5 rounded-control bg-info-tint px-5 py-3.5 text-xs sm:text-sm text-info">
+                <div class="mb-5 rounded-control bg-info-tint px-4 sm:px-5 py-3.5 text-xs sm:text-sm text-info">
                     <strong class="font-semibold">Graceful Fallback Active:</strong> AI parsing was unavailable or timed out, so deterministic parsing handled your query automatically. Refine any chip above with Edit filters.
                 </div>
             @endif
@@ -341,7 +481,7 @@
                         default => 'Check Embassy Rules',
                     };
                 @endphp
-                <section class="mb-8 rounded-card bg-paper-2 border border-rule p-6">
+                <section class="mb-7 rounded-card bg-paper-2 border border-rule p-5 sm:p-6">
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
                         <div class="{{ ($tcOffer !== null && !empty($tcLinks['flight'])) ? 'md:col-span-8' : 'md:col-span-12' }} space-y-2.5 min-w-0">
                             <div class="flex flex-wrap items-center gap-2.5">
@@ -430,7 +570,7 @@
                         @endphp
 
                         <article
-                            class="boarding-pass flex flex-col justify-between p-6"
+                            class="boarding-pass flex flex-col justify-between p-5 sm:p-6"
                             data-globe-focus="{{ $offer->destinationIata }}"
                             data-reveal
                             style="--i: {{ $loop->index }}"
@@ -557,7 +697,7 @@
         @else
             {{-- Sticky Diptych: Popular Weekend Routes (No Middle Dots, Scroll-Choreographed) --}}
             @if (!empty($popularLandingRoutes))
-                <section class="mt-8 pt-12 border-t border-rule" data-scroll-item>
+                <section class="mt-6 pt-10 border-t border-rule" data-scroll-item>
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
                         <div class="lg:col-span-5 sticky-pane">
                             <h2 class="text-[clamp(1.5rem,2.5vw,2rem)] leading-tight tracking-[-0.025em] font-semibold text-ink">
@@ -590,7 +730,7 @@
             @endif
 
             {{-- Three-Column Hairline Spec Strip (Replaces Generic 3-Card Boxes) --}}
-            <section aria-label="How Fly-Weekender works" class="mt-14 pt-10 border-t border-rule" data-scroll-item>
+            <section aria-label="How Fly-Weekender works" class="mt-12 pt-10 border-t border-rule" data-scroll-item>
                 <dl class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <div>
                         <dt class="text-base font-semibold text-ink">Deterministic visa rules</dt>

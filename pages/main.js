@@ -9,8 +9,15 @@ window.flyWeekenderPages = () => ({
     view: 'finder',
     query: '',
     showEditor: false,
+    showGlobeOnResults: false,
     result: null,
     sampleQueries: SAMPLE_QUERIES,
+    promptCards: [
+        { title: 'Dubai, Indian passport', meta: '3 days next weekend, 1,500 AED', query: SAMPLE_QUERIES[0] },
+        { title: 'Abu Dhabi, Pakistani passport', meta: 'Non-stop, 4 days, under 1,800 AED', query: SAMPLE_QUERIES[1] },
+        { title: 'Dubai, Filipino passport', meta: 'Visa-free, 3 days, under 1,600 AED', query: SAMPLE_QUERIES[2] },
+        { title: 'Riyadh, British passport', meta: '3 days off, 2 adults, 2,000 AED', query: SAMPLE_QUERIES[3] },
+    ],
     popularRoutes: POPULAR_LANDING_ROUTES,
     popularOrigins: AIRPORTS.filter((a) => a.isPopularOrigin),
     passports: PASSPORTS,
@@ -26,6 +33,12 @@ window.flyWeekenderPages = () => ({
         visaPreference: 'any_eligible',
         passengers: 1,
         directOnly: false,
+    },
+
+    resizeInput(el) {
+        if (!el) return;
+        el.style.height = 'auto';
+        el.style.height = `${Math.min(el.scrollHeight, 128)}px`;
     },
 
     init() {
@@ -190,3 +203,4 @@ window.flyWeekenderPages = () => ({
 
 window.Alpine = Alpine;
 Alpine.start();
+

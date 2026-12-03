@@ -426,19 +426,47 @@ class RuleBasedFallbackParser implements IntentParserInterface
 
     private function extractPassengers(string $normalized, int $default): int
     {
-        if (preg_match('/\b(\d+)\s*(?:adults?|passengers?|people|persons|travelers?|travellers?|pax)\b/', $normalized, $match)) {
+        $working = $normalized;
+        $children = 0;
+
+        // Age-qualified singular child (e.g. "2yrs child", "3 year old toddler", "18 months baby") counts as 1 child, not N.
+        $ageChildPattern = '/\b\d+\s*[-]?\s*(?:yrs?|years?|yo|y\/o|months?|mos?)(?:\s*[-]?\s*old)?\s*(?:child|kid|toddler|infant|baby)\b/i';
+        if (preg_match_all($ageChildPattern, $working, $ageMatches) > 0) {
+            $children += count($ageMatches[0]);
+            $working = preg_replace($ageChildPattern, ' ', $working) ?? $working;
+        }
+
+        // Explicitly counted children (e.g. "2 kids", "1 child", "2 infants")
+        $countedChildPattern = '/\b(\d+)\s*(?:children|child|kids?|toddlers?|infants?|babies|baby)\b/i';
+        if (preg_match_all($countedChildPattern, $working, $kidMatches) > 0) {
+            foreach ($kidMatches[1] as $count) {
+                $children += (int) $count;
+            }
+            $working = preg_replace($countedChildPattern, ' ', $working) ?? $working;
+        }
+
+        // Uncounted singular child (e.g. "and a child", "with baby")
+        if (preg_match_all('/\b(?:and|with|\+|a|an)\s+(?:child|kid|toddler|infant|baby)\b/i', $working, $singleKidMatches) > 0) {
+            $children += count($singleKidMatches[0]);
+        }
+
+        if (preg_match('/\b(\d+)\s*(?:adults?|passengers?|people|persons|travelers?|travellers?|pax)\b/i', $working, $match)) {
+            return max(1, min(9, (int) $match[1] + $children));
+        }
+
+        if (preg_match('/\b(?:family|group)\s+of\s+(\d+)\b/i', $working, $match)) {
             return max(1, min(9, (int) $match[1]));
         }
 
-        if (preg_match('/\b(?:family|group)\s+of\s+(\d+)\b/', $normalized, $match)) {
-            return max(1, min(9, (int) $match[1]));
+        if (preg_match('/\bcouple\b/i', $working)) {
+            return max(1, min(9, 2 + $children));
         }
 
-        if (preg_match('/\bcouple\b/', $normalized)) {
-            return 2;
+        if ($children > 0) {
+            return max(1, min(9, 1 + $children));
         }
 
-        if (preg_match('/\bsolo\b/', $normalized)) {
+        if (preg_match('/\bsolo\b/i', $working)) {
             return 1;
         }
 

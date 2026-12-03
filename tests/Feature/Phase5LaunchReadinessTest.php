@@ -171,4 +171,15 @@ class Phase5LaunchReadinessTest extends TestCase
         $this->assertSame('Oman Air (WY)', $offers[0]->airline);
         $this->assertSame('MCT', $offers[0]->destinationIata);
     }
+
+    public function test_passenger_parser_counts_adults_plus_age_qualified_child_accurately(): void
+    {
+        $parser = app(RuleBasedFallbackParser::class);
+
+        $withToddler = $parser->parse('I am in Dubai with an Indian passport, 3 days off, budget 1500 AED, 2 adults and 2yrs child');
+        $this->assertSame(3, $withToddler->passengers);
+
+        $withTwoKids = $parser->parse('Dubai Indian passport 4 days budget 3000 AED 2 adults and 2 kids');
+        $this->assertSame(4, $withTwoKids->passengers);
+    }
 }
