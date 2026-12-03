@@ -22,6 +22,18 @@ readonly class FlightOfferDTO
         public bool $isLive,
     ) {}
 
+    public function durationLabel(): string
+    {
+        $hours = intdiv($this->durationMinutes, 60);
+        $mins = $this->durationMinutes % 60;
+
+        if ($hours <= 0) {
+            return "{$mins}m";
+        }
+
+        return $mins > 0 ? "{$hours}h {$mins}m" : "{$hours}h";
+    }
+
     /**
      * @return array<string, mixed>
      */

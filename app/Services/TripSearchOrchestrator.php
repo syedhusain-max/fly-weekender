@@ -15,6 +15,14 @@ use Illuminate\Support\Facades\Cache;
 
 class TripSearchOrchestrator
 {
+    private const FX_FROM_AED = [
+        'AED' => 1.0,
+        'USD' => 0.272,
+        'EUR' => 0.252,
+        'GBP' => 0.214,
+        'INR' => 22.9,
+    ];
+
     public function __construct(
         private readonly IntentParserInterface $intentParser,
         private readonly RuleBasedFallbackParser $normalizer,
@@ -91,14 +99,17 @@ class TripSearchOrchestrator
      */
     private function executeForIntent(SearchIntentDTO $intent, float $startedAt): array
     {
-        $visaData = $this->visaEligibility->eligibleDestinations(
+        $visaData = $this->visaEligibility->eligibleDestinationsForGroup(
             originIata: $intent->originIata,
-            passportCountry: $intent->passportCountry,
+            passports: $intent->allPassports(),
             visaPreference: $intent->visaPreference,
+            hasGccResidency: $intent->hasGccResidency,
+            hasUsUkSchengenVisa: $intent->hasUsUkSchengenVisa,
         );
 
         $eligibleIatas = $visaData['eligible_iatas'];
         $rulesByIata = $visaData['rules_by_iata'];
+        $groupBreakdownByIata = $visaData['group_breakdown_by_iata'];
 
         $cacheHit = true;
         $ttl = max(60, (int) config('travel.cache_ttl_seconds', 900));
@@ -121,6 +132,10 @@ class TripSearchOrchestrator
         );
 
         $subIdBase = substr(md5($intent->originIata . '|' . $intent->passportCountry . '|' . $intent->departDate), 0, 10);
+        $destinationsMeta = (array) config('destinations.destinations', []);
+        $fx = self::FX_FROM_AED[$intent->budgetCurrency] ?? 1.0;
+        $nights = max(1, $intent->tripDays - 1);
+        $rooms = (int) ceil($intent->passengers / 2);
 
         $recommendations = [];
         foreach ($offers as $offer) {
@@ -129,31 +144,62 @@ class TripSearchOrchestrator
                 continue;
             }
 
+            $meta = (array) ($destinationsMeta[$offer->destinationIata] ?? []);
+            $hotelPerNightAed = (float) ($meta['hotel_per_night_aed'] ?? 260);
+            $visaFeeAed = $rule['status'] === 'visa_free' ? 0.0 : (float) ($meta['visa_fee_aed'] ?? 75);
+
+            $estimatedHotelTotal = round($hotelPerNightAed * $fx * $nights * $rooms, 0);
+            $estimatedVisaFee = round($visaFeeAed * $fx * $intent->passengers, 0);
+            $estimatedTripTotal = round($offer->price + $estimatedHotelTotal + $estimatedVisaFee, 0);
+
             $fitsBudget = $intent->budgetAmount === null || $offer->price <= $intent->budgetAmount;
             $subId = "v1_{$subIdBase}_{$offer->destinationIata}";
+
+            [$matchScore, $matchReason] = $this->scoreRecommendation($intent, $offer, $rule, $meta, $fitsBudget);
 
             $recommendations[] = new TripRecommendationDTO(
                 offer: $offer,
                 visaRule: $rule,
                 fitsBudget: $fitsBudget,
                 affiliateLinks: $this->linkBuilder->buildLinks($offer, $subId),
+                estimatedHotelTotal: $estimatedHotelTotal,
+                estimatedVisaFee: $estimatedVisaFee,
+                estimatedTripTotal: $estimatedTripTotal,
+                matchScore: $matchScore,
+                matchReason: $matchReason,
+                destinationMeta: $meta,
+                groupVisaBreakdown: $groupBreakdownByIata[$offer->destinationIata] ?? [],
             );
         }
 
         $targetCountry = $intent->targetCountry;
         $targetCheck = null;
         if ($targetCountry !== null) {
-            $targetCheck = $this->visaEligibility->checkTargetCountry($intent->passportCountry, $targetCountry);
+            $targetCheck = $this->visaEligibility->checkTargetCountry(
+                passportCountry: $intent->passportCountry,
+                targetCountry: $targetCountry,
+                hasGccResidency: $intent->hasGccResidency,
+                hasUsUkSchengenVisa: $intent->hasUsUkSchengenVisa,
+            );
         }
 
         $targetIata = $targetCheck['destination_iata'] ?? null;
+        $requestedVibe = $intent->vibe;
 
-        usort($recommendations, function (TripRecommendationDTO $a, TripRecommendationDTO $b) use ($targetIata): int {
+        usort($recommendations, function (TripRecommendationDTO $a, TripRecommendationDTO $b) use ($targetIata, $requestedVibe): int {
             if ($targetIata !== null) {
                 $aTarget = $a->offer->destinationIata === $targetIata;
                 $bTarget = $b->offer->destinationIata === $targetIata;
                 if ($aTarget !== $bTarget) {
                     return $aTarget ? -1 : 1;
+                }
+            }
+
+            if ($requestedVibe !== null) {
+                $aVibe = in_array($requestedVibe, (array) ($a->destinationMeta['vibes'] ?? []), true);
+                $bVibe = in_array($requestedVibe, (array) ($b->destinationMeta['vibes'] ?? []), true);
+                if ($aVibe !== $bVibe) {
+                    return $aVibe ? -1 : 1;
                 }
             }
 
@@ -193,6 +239,24 @@ class TripSearchOrchestrator
             }
         }
 
+        $bestPick = null;
+        if ($recommendations !== []) {
+            $top = $recommendations[0];
+            $bestPick = [
+                'city' => $top->offer->destinationCity,
+                'country' => $top->offer->destinationCountry,
+                'iata' => $top->offer->destinationIata,
+                'flag' => (string) ($top->destinationMeta['flag'] ?? '✈️'),
+                'match_score' => $top->matchScore,
+                'reason' => $top->matchReason,
+                'flight_price' => $top->offer->price,
+                'trip_total' => $top->estimatedTripTotal,
+                'currency' => $top->offer->currency,
+                'visa_status' => (string) ($top->visaRule['status'] ?? 'visa_free'),
+                'unlocked_by' => $top->visaRule['unlocked_by'] ?? null,
+            ];
+        }
+
         $latencyMs = max(1, (int) round((microtime(true) - $startedAt) * 1000));
         $fetchedAt = $offers[0]->fetchedAt ?? now()->toIso8601String();
         $errorCode = $this->resolveErrorCode($intent, count($recommendations));
@@ -221,7 +285,73 @@ class TripSearchOrchestrator
             'eligible_count' => count($eligibleIatas),
             'fetched_at' => $fetchedAt,
             'target_check' => $targetCheck,
+            'best_pick' => $bestPick,
         ];
+    }
+
+    /**
+     * Deterministically score a weekend recommendation (74–99) and generate a human-readable rationale.
+     *
+     * @param  array<string, mixed>  $rule
+     * @param  array<string, mixed>  $meta
+     * @return array{0: int, 1: string}
+     */
+    private function scoreRecommendation(
+        SearchIntentDTO $intent,
+        FlightOfferDTO $offer,
+        array $rule,
+        array $meta,
+        bool $fitsBudget,
+    ): array {
+        $score = 76;
+        $reasons = [];
+
+        if ($rule['status'] === 'visa_free') {
+            $score += 8;
+            $reasons[] = 'Visa-free entry';
+        } elseif ($rule['status'] === 'visa_on_arrival') {
+            $score += 5;
+            $reasons[] = 'Visa on Arrival';
+        } else {
+            $score += 3;
+            $reasons[] = 'Fast eVisa';
+        }
+
+        if (($rule['unlocked_by'] ?? null) === 'gcc_residency') {
+            $reasons[0] = 'Unlocked by UAE/GCC ID';
+        } elseif (($rule['unlocked_by'] ?? null) === 'us_uk_schengen') {
+            $reasons[0] = 'Unlocked by US/UK/Schengen visa';
+        }
+
+        if ($offer->transfers === 0) {
+            $score += 6;
+            $reasons[] = 'Non-stop ' . $offer->durationLabel();
+        } else {
+            $reasons[] = $offer->transfers . ' stop · ' . $offer->durationLabel();
+        }
+
+        if ($fitsBudget) {
+            $score += 5;
+            if ($intent->budgetAmount !== null && $intent->budgetAmount > 0) {
+                $pctSaved = (int) round((1 - ($offer->price / $intent->budgetAmount)) * 100);
+                if ($pctSaved >= 15) {
+                    $score += 2;
+                    $reasons[] = "{$pctSaved}% under flight budget";
+                } else {
+                    $reasons[] = 'Within budget';
+                }
+            }
+        } else {
+            $score -= 4;
+            $reasons[] = 'Slightly above flight cap';
+        }
+
+        if ($intent->vibe !== null && in_array($intent->vibe, (array) ($meta['vibes'] ?? []), true)) {
+            $score += 2;
+            $reasons[] = ucfirst($intent->vibe) . ' match';
+        }
+
+        return [max(72, min(99, $score)), implode(' · ', array_slice($reasons, 0, 3))];
     }
 
     private function resolveErrorCode(SearchIntentDTO $intent, int $resultsCount): ?string

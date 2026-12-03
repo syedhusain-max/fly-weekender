@@ -6,6 +6,7 @@ readonly class SearchIntentDTO
 {
     /**
      * @param  array<int, string>  $notes
+     * @param  array<int, string>  $companionPassports
      */
     public function __construct(
         public string $originIata,
@@ -21,11 +22,30 @@ readonly class SearchIntentDTO
         public string $rawQuery,
         public string $parserUsed,
         public bool $hadFallback = false,
-        public ?int $promptTokens = null,
-        public ?int $outputTokens = null,
+        ?int $promptTokens = null,
+        ?int $outputTokens = null,
         public array $notes = [],
         public ?string $targetCountry = null,
-    ) {}
+        public bool $hasGccResidency = false,
+        public bool $hasUsUkSchengenVisa = false,
+        public array $companionPassports = [],
+        public ?string $vibe = null,
+    ) {
+        $this->promptTokens = $promptTokens;
+        $this->outputTokens = $outputTokens;
+    }
+
+    public ?int $promptTokens;
+
+    public ?int $outputTokens;
+
+    /**
+     * @return array<int, string>
+     */
+    public function allPassports(): array
+    {
+        return array_values(array_unique(array_merge([$this->passportCountry], $this->companionPassports)));
+    }
 
     /**
      * @return array<string, mixed>
@@ -50,7 +70,10 @@ readonly class SearchIntentDTO
             'output_tokens' => $this->outputTokens,
             'notes' => $this->notes,
             'target_country' => $this->targetCountry,
+            'has_gcc_residency' => $this->hasGccResidency,
+            'has_us_uk_schengen' => $this->hasUsUkSchengenVisa,
+            'companion_passports' => $this->companionPassports,
+            'vibe' => $this->vibe,
         ];
     }
 }
-

@@ -34,16 +34,41 @@ class RuleBasedFallbackParser implements IntentParserInterface
     private const PASSPORT_ALIASES = [
         'united kingdom' => 'GB',
         'united states' => 'US',
+        'south african' => 'ZA',
+        'south africa' => 'ZA',
+        'saudi arabia' => 'SA',
         'philippines' => 'PH',
         'philippine' => 'PH',
+        'bangladeshi' => 'BD',
+        'bangladesh' => 'BD',
+        'sri lankan' => 'LK',
+        'sri lanka' => 'LK',
         'pakistani' => 'PK',
         'pakistan' => 'PK',
         'filipino' => 'PH',
         'american' => 'US',
+        'canadian' => 'CA',
+        'egyptian' => 'EG',
+        'jordanian' => 'JO',
+        'lebanese' => 'LB',
+        'nigerian' => 'NG',
         'british' => 'GB',
         'emirati' => 'AE',
+        'kuwaiti' => 'KW',
+        'nepali' => 'NP',
+        'nepalese' => 'NP',
+        'qatari' => 'QA',
         'indian' => 'IN',
         'india' => 'IN',
+        'egypt' => 'EG',
+        'jordan' => 'JO',
+        'lebanon' => 'LB',
+        'canada' => 'CA',
+        'nepal' => 'NP',
+        'saudi' => 'SA',
+        'qatar' => 'QA',
+        'kuwait' => 'KW',
+        'nigeria' => 'NG',
         'pinoy' => 'PH',
         'paki' => 'PK',
         'brit' => 'GB',
@@ -52,6 +77,8 @@ class RuleBasedFallbackParser implements IntentParserInterface
         'uk' => 'GB',
         'us' => 'US',
     ];
+
+    private const ALLOWED_VIBES = ['beach', 'mountains', 'city', 'family', 'halal'];
 
     private const ALLOWED_CURRENCIES = ['AED', 'USD', 'INR', 'GBP', 'EUR'];
 
@@ -144,6 +171,10 @@ class RuleBasedFallbackParser implements IntentParserInterface
         $directOnly = (bool) preg_match('/\b(non[\s-]?stop|nonstop|direct)\b/i', $rawQuery);
         $passengers = $this->extractPassengers($normalized, (int) ($defaults['passengers'] ?? 1));
         $targetCountry = $this->extractTargetCountry($normalized, $defaults['target_country'] ?? null);
+        $hasGccResidency = (bool) ($defaults['has_gcc_residency'] ?? false) || $this->extractGccResidency($normalized);
+        $hasUsUkSchengen = (bool) ($defaults['has_us_uk_schengen'] ?? false) || $this->extractUsUkSchengen($normalized);
+        $vibe = $this->extractVibe($normalized, isset($defaults['vibe']) ? (string) $defaults['vibe'] : null);
+        $companionPassports = is_array($defaults['companion_passports'] ?? null) ? $defaults['companion_passports'] : [];
 
         return $this->normalizeCandidate(
             candidate: [
@@ -157,6 +188,10 @@ class RuleBasedFallbackParser implements IntentParserInterface
                 'direct_only' => $directOnly,
                 'passengers' => $passengers,
                 'target_country' => $targetCountry,
+                'has_gcc_residency' => $hasGccResidency,
+                'has_us_uk_schengen' => $hasUsUkSchengen,
+                'companion_passports' => $companionPassports,
+                'vibe' => $vibe,
             ],
             rawQuery: $rawQuery,
             parserUsed: 'rule_fallback',
@@ -232,6 +267,23 @@ class RuleBasedFallbackParser implements IntentParserInterface
         $passengers = max(1, min(9, (int) ($candidate['passengers'] ?? 1)));
         $directOnly = (bool) ($candidate['direct_only'] ?? false);
         $targetCountry = $this->normalizeTargetCountry($candidate['target_country'] ?? null, $originCandidate);
+        $hasGccResidency = (bool) ($candidate['has_gcc_residency'] ?? false);
+        $hasUsUkSchengen = (bool) ($candidate['has_us_uk_schengen'] ?? false);
+
+        $rawCompanions = $candidate['companion_passports'] ?? [];
+        $companionPassports = [];
+        if (is_array($rawCompanions)) {
+            foreach ($rawCompanions as $cp) {
+                $code = strtoupper(trim((string) $cp));
+                if (preg_match('/^[A-Z]{2}$/', $code) && $code !== $passportCandidate) {
+                    $companionPassports[] = $code;
+                }
+            }
+        }
+        $companionPassports = array_slice(array_values(array_unique($companionPassports)), 0, 3);
+
+        $vibeRaw = strtolower(trim((string) ($candidate['vibe'] ?? '')));
+        $vibe = in_array($vibeRaw, self::ALLOWED_VIBES, true) ? $vibeRaw : null;
 
         return new SearchIntentDTO(
             originIata: $originCandidate,
@@ -251,6 +303,10 @@ class RuleBasedFallbackParser implements IntentParserInterface
             outputTokens: $outputTokens,
             notes: array_values(array_unique($notes)),
             targetCountry: $targetCountry,
+            hasGccResidency: $hasGccResidency,
+            hasUsUkSchengenVisa: $hasUsUkSchengen,
+            companionPassports: $companionPassports,
+            vibe: $vibe,
         );
     }
 
@@ -468,6 +524,37 @@ class RuleBasedFallbackParser implements IntentParserInterface
 
         if (preg_match('/\bsolo\b/i', $working)) {
             return 1;
+        }
+
+        return $default;
+    }
+
+    private function extractGccResidency(string $normalized): bool
+    {
+        return (bool) preg_match('/\b(uae\s+residen\w*|gcc\s+residen\w*|emirates\s+id|iqama|qatar\s+id|qid|golden\s+visa|dubai\s+residen\w*)\b/i', $normalized);
+    }
+
+    private function extractUsUkSchengen(string $normalized): bool
+    {
+        return (bool) preg_match('/\b(us\s+visa|usa\s+visa|b1\/b2|uk\s+visa|schengen\s+visa|valid\s+schengen|have\s+schengen)\b/i', $normalized);
+    }
+
+    private function extractVibe(string $normalized, ?string $default): ?string
+    {
+        if (preg_match('/\b(beach|island|resort|sea|snorkeling|diving)\b/i', $normalized)) {
+            return 'beach';
+        }
+        if (preg_match('/\b(mountain|mountains|snow|hiking|alps|nature|cool\s+weather)\b/i', $normalized)) {
+            return 'mountains';
+        }
+        if (preg_match('/\b(kid[\s-]?friendly|family|toddler|children|child|kids)\b/i', $normalized)) {
+            return 'family';
+        }
+        if (preg_match('/\b(halal|islamic|muslim[\s-]?friendly)\b/i', $normalized)) {
+            return 'halal';
+        }
+        if (preg_match('/\b(city\s+break|shopping|nightlife|food|culture)\b/i', $normalized)) {
+            return 'city';
         }
 
         return $default;

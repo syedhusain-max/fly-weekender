@@ -182,4 +182,46 @@ class Phase5LaunchReadinessTest extends TestCase
         $withTwoKids = $parser->parse('Dubai Indian passport 4 days budget 3000 AED 2 adults and 2 kids');
         $this->assertSame(4, $withTwoKids->passengers);
     }
+
+    public function test_gcc_residency_unlocks_georgia_visa_free_for_pakistani_passport(): void
+    {
+        $response = $this->get('/?mode=manual&origin_iata=DXB&passport_country=PK&trip_days=3&has_gcc_residency=1');
+
+        $response->assertOk();
+        $response->assertSee('Tbilisi');
+        $response->assertSee('GCC ID Unlock');
+    }
+
+    public function test_us_uk_schengen_visa_unlocks_turkey_evisa_for_indian_passport(): void
+    {
+        $response = $this->get('/?mode=manual&origin_iata=DXB&passport_country=IN&trip_days=3&has_us_uk_schengen=1');
+
+        $response->assertOk();
+        $response->assertSee('Istanbul');
+        $response->assertSee('Visa Unlock');
+    }
+
+    public function test_multi_passport_group_intersection_returns_shared_destinations_only(): void
+    {
+        $response = $this->get('/?mode=manual&origin_iata=DXB&passport_country=IN&companion_passports[]=GB&trip_days=3');
+
+        $response->assertOk();
+        $response->assertSee('Bangkok');
+        $response->assertSee('Group OK:');
+        $response->assertDontSee('Paris');
+        $response->assertDontSee('(CDG)');
+    }
+
+    public function test_expanded_middle_east_nationalities_landing_and_search_work(): void
+    {
+        $landing = $this->get('/weekend-from/dxb/eg');
+        $landing->assertOk();
+        $landing->assertSee('Visa-Free Weekend Trips from Dubai (DXB) for Egypt Passport Holders');
+        $landing->assertSee('Amman');
+
+        $nlSearch = $this->get('/?q=From+Riyadh+with+a+Jordanian+passport+for+4+days+budget+2000+AED');
+        $nlSearch->assertOk();
+        $nlSearch->assertSee('Passport: JO');
+        $nlSearch->assertSee('From: RUH');
+    }
 }

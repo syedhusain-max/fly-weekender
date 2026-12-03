@@ -8,46 +8,176 @@ use App\Models\VisaRule;
 class VisaEligibilityService
 {
     /**
-     * Deterministically resolve eligible destinations from curated SQL visa rules.
+     * Curated deterministic unlocks for holders of a valid UAE / GCC Residency Permit (6+ months validity).
+     *
+     * @var array<string, array{country: string, status: string, max_stay: int, notes: string, source_url: string}>
+     */
+    private const GCC_RESIDENCY_UNLOCKS = [
+        'TBS' => [
+            'country' => 'GE',
+            'status' => VisaRule::STATUS_VISA_FREE,
+            'max_stay' => 90,
+            'notes' => 'Unlocked by GCC Residency: Valid UAE/GCC residence visa holders enjoy visa-free entry to Georgia (up to 90 days; carry physical/digital residency & hotel/return ticket).',
+            'source_url' => 'https://www.geoconsul.gov.ge/',
+        ],
+        'EVN' => [
+            'country' => 'AM',
+            'status' => VisaRule::STATUS_VISA_ON_ARRIVAL,
+            'max_stay' => 21,
+            'notes' => 'Unlocked by GCC Residency: Valid UAE/GCC residence permit holders qualify for Visa on Arrival or simplified eVisa in Armenia.',
+            'source_url' => 'https://evisa.mfa.am/',
+        ],
+        'GYD' => [
+            'country' => 'AZ',
+            'status' => VisaRule::STATUS_VISA_ON_ARRIVAL,
+            'max_stay' => 30,
+            'notes' => 'Unlocked by GCC Residency: Valid UAE/GCC residence visa holders (6+ months validity) qualify for 30-day Visa on Arrival at Baku Airport.',
+            'source_url' => 'https://evisa.gov.az/en/',
+        ],
+        'MCT' => [
+            'country' => 'OM',
+            'status' => VisaRule::STATUS_VISA_ON_ARRIVAL,
+            'max_stay' => 14,
+            'notes' => 'Unlocked by GCC Residency: GCC residents with valid profession & 3+ months residency qualify for expedited Oman VOA / eVisa.',
+            'source_url' => 'https://evisa.rop.gov.om/',
+        ],
+        'BAH' => [
+            'country' => 'BH',
+            'status' => VisaRule::STATUS_VISA_ON_ARRIVAL,
+            'max_stay' => 14,
+            'notes' => 'Unlocked by GCC Residency: GCC residents qualify for 14-day Visa on Arrival or instant online eVisa in Bahrain.',
+            'source_url' => 'https://www.evisa.gov.bh/',
+        ],
+        'AMM' => [
+            'country' => 'JO',
+            'status' => VisaRule::STATUS_VISA_ON_ARRIVAL,
+            'max_stay' => 30,
+            'notes' => 'Unlocked by GCC Residency: GCC residents qualify for Visa on Arrival at Queen Alia Airport (Jordan Pass waives fee for 3+ nights).',
+            'source_url' => 'https://international.visitjordan.com/',
+        ],
+        'TAS' => [
+            'country' => 'UZ',
+            'status' => VisaRule::STATUS_EVISA,
+            'max_stay' => 30,
+            'notes' => 'Unlocked by GCC Residency: Fast-track Uzbekistan eVisa or UAE-resident visa-free entry (verify current UAE resident 30-day rule).',
+            'source_url' => 'https://e-visa.gov.uz/',
+        ],
+        'MLE' => [
+            'country' => 'MV',
+            'status' => VisaRule::STATUS_VISA_ON_ARRIVAL,
+            'max_stay' => 30,
+            'notes' => 'Free 30-day Visa on Arrival for all nationalities with confirmed hotel booking & IMUGA declaration.',
+            'source_url' => 'https://immigration.gov.mv/',
+        ],
+    ];
+
+    /**
+     * Curated deterministic unlocks for holders of a valid US, UK, or Schengen Visa.
+     *
+     * @var array<string, array{country: string, status: string, max_stay: int, notes: string, source_url: string}>
+     */
+    private const US_UK_SCHENGEN_UNLOCKS = [
+        'IST' => [
+            'country' => 'TR',
+            'status' => VisaRule::STATUS_EVISA,
+            'max_stay' => 30,
+            'notes' => 'Unlocked by US/UK/Schengen Visa: Eligible for instant online Turkey eVisa (~$43) instead of embassy sticker visa.',
+            'source_url' => 'https://www.evisa.gov.tr/',
+        ],
+        'TBS' => [
+            'country' => 'GE',
+            'status' => VisaRule::STATUS_VISA_FREE,
+            'max_stay' => 90,
+            'notes' => 'Unlocked by US/UK/Schengen Visa: Valid US/UK/Schengen visa holders enter Georgia visa-free up to 90 days in any 180-day period.',
+            'source_url' => 'https://www.geoconsul.gov.ge/',
+        ],
+        'TIA' => [
+            'country' => 'AL',
+            'status' => VisaRule::STATUS_VISA_FREE,
+            'max_stay' => 90,
+            'notes' => 'Unlocked by US/UK/Schengen Visa: Holders of a valid multi-entry used US/UK/Schengen visa enter Albania visa-free.',
+            'source_url' => 'https://e-visa.al/',
+        ],
+        'BEG' => [
+            'country' => 'RS',
+            'status' => VisaRule::STATUS_VISA_FREE,
+            'max_stay' => 90,
+            'notes' => 'Unlocked by US/UK/Schengen Visa: Valid US/UK/Schengen visa holders enter Serbia visa-free up to 90 days.',
+            'source_url' => 'https://www.mfa.gov.rs/',
+        ],
+        'AMM' => [
+            'country' => 'JO',
+            'status' => VisaRule::STATUS_VISA_ON_ARRIVAL,
+            'max_stay' => 30,
+            'notes' => 'Unlocked by US/UK/Schengen Visa: Eligible for Visa on Arrival in Jordan with valid US/UK/Schengen visa.',
+            'source_url' => 'https://international.visitjordan.com/',
+        ],
+        'EVN' => [
+            'country' => 'AM',
+            'status' => VisaRule::STATUS_VISA_ON_ARRIVAL,
+            'max_stay' => 21,
+            'notes' => 'Unlocked by US/UK/Schengen Visa: Eligible for Armenia Visa on Arrival or simplified eVisa.',
+            'source_url' => 'https://evisa.mfa.am/',
+        ],
+    ];
+
+    /**
+     * Deterministically resolve eligible destinations from curated SQL visa rules + optional residency/held-visa unlocks.
      *
      * @return array{eligible_iatas: array<int, string>, rules_by_iata: array<string, array<string, mixed>>}
      */
-    public function eligibleDestinations(string $originIata, string $passportCountry, string $visaPreference = 'any_eligible'): array
-    {
-        $originAirport = Airport::query()->where('iata', strtoupper($originIata))->first();
+    public function eligibleDestinations(
+        string $originIata,
+        string $passportCountry,
+        string $visaPreference = 'any_eligible',
+        bool $hasGccResidency = false,
+        bool $hasUsUkSchengenVisa = false,
+    ): array {
+        $originUpper = strtoupper($originIata);
+        $passportUpper = strtoupper($passportCountry);
+        $originAirport = Airport::query()->where('iata', $originUpper)->first();
         $originCountry = $originAirport?->country_code;
 
-        $statuses = match ($visaPreference) {
-            'visa_free' => [VisaRule::STATUS_VISA_FREE],
-            'visa_on_arrival' => [VisaRule::STATUS_VISA_ON_ARRIVAL],
-            'evisa' => [VisaRule::STATUS_EVISA],
-            default => [
-                VisaRule::STATUS_VISA_FREE,
-                VisaRule::STATUS_VISA_ON_ARRIVAL,
-                VisaRule::STATUS_EVISA,
-            ],
-        };
+        $statuses = $this->allowedStatuses($visaPreference);
 
-        $rules = VisaRule::query()
-            ->where('passport_country', strtoupper($passportCountry))
-            ->whereIn('status', $statuses)
-            ->where('destination_iata', '!=', strtoupper($originIata))
+        // Fetch ALL curated rules for this passport first so residency/visa unlocks can upgrade a visa_required or eVisa rule cleanly
+        $allDbRules = VisaRule::query()
+            ->where('passport_country', $passportUpper)
+            ->where('destination_iata', '!=', $originUpper)
             ->when($originCountry !== null, fn ($q) => $q->where('destination_country', '!=', $originCountry))
             ->get();
 
-        $eligibleIatas = [];
-        $rulesByIata = [];
+        $mergedByIata = [];
 
-        foreach ($rules as $rule) {
+        foreach ($allDbRules as $rule) {
             $iata = strtoupper($rule->destination_iata);
-            $eligibleIatas[] = $iata;
-            $rulesByIata[$iata] = [
+            $mergedByIata[$iata] = [
                 'status' => $rule->status,
                 'max_stay_days' => $rule->max_stay_days,
                 'notes' => $rule->notes,
                 'source_url' => $rule->source_url,
                 'verified_at' => $rule->verified_at?->toDateString(),
+                'unlocked_by' => null,
             ];
+        }
+
+        if ($hasGccResidency) {
+            $this->applyUnlockSet($mergedByIata, self::GCC_RESIDENCY_UNLOCKS, 'gcc_residency', $originUpper, $originCountry);
+        }
+
+        if ($hasUsUkSchengenVisa) {
+            $this->applyUnlockSet($mergedByIata, self::US_UK_SCHENGEN_UNLOCKS, 'us_uk_schengen', $originUpper, $originCountry);
+        }
+
+        $eligibleIatas = [];
+        $rulesByIata = [];
+
+        foreach ($mergedByIata as $iata => $entry) {
+            if (! in_array($entry['status'], $statuses, true)) {
+                continue;
+            }
+            $eligibleIatas[] = $iata;
+            $rulesByIata[$iata] = $entry;
         }
 
         return [
@@ -57,12 +187,76 @@ class VisaEligibilityService
     }
 
     /**
+     * Compute the exact intersection of eligible destinations across a multi-passport group.
+     *
+     * @param  array<int, string>  $passports
+     * @return array{
+     *     eligible_iatas: array<int, string>,
+     *     rules_by_iata: array<string, array<string, mixed>>,
+     *     group_breakdown_by_iata: array<string, array<string, array<string, mixed>>>
+     * }
+     */
+    public function eligibleDestinationsForGroup(
+        string $originIata,
+        array $passports,
+        string $visaPreference = 'any_eligible',
+        bool $hasGccResidency = false,
+        bool $hasUsUkSchengenVisa = false,
+    ): array {
+        $uniquePassports = array_values(array_unique(array_map('strtoupper', array_filter($passports))));
+        if ($uniquePassports === []) {
+            return ['eligible_iatas' => [], 'rules_by_iata' => [], 'group_breakdown_by_iata' => []];
+        }
+
+        if (count($uniquePassports) === 1) {
+            $single = $this->eligibleDestinations($originIata, $uniquePassports[0], $visaPreference, $hasGccResidency, $hasUsUkSchengenVisa);
+
+            return [
+                'eligible_iatas' => $single['eligible_iatas'],
+                'rules_by_iata' => $single['rules_by_iata'],
+                'group_breakdown_by_iata' => [],
+            ];
+        }
+
+        $perPassport = [];
+        foreach ($uniquePassports as $passport) {
+            $perPassport[$passport] = $this->eligibleDestinations($originIata, $passport, $visaPreference, $hasGccResidency, $hasUsUkSchengenVisa);
+        }
+
+        $commonIatas = $perPassport[$uniquePassports[0]]['eligible_iatas'];
+        for ($i = 1, $n = count($uniquePassports); $i < $n; $i++) {
+            $commonIatas = array_values(array_intersect($commonIatas, $perPassport[$uniquePassports[$i]]['eligible_iatas']));
+        }
+
+        $primaryPassport = $uniquePassports[0];
+        $rulesByIata = [];
+        $groupBreakdownByIata = [];
+
+        foreach ($commonIatas as $iata) {
+            $rulesByIata[$iata] = $perPassport[$primaryPassport]['rules_by_iata'][$iata];
+            foreach ($uniquePassports as $passport) {
+                $groupBreakdownByIata[$iata][$passport] = $perPassport[$passport]['rules_by_iata'][$iata];
+            }
+        }
+
+        return [
+            'eligible_iatas' => $commonIatas,
+            'rules_by_iata' => $rulesByIata,
+            'group_breakdown_by_iata' => $groupBreakdownByIata,
+        ];
+    }
+
+    /**
      * Deterministically check visa eligibility for a specific target country.
      *
      * @return array<string, mixed>
      */
-    public function checkTargetCountry(string $passportCountry, string $targetCountry): array
-    {
+    public function checkTargetCountry(
+        string $passportCountry,
+        string $targetCountry,
+        bool $hasGccResidency = false,
+        bool $hasUsUkSchengenVisa = false,
+    ): array {
         $passport = strtoupper($passportCountry);
         $target = strtoupper($targetCountry);
 
@@ -75,7 +269,42 @@ class VisaEligibilityService
             ? Airport::query()->where('iata', strtoupper($rule->destination_iata))->first()
             : Airport::query()->where('country_code', $target)->first();
 
-        $eligible = $rule !== null && in_array($rule->status, [
+        $status = $rule?->status ?? 'unknown';
+        $maxStay = $rule?->max_stay_days;
+        $notes = $rule?->notes;
+        $sourceUrl = $rule?->source_url;
+        $verifiedAt = $rule?->verified_at?->toDateString();
+        $unlockedBy = null;
+        $destIata = $rule?->destination_iata ?? $airport?->iata;
+
+        if ($destIata !== null) {
+            $iataUpper = strtoupper($destIata);
+            if ($hasGccResidency && isset(self::GCC_RESIDENCY_UNLOCKS[$iataUpper])) {
+                $unlock = self::GCC_RESIDENCY_UNLOCKS[$iataUpper];
+                if ($this->statusRank($unlock['status']) > $this->statusRank($status)) {
+                    $status = $unlock['status'];
+                    $maxStay = $unlock['max_stay'];
+                    $notes = $unlock['notes'];
+                    $sourceUrl = $unlock['source_url'];
+                    $verifiedAt = $verifiedAt ?? '2026-11-15';
+                    $unlockedBy = 'gcc_residency';
+                }
+            }
+
+            if ($hasUsUkSchengenVisa && isset(self::US_UK_SCHENGEN_UNLOCKS[$iataUpper])) {
+                $unlock = self::US_UK_SCHENGEN_UNLOCKS[$iataUpper];
+                if ($this->statusRank($unlock['status']) > $this->statusRank($status)) {
+                    $status = $unlock['status'];
+                    $maxStay = $unlock['max_stay'];
+                    $notes = $unlock['notes'];
+                    $sourceUrl = $unlock['source_url'];
+                    $verifiedAt = $verifiedAt ?? '2026-11-15';
+                    $unlockedBy = 'us_uk_schengen';
+                }
+            }
+        }
+
+        $eligible = in_array($status, [
             VisaRule::STATUS_VISA_FREE,
             VisaRule::STATUS_VISA_ON_ARRIVAL,
             VisaRule::STATUS_EVISA,
@@ -84,16 +313,80 @@ class VisaEligibilityService
         return [
             'country_code' => $target,
             'country_name' => $airport?->country_name ?? $target,
-            'destination_iata' => $rule?->destination_iata ?? $airport?->iata,
+            'destination_iata' => $destIata,
             'destination_city' => $airport?->city,
-            'known' => $rule !== null,
+            'known' => $rule !== null || $unlockedBy !== null,
             'eligible' => $eligible,
-            'status' => $rule?->status ?? 'unknown',
-            'max_stay_days' => $rule?->max_stay_days,
-            'notes' => $rule?->notes,
-            'source_url' => $rule?->source_url,
-            'verified_at' => $rule?->verified_at?->toDateString(),
+            'status' => $status,
+            'max_stay_days' => $maxStay,
+            'notes' => $notes,
+            'source_url' => $sourceUrl,
+            'verified_at' => $verifiedAt,
+            'unlocked_by' => $unlockedBy,
         ];
     }
-}
 
+    /**
+     * @param  array<string, array<string, mixed>>  $mergedByIata
+     * @param  array<string, array{country: string, status: string, max_stay: int, notes: string, source_url: string}>  $unlockSet
+     */
+    private function applyUnlockSet(
+        array &$mergedByIata,
+        array $unlockSet,
+        string $unlockTag,
+        string $originUpper,
+        ?string $originCountry,
+    ): void {
+        foreach ($unlockSet as $iata => $unlock) {
+            if ($iata === $originUpper) {
+                continue;
+            }
+            if ($originCountry !== null && $unlock['country'] === $originCountry) {
+                continue;
+            }
+
+            $existing = $mergedByIata[$iata] ?? null;
+            $existingStatus = $existing['status'] ?? 'unknown';
+
+            // Only upgrade if the unlock offers strictly better access than the base passport rule
+            if ($this->statusRank($unlock['status']) > $this->statusRank($existingStatus)) {
+                $mergedByIata[$iata] = [
+                    'status' => $unlock['status'],
+                    'max_stay_days' => $unlock['max_stay'],
+                    'notes' => $unlock['notes'],
+                    'source_url' => $unlock['source_url'],
+                    'verified_at' => $existing['verified_at'] ?? '2026-11-15',
+                    'unlocked_by' => $unlockTag,
+                ];
+            }
+        }
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function allowedStatuses(string $visaPreference): array
+    {
+        return match ($visaPreference) {
+            'visa_free' => [VisaRule::STATUS_VISA_FREE],
+            'visa_on_arrival' => [VisaRule::STATUS_VISA_ON_ARRIVAL],
+            'evisa' => [VisaRule::STATUS_EVISA],
+            default => [
+                VisaRule::STATUS_VISA_FREE,
+                VisaRule::STATUS_VISA_ON_ARRIVAL,
+                VisaRule::STATUS_EVISA,
+            ],
+        };
+    }
+
+    private function statusRank(string $status): int
+    {
+        return match ($status) {
+            VisaRule::STATUS_VISA_FREE => 4,
+            VisaRule::STATUS_VISA_ON_ARRIVAL => 3,
+            VisaRule::STATUS_EVISA => 2,
+            VisaRule::STATUS_VISA_REQUIRED => 1,
+            default => 0,
+        };
+    }
+}

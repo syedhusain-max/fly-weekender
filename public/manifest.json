@@ -1,0 +1,18 @@
+{
+  "name": "Fly-Weekender — Visa-Aware Weekend Trips",
+  "short_name": "Fly-Weekender",
+  "description": "Find visa-free, VOA, and eVisa weekend getaways from Dubai, Abu Dhabi, Riyadh & Doha tailored to your passport, GCC residency, and budget.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf8f5",
+  "theme_color": "#0d9488",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
