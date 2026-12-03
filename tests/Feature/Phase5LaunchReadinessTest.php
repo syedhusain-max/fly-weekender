@@ -282,4 +282,21 @@ class Phase5LaunchReadinessTest extends TestCase
         $this->assertSame('AED', $intent->budgetCurrency);
         $this->assertSame('beach', $intent->vibe);
     }
+
+    public function test_results_map_payload_attribute_contains_valid_single_escaped_json(): void
+    {
+        $response = $this->get('/?q=armenia&has_gcc_residency=1');
+
+        $response->assertOk();
+        $html = $response->getContent();
+        $this->assertNotFalse($html);
+        $this->assertSame(1, preg_match('/data-map-payload="([^"]+)"/', $html, $matches));
+
+        $decodedAttr = html_entity_decode($matches[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $payload = json_decode($decodedAttr, true, 512, JSON_THROW_ON_ERROR);
+
+        $this->assertSame('DXB', $payload['origin']['iata']);
+        $this->assertSame('EVN', $payload['target_iata']);
+        $this->assertNotEmpty($payload['destinations']);
+    }
 }

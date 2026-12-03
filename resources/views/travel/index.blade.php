@@ -390,6 +390,7 @@
                         'lat' => (float) ($activeOriginMeta['lat'] ?? 25.2532),
                         'lon' => (float) ($activeOriginMeta['lon'] ?? 55.3657),
                     ],
+                    'target_iata' => $targetCheck['destination_iata'] ?? null,
                     'destinations' => $mapDestinations,
                 ];
             @endphp
@@ -789,7 +790,7 @@
                                 <div
                                     id="fw-results-map"
                                     class="w-full h-full z-10"
-                                    data-map-payload="{{ e(json_encode($mapPayload, JSON_UNESCAPED_UNICODE)) }}"
+                                    data-map-payload="{{ json_encode($mapPayload, JSON_UNESCAPED_UNICODE) }}"
                                 ></div>
                                 <div class="pointer-events-none absolute bottom-3 left-3 z-20 rounded-full bg-paper-2/92 backdrop-blur-md px-3 py-1.5 text-[11px] font-semibold text-ink flex items-center gap-3" style="box-shadow: var(--shadow-border);">
                                     <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600"></span> Visa-Free</span>

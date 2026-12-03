@@ -26,16 +26,29 @@ function buildCurvePoints(start, end, steps = 24) {
     return pts;
 }
 
+function parseMapPayload(rawAttr) {
+    if (!rawAttr) return null;
+    try {
+        return JSON.parse(rawAttr);
+    } catch {
+        try {
+            const normalized = rawAttr
+                .replaceAll('&quot;', '"')
+                .replaceAll('&#039;', "'")
+                .replaceAll('&amp;', '&');
+            return JSON.parse(normalized);
+        } catch {
+            return null;
+        }
+    }
+}
+
 export function initFlightMap() {
     const container = document.getElementById('fw-results-map');
     if (!container) return;
 
-    let payload;
-    try {
-        payload = JSON.parse(container.getAttribute('data-map-payload') || '{}');
-    } catch {
-        return;
-    }
+    const payload = parseMapPayload(container.getAttribute('data-map-payload'));
+    if (!payload) return;
 
     const origin = payload.origin || { iata: 'DXB', city: 'Dubai', lat: 25.2532, lon: 55.3657 };
     const destinations = Array.isArray(payload.destinations) ? payload.destinations : [];
@@ -77,6 +90,7 @@ export function initFlightMap() {
 
     const bounds = L.latLngBounds([[origin.lat, origin.lon]]);
     const arcsByIata = new Map();
+    const markersByIata = new Map();
 
     destinations.forEach((dest) => {
         if (typeof dest.lat !== 'number' || typeof dest.lon !== 'number') return;
@@ -141,13 +155,19 @@ export function initFlightMap() {
         marker.on('click', () => {
             highlightDestination(dest.iata, true);
         });
+
+        markersByIata.set(dest.iata, marker);
     });
 
-    if (destinations.length > 0) {
-        map.fitBounds(bounds, { padding: [46, 46], maxZoom: 6 });
-    } else {
-        map.setView([origin.lat, origin.lon], 4);
-    }
+    const fitMap = () => {
+        if (destinations.length > 0) {
+            map.fitBounds(bounds, { padding: [46, 46], maxZoom: 6 });
+        } else {
+            map.setView([origin.lat, origin.lon], 4);
+        }
+    };
+
+    fitMap();
 
     function highlightDestination(iata, scrollToCard = false) {
         document.querySelectorAll('.fw-map-pin.is-active').forEach((el) => el.classList.remove('is-active'));
@@ -176,12 +196,33 @@ export function initFlightMap() {
         card.addEventListener('focusin', () => highlightDestination(iata, false));
     });
 
+    requestAnimationFrame(() => {
+        map.invalidateSize();
+        fitMap();
+        if (payload.target_iata && markersByIata.has(payload.target_iata)) {
+            highlightDestination(payload.target_iata, false);
+            markersByIata.get(payload.target_iata)?.openPopup();
+        }
+    });
+
+    if (typeof ResizeObserver !== 'undefined') {
+        let hadZero = container.clientWidth === 0 || container.clientHeight === 0;
+        const ro = new ResizeObserver(() => {
+            if (container.clientWidth > 0 && container.clientHeight > 0) {
+                map.invalidateSize();
+                if (hadZero) {
+                    fitMap();
+                    hadZero = false;
+                }
+            }
+        });
+        ro.observe(container);
+    }
+
     window.fwInvalidateMap = () => {
         setTimeout(() => {
             map.invalidateSize();
-            if (destinations.length > 0) {
-                map.fitBounds(bounds, { padding: [40, 40], maxZoom: 6 });
-            }
+            fitMap();
         }, 80);
     };
 }
