@@ -10,9 +10,10 @@ touch /var/www/html/database/database.sqlite
 
 php artisan config:clear
 php artisan migrate --force
-php artisan db:seed --force
+php artisan db:seed --class=TravelReferenceSeeder --force
 php artisan view:cache
 
 chown -R www-data:www-data storage bootstrap/cache database
 
 exec apache2-foreground
+
