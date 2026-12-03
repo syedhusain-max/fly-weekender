@@ -6,6 +6,33 @@ import { initThemeToggle, readSavedTrips, toggleSavedTrip, writeSavedTrips } fro
 window.Alpine = Alpine;
 
 document.addEventListener('alpine:init', () => {
+    Alpine.store('ui', {
+        tab: window.location.hash === '#gcc-holidays' ? 'holidays' : 'explore',
+        filterSheetOpen: false,
+
+        setTab(nextTab) {
+            if (nextTab === 'saved') {
+                Alpine.store('saved').drawerOpen = true;
+                return;
+            }
+            this.tab = nextTab;
+            if (window.innerWidth < 768) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (nextTab === 'holidays') {
+                const target = document.getElementById('gcc-holidays');
+                target?.scrollIntoView({ behavior: 'smooth' });
+            }
+        },
+
+        openFilters() {
+            this.filterSheetOpen = true;
+        },
+
+        closeFilters() {
+            this.filterSheetOpen = false;
+        },
+    });
+
     Alpine.store('saved', {
         drawerOpen: false,
         items: readSavedTrips(),

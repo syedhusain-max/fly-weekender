@@ -67,7 +67,6 @@ export function initFlightMap() {
 
     window.addEventListener('fw:theme-changed', swapTiles);
 
-    // Origin hub beacon
     const originIcon = L.divIcon({
         className: 'fw-map-origin-wrap',
         html: `<div class="fw-map-origin-pin"><span>${origin.iata}</span></div>`,
@@ -77,7 +76,6 @@ export function initFlightMap() {
     L.marker([origin.lat, origin.lon], { icon: originIcon, zIndexOffset: 600 }).addTo(map);
 
     const bounds = L.latLngBounds([[origin.lat, origin.lon]]);
-    const markersByIata = new Map();
     const arcsByIata = new Map();
 
     destinations.forEach((dest) => {
@@ -94,15 +92,15 @@ export function initFlightMap() {
 
         const arcColor =
             dest.visa_status === 'visa_free'
-                ? '#0d9488'
+                ? '#0d6e5b'
                 : dest.visa_status === 'visa_on_arrival'
-                  ? '#2563eb'
-                  : '#d97706';
+                  ? '#1d4ed8'
+                  : '#b45309';
 
         const arc = L.polyline(buildCurvePoints([origin.lat, origin.lon], [dest.lat, dest.lon]), {
             color: arcColor,
-            weight: 1.8,
-            opacity: 0.42,
+            weight: 1.6,
+            opacity: 0.4,
             dashArray: '5 6',
             interactive: false,
         }).addTo(map);
@@ -110,13 +108,13 @@ export function initFlightMap() {
 
         const pinIcon = L.divIcon({
             className: 'fw-map-pin-wrap',
-            html: `<button type="button" class="fw-map-pin ${statusClass}" data-pin-iata="${dest.iata}" aria-label="${dest.city} ${dest.price_label}">
+            html: `<button type="button" class="fw-map-pin ${statusClass}" data-pin-iata="${dest.iata}" aria-label="${dest.city} (${dest.iata}) ${dest.price_label}">
                 <span class="fw-map-pin-dot"></span>
-                <span class="fw-map-pin-flag">${dest.flag || ''}</span>
+                <span class="fw-map-pin-code">${dest.iata}</span>
                 <span class="fw-map-pin-price">${dest.price_label}</span>
             </button>`,
-            iconSize: [112, 32],
-            iconAnchor: [56, 16],
+            iconSize: [116, 32],
+            iconAnchor: [58, 16],
         });
 
         const marker = L.marker([dest.lat, dest.lon], {
@@ -127,15 +125,15 @@ export function initFlightMap() {
         marker.bindPopup(
             `<div class="fw-map-popup">
                 <div class="fw-map-popup-head">
-                    <span>${dest.flag || ''} <strong>${dest.city}</strong> (${dest.iata})</span>
+                    <span><strong>${dest.city}</strong> <span class="mono-code">(${dest.iata})</span></span>
                     <span class="fw-map-popup-score">${dest.match_score}% match</span>
                 </div>
-                <div class="fw-map-popup-meta">${dest.visa_label} · ${dest.stops_label} · ${dest.duration}</div>
+                <div class="fw-map-popup-meta">${dest.visa_label} &middot; ${dest.stops_label} &middot; ${dest.duration}</div>
                 <div class="fw-map-popup-prices">
                     <div><span>Flight</span><strong>${dest.price_label}</strong></div>
                     <div><span>Est. trip</span><strong>${dest.trip_total_label}</strong></div>
                 </div>
-                <a href="${dest.flight_url}" target="_blank" rel="noopener noreferrer" class="fw-map-popup-cta">View flight deal &rarr;</a>
+                <a href="${dest.flight_url}" target="_blank" rel="noopener noreferrer" class="fw-map-popup-cta">View flight deal</a>
             </div>`,
             { closeButton: true, maxWidth: 260 }
         );
@@ -143,8 +141,6 @@ export function initFlightMap() {
         marker.on('click', () => {
             highlightDestination(dest.iata, true);
         });
-
-        markersByIata.set(dest.iata, marker);
     });
 
     if (destinations.length > 0) {
@@ -158,7 +154,7 @@ export function initFlightMap() {
         document.querySelectorAll('[data-trip-card].is-map-active').forEach((el) => el.classList.remove('is-map-active'));
 
         arcsByIata.forEach((arc, key) => {
-            arc.setStyle({ weight: key === iata ? 3 : 1.8, opacity: key === iata ? 0.9 : 0.32 });
+            arc.setStyle({ weight: key === iata ? 2.8 : 1.6, opacity: key === iata ? 0.88 : 0.3 });
         });
 
         const pinEl = container.querySelector(`.fw-map-pin[data-pin-iata="${iata}"]`);
@@ -173,7 +169,6 @@ export function initFlightMap() {
         }
     }
 
-    // Card hover -> highlight pin & arc
     document.querySelectorAll('[data-trip-card]').forEach((card) => {
         const iata = card.getAttribute('data-trip-card');
         if (!iata) return;

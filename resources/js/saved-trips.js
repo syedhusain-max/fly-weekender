@@ -33,10 +33,20 @@ export function toggleSavedTrip(item) {
     return true;
 }
 
+export function syncThemeMeta(isDark) {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+        meta.setAttribute('content', isDark ? '#0a0b0d' : '#f7f7f5');
+    }
+}
+
 export function initThemeToggle() {
+    syncThemeMeta(document.documentElement.classList.contains('dark'));
+
     const applyTheme = (theme) => {
         const isDark = theme === 'dark';
         document.documentElement.classList.toggle('dark', isDark);
+        syncThemeMeta(isDark);
         document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
             btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
         });
