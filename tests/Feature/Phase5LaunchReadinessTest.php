@@ -299,4 +299,40 @@ class Phase5LaunchReadinessTest extends TestCase
         $this->assertSame('EVN', $payload['target_iata']);
         $this->assertNotEmpty($payload['destinations']);
     }
+
+    public function test_bare_jeddah_and_mumbai_searches_stay_from_dxb_and_rank_target_city_first(): void
+    {
+        // 1. "Jeddah indian passport" (base passport) keeps From: DXB and surfaces Saudi Arabia banner + 1-tap GCC unlock
+        $jeddahBase = $this->get('/?q=' . urlencode('Jeddah indian passport'));
+        $jeddahBase->assertOk();
+        $jeddahBase->assertSee('From: DXB');
+        $jeddahBase->assertDontSee('From: JED');
+        $jeddahBase->assertSee('Advance Visa Required for Saudi Arabia (SA)', false);
+        $jeddahBase->assertSee('Unlock Jeddah', false);
+
+        // 2. "Jeddah indian passport" with UAE/GCC Residency ranks Jeddah (JED) #1
+        $jeddahUnlocked = $this->get('/?q=' . urlencode('Jeddah indian passport') . '&has_gcc_residency=1');
+        $jeddahUnlocked->assertOk();
+        $jeddahUnlocked->assertSee('From: DXB');
+        $jeddahUnlocked->assertSee('Yes &mdash; Saudi Arabia (SA) is eVisa for IN Passports', false);
+        $jeddahUnlocked->assertSee('Jeddah');
+        $jeddahUnlocked->assertSee('(JED)');
+
+        // 3. "Mumbai" from DXB with Indian passport keeps From: DXB, grants Citizen Entry, and ranks Mumbai (BOM) #1
+        $mumbaiCitizen = $this->get('/?q=Mumbai&origin_iata=DXB&passport_country=IN');
+        $mumbaiCitizen->assertOk();
+        $mumbaiCitizen->assertSee('From: DXB');
+        $mumbaiCitizen->assertDontSee('From: BOM');
+        $mumbaiCitizen->assertSee('Yes &mdash; India (IN) is Citizen Entry for IN Passports', false);
+        $mumbaiCitizen->assertSee('Home Country &middot; Citizen Entry', false);
+        $mumbaiCitizen->assertSee('Mumbai');
+        $mumbaiCitizen->assertSee('(BOM)');
+
+        // 4. "Mumbai" from DXB with British passport shows India eVisa and Mumbai (BOM)
+        $mumbaiGb = $this->get('/?q=Mumbai&origin_iata=DXB&passport_country=GB');
+        $mumbaiGb->assertOk();
+        $mumbaiGb->assertSee('From: DXB');
+        $mumbaiGb->assertSee('Yes &mdash; India (IN) is eVisa for GB Passports', false);
+        $mumbaiGb->assertSee('Mumbai');
+    }
 }

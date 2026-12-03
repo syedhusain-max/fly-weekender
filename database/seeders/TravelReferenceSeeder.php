@@ -295,6 +295,18 @@ class TravelReferenceSeeder extends Seeder
             ['US', 'AE', 'DXB', 'visa_on_arrival', 30, 'Free 30-day UAE Visa on Arrival.', 'https://u.ae/'],
             ['GB', 'AE', 'DXB', 'visa_on_arrival', 30, 'Free 30-day UAE Visa on Arrival.', 'https://u.ae/'],
             ['IN', 'AE', 'DXB', 'visa_required', 14, 'Pre-arranged UAE visa required — OR unlock 14-day UAE VOA with valid US/UK/Schengen visa or residence permit.', 'https://u.ae/'],
+
+            // India (IN / BOM) rules for international travelers from GCC & Europe
+            ['AE', 'IN', 'BOM', 'evisa', 30, 'Online India e-Tourist Visa (30-day/1-year) or Visa on Arrival for eligible UAE nationals.', 'https://indianvisaonline.gov.in/'],
+            ['SA', 'IN', 'BOM', 'evisa', 30, 'Online India e-Tourist Visa available prior to departure.', 'https://indianvisaonline.gov.in/'],
+            ['QA', 'IN', 'BOM', 'evisa', 30, 'Online India e-Tourist Visa available prior to departure.', 'https://indianvisaonline.gov.in/'],
+            ['KW', 'IN', 'BOM', 'evisa', 30, 'Online India e-Tourist Visa available prior to departure.', 'https://indianvisaonline.gov.in/'],
+            ['GB', 'IN', 'BOM', 'evisa', 30, 'Online India e-Tourist Visa required prior to travel.', 'https://indianvisaonline.gov.in/'],
+            ['US', 'IN', 'BOM', 'evisa', 30, 'Online India e-Tourist Visa required prior to travel.', 'https://indianvisaonline.gov.in/'],
+            ['CA', 'IN', 'BOM', 'evisa', 30, 'Online India e-Tourist Visa required prior to travel.', 'https://indianvisaonline.gov.in/'],
+            ['PH', 'IN', 'BOM', 'evisa', 30, 'Online India e-Tourist Visa available prior to departure.', 'https://indianvisaonline.gov.in/'],
+            ['ZA', 'IN', 'BOM', 'evisa', 30, 'Online India e-Tourist Visa available prior to departure.', 'https://indianvisaonline.gov.in/'],
+            ['PK', 'IN', 'BOM', 'visa_required', 30, 'Advance bilateral Indian visa required via High Commission prior to travel.', 'https://indianvisaonline.gov.in/'],
         ];
 
         foreach ($rules as [$passport, $destCountry, $destIata, $status, $maxStay, $notes, $sourceUrl]) {

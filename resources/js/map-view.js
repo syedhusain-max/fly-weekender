@@ -1,9 +1,8 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
-const LIGHT_TILES = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
-const DARK_TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-const TILE_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
+const OSM_TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const TILE_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 function buildCurvePoints(start, end, steps = 24) {
     const [lat1, lon1] = start;
@@ -61,24 +60,10 @@ export function initFlightMap() {
         maxZoom: 9,
     });
 
-    const isDark = () => document.documentElement.classList.contains('dark');
-    let tileLayer = L.tileLayer(isDark() ? DARK_TILES : LIGHT_TILES, {
+    L.tileLayer(OSM_TILES, {
         attribution: TILE_ATTR,
-        subdomains: 'abcd',
         maxZoom: 18,
     }).addTo(map);
-
-    const swapTiles = () => {
-        const nextUrl = isDark() ? DARK_TILES : LIGHT_TILES;
-        map.removeLayer(tileLayer);
-        tileLayer = L.tileLayer(nextUrl, {
-            attribution: TILE_ATTR,
-            subdomains: 'abcd',
-            maxZoom: 18,
-        }).addTo(map);
-    };
-
-    window.addEventListener('fw:theme-changed', swapTiles);
 
     const originIcon = L.divIcon({
         className: 'fw-map-origin-wrap',

@@ -111,6 +111,71 @@ class TripSearchOrchestrator
         $rulesByIata = $visaData['rules_by_iata'];
         $groupBreakdownByIata = $visaData['group_breakdown_by_iata'];
 
+        $targetCountry = $intent->targetCountry;
+        $targetCheck = null;
+        if ($targetCountry !== null) {
+            $targetCheck = $this->visaEligibility->checkTargetCountry(
+                passportCountry: $intent->passportCountry,
+                targetCountry: $targetCountry,
+                hasGccResidency: $intent->hasGccResidency,
+                hasUsUkSchengenVisa: $intent->hasUsUkSchengenVisa,
+                preferredIata: $intent->targetIata,
+            );
+
+            $candidateTargetIata = isset($targetCheck['destination_iata']) && is_string($targetCheck['destination_iata'])
+                ? strtoupper($targetCheck['destination_iata'])
+                : null;
+
+            // Ensure an eligible requested city (e.g. home-country citizen route DXB->BOM/DEL or alternate city DXB->RUH) appears as a top flight card
+            if (
+                $candidateTargetIata !== null
+                && $candidateTargetIata !== ''
+                && $candidateTargetIata !== $intent->originIata
+                && ($targetCheck['eligible'] ?? false) === true
+                && ! in_array($candidateTargetIata, $eligibleIatas, true)
+                && $this->visaEligibility->isVisaStatusAllowedByPreference((string) $targetCheck['status'], $intent->visaPreference)
+            ) {
+                $groupAllEligible = true;
+                $targetGroupBreakdown = [];
+                foreach ($intent->allPassports() as $memberPassport) {
+                    $memberCheck = $this->visaEligibility->checkTargetCountry(
+                        passportCountry: $memberPassport,
+                        targetCountry: $targetCountry,
+                        hasGccResidency: $intent->hasGccResidency,
+                        hasUsUkSchengenVisa: $intent->hasUsUkSchengenVisa,
+                        preferredIata: $candidateTargetIata,
+                    );
+                    if (! ($memberCheck['eligible'] ?? false) || ! $this->visaEligibility->isVisaStatusAllowedByPreference((string) $memberCheck['status'], $intent->visaPreference)) {
+                        $groupAllEligible = false;
+                        break;
+                    }
+                    $targetGroupBreakdown[$memberPassport] = [
+                        'status' => $memberCheck['status'],
+                        'max_stay_days' => $memberCheck['max_stay_days'],
+                        'notes' => $memberCheck['notes'],
+                        'source_url' => $memberCheck['source_url'],
+                        'verified_at' => $memberCheck['verified_at'],
+                        'unlocked_by' => $memberCheck['unlocked_by'],
+                    ];
+                }
+
+                if ($groupAllEligible) {
+                    $eligibleIatas[] = $candidateTargetIata;
+                    $rulesByIata[$candidateTargetIata] = [
+                        'status' => $targetCheck['status'],
+                        'max_stay_days' => $targetCheck['max_stay_days'],
+                        'notes' => $targetCheck['notes'],
+                        'source_url' => $targetCheck['source_url'],
+                        'verified_at' => $targetCheck['verified_at'],
+                        'unlocked_by' => $targetCheck['unlocked_by'],
+                    ];
+                    if (count($targetGroupBreakdown) > 1) {
+                        $groupBreakdownByIata[$candidateTargetIata] = $targetGroupBreakdown;
+                    }
+                }
+            }
+        }
+
         $cacheHit = false;
         $ttl = max(60, (int) config('travel.cache_ttl_seconds', 900));
         $cacheKey = $this->buildCacheKey($intent, $eligibleIatas);
@@ -174,18 +239,6 @@ class TripSearchOrchestrator
                 matchReason: $matchReason,
                 destinationMeta: $meta,
                 groupVisaBreakdown: $groupBreakdownByIata[$offer->destinationIata] ?? [],
-            );
-        }
-
-        $targetCountry = $intent->targetCountry;
-        $targetCheck = null;
-        if ($targetCountry !== null) {
-            $targetCheck = $this->visaEligibility->checkTargetCountry(
-                passportCountry: $intent->passportCountry,
-                targetCountry: $targetCountry,
-                hasGccResidency: $intent->hasGccResidency,
-                hasUsUkSchengenVisa: $intent->hasUsUkSchengenVisa,
-                preferredIata: $intent->targetIata,
             );
         }
 
@@ -334,6 +387,8 @@ class TripSearchOrchestrator
             $reasons[0] = 'Unlocked by UAE/GCC ID';
         } elseif (($rule['unlocked_by'] ?? null) === 'us_uk_schengen') {
             $reasons[0] = 'Unlocked by US/UK/Schengen visa';
+        } elseif (($rule['unlocked_by'] ?? null) === 'citizenship') {
+            $reasons[0] = 'Citizen entry (no visa needed)';
         }
 
         if ($offer->transfers === 0) {

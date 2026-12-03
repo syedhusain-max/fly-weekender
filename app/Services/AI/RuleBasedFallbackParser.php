@@ -32,20 +32,12 @@ class RuleBasedFallbackParser implements IntentParserInterface
         'sg' => 'SIN',
     ];
 
-    private const PASSPORT_ALIASES = [
-        'united kingdom' => 'GB',
-        'united states' => 'US',
+    private const NATIONALITY_PASSPORT_ALIASES = [
         'south african' => 'ZA',
-        'south africa' => 'ZA',
-        'saudi arabia' => 'SA',
-        'philippines' => 'PH',
-        'philippine' => 'PH',
         'bangladeshi' => 'BD',
-        'bangladesh' => 'BD',
         'sri lankan' => 'LK',
-        'sri lanka' => 'LK',
+        'philippine' => 'PH',
         'pakistani' => 'PK',
-        'pakistan' => 'PK',
         'filipino' => 'PH',
         'american' => 'US',
         'canadian' => 'CA',
@@ -53,26 +45,37 @@ class RuleBasedFallbackParser implements IntentParserInterface
         'jordanian' => 'JO',
         'lebanese' => 'LB',
         'nigerian' => 'NG',
+        'nepalese' => 'NP',
         'british' => 'GB',
         'emirati' => 'AE',
         'kuwaiti' => 'KW',
-        'nepali' => 'NP',
-        'nepalese' => 'NP',
-        'qatari' => 'QA',
         'indian' => 'IN',
-        'india' => 'IN',
-        'egypt' => 'EG',
-        'jordan' => 'JO',
-        'lebanon' => 'LB',
-        'canada' => 'CA',
-        'nepal' => 'NP',
-        'saudi' => 'SA',
-        'qatar' => 'QA',
-        'kuwait' => 'KW',
-        'nigeria' => 'NG',
+        'nepali' => 'NP',
+        'qatari' => 'QA',
         'pinoy' => 'PH',
         'paki' => 'PK',
         'brit' => 'GB',
+    ];
+
+    private const COUNTRY_NOUN_PASSPORT_ALIASES = [
+        'united kingdom' => 'GB',
+        'united states' => 'US',
+        'south africa' => 'ZA',
+        'saudi arabia' => 'SA',
+        'philippines' => 'PH',
+        'bangladesh' => 'BD',
+        'sri lanka' => 'LK',
+        'pakistan' => 'PK',
+        'lebanon' => 'LB',
+        'nigeria' => 'NG',
+        'canada' => 'CA',
+        'jordan' => 'JO',
+        'kuwait' => 'KW',
+        'egypt' => 'EG',
+        'india' => 'IN',
+        'nepal' => 'NP',
+        'qatar' => 'QA',
+        'saudi' => 'SA',
         'uae' => 'AE',
         'usa' => 'US',
         'uk' => 'GB',
@@ -92,11 +95,18 @@ class RuleBasedFallbackParser implements IntentParserInterface
         'ho chi minh' => 'VN',
         'kuala lumpur' => 'MY',
         'saudi arabia' => 'SA',
+        'philippines' => 'PH',
         'switzerland' => 'CH',
         'azerbaijan' => 'AZ',
         'uzbekistan' => 'UZ',
         'kazakhstan' => 'KZ',
         'cappadocia' => 'TR',
+        'netherlands' => 'NL',
+        'new delhi' => 'IN',
+        'bengaluru' => 'IN',
+        'bangalore' => 'IN',
+        'hyderabad' => 'IN',
+        'islamabad' => 'PK',
         'santorini' => 'GR',
         'samarkand' => 'UZ',
         'melbourne' => 'AU',
@@ -108,7 +118,8 @@ class RuleBasedFallbackParser implements IntentParserInterface
         'abu dhabi' => 'AE',
         'hurghada' => 'EG',
         'amsterdam' => 'NL',
-        'netherlands' => 'NL',
+        'newdelhi' => 'IN',
+        'pakistan' => 'PK',
         'malaysia' => 'MY',
         'thailand' => 'TH',
         'maldives' => 'MV',
@@ -138,13 +149,23 @@ class RuleBasedFallbackParser implements IntentParserInterface
         'salalah' => 'OM',
         'sharjah' => 'AE',
         'da nang' => 'VN',
+        'chennai' => 'IN',
+        'karachi' => 'PK',
         'athens' => 'GR',
         'batumi' => 'GE',
         'beirut' => 'LB',
+        'bombay' => 'IN',
+        'cochin' => 'IN',
         'greece' => 'GR',
+        'jaipur' => 'IN',
         'jeddah' => 'SA',
         'jordan' => 'JO',
+        'kerala' => 'IN',
+        'lahore' => 'PK',
         'madrid' => 'ES',
+        'manama' => 'BH',
+        'manila' => 'PH',
+        'mumbai' => 'IN',
         'phuket' => 'TH',
         'riyadh' => 'SA',
         'sydney' => 'AU',
@@ -156,12 +177,15 @@ class RuleBasedFallbackParser implements IntentParserInterface
         'belgrade' => 'RS',
         'cairo' => 'EG',
         'cyprus' => 'CY',
+        'delhi' => 'IN',
         'dubai' => 'AE',
         'egypt' => 'EG',
         'france' => 'FR',
         'hanoi' => 'VN',
+        'india' => 'IN',
         'italy' => 'IT',
         'japan' => 'JP',
+        'kochi' => 'IN',
         'krabi' => 'TH',
         'larnaca' => 'CY',
         'london' => 'GB',
@@ -183,32 +207,114 @@ class RuleBasedFallbackParser implements IntentParserInterface
         'zurich' => 'CH',
         'bali' => 'ID',
         'baku' => 'AZ',
+        'cebu' => 'PH',
         'doha' => 'QA',
         'male' => 'MV',
         'oman' => 'OM',
         'rome' => 'IT',
+        'goa' => 'IN',
         'ksa' => 'SA',
+        'ldn' => 'GB',
         'uae' => 'AE',
         'usa' => 'US',
+        'sg' => 'SG',
         'uk' => 'GB',
     ];
 
     private const TARGET_CITY_IATA_ALIASES = [
-        'abu dhabi' => 'AUH',
-        'abudhabi' => 'AUH',
+        'sharm el sheikh' => 'CAI',
+        'united kingdom' => 'LHR',
+        'ho chi minh' => 'SGN',
+        'kuala lumpur' => 'KUL',
+        'saudi arabia' => 'JED',
+        'azerbaijan' => 'GYD',
+        'uzbekistan' => 'TAS',
+        'kazakhstan' => 'ALA',
+        'cappadocia' => 'IST',
+        'new delhi' => 'DEL',
+        'bengaluru' => 'BOM',
+        'bangalore' => 'BOM',
+        'hyderabad' => 'BOM',
+        'samarkand' => 'TAS',
         'melbourne' => 'MEL',
-        'sharjah' => 'SHJ',
+        'indonesia' => 'DPS',
+        'singapore' => 'SIN',
+        'sri lanka' => 'CMB',
+        'abu dhabi' => 'AUH',
+        'hurghada' => 'CAI',
+        'newdelhi' => 'DEL',
+        'malaysia' => 'KUL',
+        'thailand' => 'BKK',
+        'maldives' => 'MLE',
+        'tashkent' => 'TAS',
+        'istanbul' => 'IST',
+        'langkawi' => 'KUL',
+        'new york' => 'JFK',
+        'abudhabi' => 'AUH',
+        'antalya' => 'IST',
+        'armenia' => 'EVN',
+        'georgia' => 'TBS',
+        'vietnam' => 'SGN',
+        'bahrain' => 'BAH',
+        'albania' => 'TIA',
+        'bangkok' => 'BKK',
+        'tbilisi' => 'TBS',
+        'yerevan' => 'EVN',
+        'colombo' => 'CMB',
         'madinah' => 'JED',
         'makkah' => 'JED',
         'medina' => 'JED',
+        'salalah' => 'MCT',
+        'sharjah' => 'SHJ',
+        'da nang' => 'SGN',
+        'chennai' => 'BOM',
+        'batumi' => 'TBS',
+        'belgrade' => 'BEG',
+        'bombay' => 'BOM',
+        'cochin' => 'BOM',
+        'jaipur' => 'DEL',
         'jeddah' => 'JED',
-        'riyadh' => 'RUH',
-        'sydney' => 'SYD',
-        'alula' => 'JED',
-        'dubai' => 'DXB',
+        'jordan' => 'AMM',
+        'kerala' => 'BOM',
+        'larnaca' => 'LCA',
+        'london' => 'LHR',
+        'manama' => 'BAH',
         'mecca' => 'JED',
+        'mumbai' => 'BOM',
+        'muscat' => 'MCT',
+        'phuket' => 'BKK',
+        'riyadh' => 'RUH',
+        'serbia' => 'BEG',
+        'sydney' => 'SYD',
+        'tirana' => 'TIA',
+        'turkey' => 'IST',
+        'almaty' => 'ALA',
+        'amman' => 'AMM',
+        'alula' => 'JED',
+        'cairo' => 'CAI',
+        'delhi' => 'DEL',
+        'dubai' => 'DXB',
+        'egypt' => 'CAI',
+        'hanoi' => 'SGN',
+        'india' => 'BOM',
+        'kochi' => 'BOM',
+        'krabi' => 'BKK',
+        'petra' => 'AMM',
+        'qatar' => 'DOH',
+        'saudi' => 'JED',
+        'sharm' => 'CAI',
+        'tokyo' => 'NRT',
         'umrah' => 'JED',
+        'bali' => 'DPS',
+        'baku' => 'GYD',
         'doha' => 'DOH',
+        'male' => 'MLE',
+        'oman' => 'MCT',
+        'goa' => 'BOM',
+        'ksa' => 'JED',
+        'ldn' => 'LHR',
+        'sg' => 'SIN',
+        'uk' => 'LHR',
     ];
 
     public function parse(string $rawQuery, array $defaults = []): SearchIntentDTO
@@ -298,7 +404,10 @@ class RuleBasedFallbackParser implements IntentParserInterface
 
         $passportCandidate = strtoupper(trim((string) ($candidate['passport_country'] ?? 'IN')));
         if (! preg_match('/^[A-Z]{2}$/', $passportCandidate)) {
-            $passportCandidate = self::PASSPORT_ALIASES[strtolower($passportCandidate)] ?? 'IN';
+            $lowerPassport = strtolower($passportCandidate);
+            $passportCandidate = self::NATIONALITY_PASSPORT_ALIASES[$lowerPassport]
+                ?? self::COUNTRY_NOUN_PASSPORT_ALIASES[$lowerPassport]
+                ?? 'IN';
         }
 
         $tripDays = max(1, min(30, (int) ($candidate['trip_days'] ?? 3)));
@@ -453,7 +562,14 @@ class RuleBasedFallbackParser implements IntentParserInterface
             ) ?? $cleaned;
             $cleaned = preg_replace('/^' . preg_quote($alias, '/') . '\s+(?:to|departure|origin)\b/i', ' ', trim($cleaned)) ?? $cleaned;
         }
-        $cleaned = preg_replace('/\b[a-z]+(?:\s+[a-z]+)?\s+passports?\b/i', ' ', $cleaned) ?? $cleaned;
+        // Strip only the nationality/country word attached to "passport" (keep preceding destination words like "jeddah indian passport")
+        foreach ([...array_keys(self::NATIONALITY_PASSPORT_ALIASES), ...array_keys(self::COUNTRY_NOUN_PASSPORT_ALIASES)] as $passportAlias) {
+            $cleaned = preg_replace('/\b' . preg_quote($passportAlias, '/') . '\s+(?:passports?|citizens?|nationals?|holders?)\b/i', ' ', $cleaned) ?? $cleaned;
+        }
+        foreach (array_keys(self::NATIONALITY_PASSPORT_ALIASES) as $nationality) {
+            $cleaned = preg_replace('/\b' . preg_quote($nationality, '/') . '\b/i', ' ', $cleaned) ?? $cleaned;
+        }
+        $cleaned = preg_replace('/\bpassports?\b/i', ' ', $cleaned) ?? $cleaned;
         $cleaned = preg_replace('/\bpassports?\s+[a-z]{2}\b/i', ' ', $cleaned) ?? $cleaned;
 
         // Pass 1: Explicit target phrase prepositions ("go to jeddah", "visit bali", "trip to oman")
@@ -484,6 +600,13 @@ class RuleBasedFallbackParser implements IntentParserInterface
         ];
     }
 
+    public function hasExplicitOriginInQuery(string $rawQuery): bool
+    {
+        $normalized = strtolower(trim($rawQuery));
+
+        return $this->extractOriginIata($rawQuery, $normalized) !== null;
+    }
+
     private function extractOriginIata(string $rawQuery, string $normalized): ?string
     {
         // Priority 1: Explicit origin prepositions ("from dubai", "in abu dhabi", "out of riyadh")
@@ -504,7 +627,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
             }
         }
 
-        // Priority 2: Leading directional/origin phrases ("jeddah to somewhere", "doha departure", "singapore origin")
+        // Priority 2: Leading directional/origin phrases ("jeddah to somewhere", "doha departure", "DXB departure", "AUH to warm beach")
         if (preg_match_all('/\b([a-z]{2,14}(?:\s+[a-z]{2,14})?)\s+(?:to|departure|origin)\b/i', $normalized, $matches)) {
             foreach ($matches[1] as $phrase) {
                 $phrase = trim($phrase);
@@ -513,21 +636,48 @@ class RuleBasedFallbackParser implements IntentParserInterface
                         return $iata;
                     }
                 }
+                $parts = preg_split('/\s+/', $phrase) ?: [];
+                $lastToken = strtoupper((string) end($parts));
+                if (preg_match('/^[A-Z]{3}$/', $lastToken) && Airport::query()->where('iata', $lastToken)->exists()) {
+                    return $lastToken;
+                }
             }
         }
 
-        // Priority 3: Check explicit uppercase 3-letter IATA codes near start or anywhere
-        if (preg_match_all('/\b([A-Z]{3})\b/', $rawQuery, $matches)) {
-            $known = Airport::query()->whereIn('iata', $matches[1])->pluck('iata')->all();
-            if ($known !== []) {
-                return $known[0];
-            }
-        }
+        // Strip explicit destination prepositions ("go to jeddah", "trip to mumbai", "visit london") so destination cities never match as bare origins
+        $withoutDest = preg_replace(
+            '/\b(?:go\s+to|fly\s+to|travel\s+to|trip\s+to|trips\s+to|flights?\s+to|visit|visiting|to|about)\s+(?:the\s+)?[a-z]{2,16}(?:\s+[a-z]{2,16})?/i',
+            ' ',
+            $normalized
+        ) ?? $normalized;
 
-        // Priority 4: Standalone city name scan
+        $plainStart = strtolower(trim(strip_tags($rawQuery)));
+        $hasExplicitPassport = $this->extractPassport($normalized) !== null;
+        $hasExplicitDuration = (bool) preg_match('/\b\d{1,3}\s*(?:days?|nights?)\b/', $normalized)
+            || str_contains($normalized, 'long weekend');
+
+        // Priority 3: Bare city name scan
+        // Non-DXB cities without "from"/"in"/"to"/"departure" (e.g. "Mumbai", "Jeddah indian passport", "jeddah 2000 aed")
+        // are destinations unless the query begins with "<hub> ... <passport> ... <days/nights>" as an open-ended getaway search.
         foreach (self::ORIGIN_ALIASES as $city => $iata) {
-            if (preg_match('/\b' . preg_quote($city, '/') . '\b/', $normalized)) {
+            if (! preg_match('/\b' . preg_quote($city, '/') . '\b/', $withoutDest)) {
+                continue;
+            }
+
+            if ($iata === 'DXB') {
+                return 'DXB';
+            }
+
+            if (preg_match('/^' . preg_quote($city, '/') . '\b/', $plainStart) && $hasExplicitPassport && $hasExplicitDuration) {
                 return $iata;
+            }
+        }
+
+        // Priority 4: Uppercase 3-letter IATA code at start of an open-ended getaway search ("AUH Indian passport 3 days")
+        if ($hasExplicitPassport && $hasExplicitDuration && preg_match('/^\s*([A-Z]{3})\b/', trim(strip_tags($rawQuery)), $codeMatch)) {
+            $codeUpper = $codeMatch[1];
+            if (Airport::query()->where('iata', $codeUpper)->exists()) {
+                return $codeUpper;
             }
         }
 
@@ -536,8 +686,20 @@ class RuleBasedFallbackParser implements IntentParserInterface
 
     private function extractPassport(string $normalized): ?string
     {
-        foreach (self::PASSPORT_ALIASES as $alias => $iso2) {
+        // Nationality adjectives ("indian", "pakistani", "filipino", "british", "emirati", etc.) always denote passport
+        foreach (self::NATIONALITY_PASSPORT_ALIASES as $alias => $iso2) {
             if (preg_match('/\b' . preg_quote($alias, '/') . '\b/', $normalized)) {
+                return $iso2;
+            }
+        }
+
+        // Country nouns/codes ("uk", "uae", "usa", "india", "egypt", "saudi") only denote passport when paired with passport/citizen/national
+        foreach (self::COUNTRY_NOUN_PASSPORT_ALIASES as $alias => $iso2) {
+            $quoted = preg_quote($alias, '/');
+            if (
+                preg_match('/\b' . $quoted . '\s+(?:passports?|citizens?|nationals?|holders?)\b/i', $normalized)
+                || preg_match('/\b(?:passports?|citizens?|nationals?)\s+(?:of\s+|from\s+)?' . $quoted . '\b/i', $normalized)
+            ) {
                 return $iso2;
             }
         }

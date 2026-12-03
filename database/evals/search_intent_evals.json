@@ -559,6 +559,39 @@
       "budget_currency": "AED",
       "vibe": "beach"
     }
+  },
+  {
+    "id": "PROD-005",
+    "category": "prod_feedback",
+    "query": "Jeddah indian passport",
+    "expected": {
+      "origin_iata": "DXB",
+      "passport_country": "IN",
+      "target_country": "SA",
+      "target_iata": "JED"
+    }
+  },
+  {
+    "id": "PROD-006",
+    "category": "prod_feedback",
+    "query": "Mumbai",
+    "expected": {
+      "origin_iata": "DXB",
+      "passport_country": "IN",
+      "target_country": "IN",
+      "target_iata": "BOM"
+    }
+  },
+  {
+    "id": "PROD-007",
+    "category": "prod_feedback",
+    "query": "jeddah",
+    "expected": {
+      "origin_iata": "DXB",
+      "passport_country": "IN",
+      "target_country": "SA",
+      "target_iata": "JED"
+    }
   }
 ]
 

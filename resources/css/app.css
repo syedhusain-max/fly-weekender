@@ -660,6 +660,32 @@ html.dark {
     }
 }
 
+/* OpenStreetMap Daylight & Dark Cartography Styling (Zero API Key Required) */
+#fw-results-map .leaflet-tile-pane {
+    filter: saturate(0.82) contrast(0.98);
+    transition: filter 180ms ease-out;
+}
+
+html.dark #fw-results-map .leaflet-tile-pane {
+    filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(92%) saturate(65%);
+}
+
+html.dark #fw-results-map.leaflet-container {
+    background: #0f1413;
+}
+
+#fw-results-map .leaflet-control-attribution {
+    background: color-mix(in oklch, var(--fw-surface) 88%, transparent) !important;
+    color: var(--fw-muted) !important;
+    font-size: 10px !important;
+    border-radius: 6px 0 0 0;
+    padding: 2px 6px !important;
+}
+
+#fw-results-map .leaflet-control-attribution a {
+    color: var(--fw-ink-2) !important;
+}
+
 /* Leaflet Custom Pins & Popups */
 .fw-map-origin-wrap,
 .fw-map-pin-wrap {

@@ -104,6 +104,8 @@
 
                         {{-- Concentric Search Composer --}}
                         <form x-ref="nlForm" method="GET" action="{{ route('home') }}" class="fw-composer">
+                            <input type="hidden" name="origin_iata" value="{{ $activeOrigin }}">
+                            <input type="hidden" name="passport_country" value="{{ $activePassport }}">
                             <input type="hidden" name="has_gcc_residency" :value="hasGccResidency ? 1 : 0">
                             <input type="hidden" name="has_us_uk_schengen" :value="hasUsUkSchengen ? 1 : 0">
                             <template x-for="cp in companions" :key="'nl-' + cp">
@@ -245,6 +247,43 @@
             <section class="bg-paper-2 border-b border-rule py-3 sm:py-4">
                 <div class="app-container-wide space-y-3">
                     <div class="flex flex-col lg:flex-row lg:items-center gap-2.5">
+                        {{-- Responsive Inline Search Input (Visible on BOTH Mobile & Desktop) --}}
+                        <form x-ref="nlForm" method="GET" action="{{ route('home') }}" class="flex flex-1 items-center gap-2 rounded-[12px] bg-paper px-3 sm:px-3.5 py-1.5 focus-within:ring-2 focus-within:ring-accent" style="box-shadow: var(--shadow-border);">
+                            <input type="hidden" name="origin_iata" value="{{ $activeOrigin }}">
+                            <input type="hidden" name="passport_country" value="{{ $activePassport }}">
+                            <input type="hidden" name="has_gcc_residency" :value="hasGccResidency ? 1 : 0">
+                            <input type="hidden" name="has_us_uk_schengen" :value="hasUsUkSchengen ? 1 : 0">
+                            <template x-for="cp in companions" :key="'top-' + cp">
+                                <input type="hidden" name="companion_passports[]" :value="cp">
+                            </template>
+                            <svg class="w-4 h-4 text-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                            </svg>
+                            <input
+                                type="text"
+                                name="q"
+                                data-spotlight-input
+                                autocomplete="off"
+                                x-model="query"
+                                placeholder="Search city, passport, days, or budget…"
+                                aria-label="Search weekend trips"
+                                class="w-full min-w-0 bg-transparent text-base sm:text-sm text-ink placeholder:text-muted focus:outline-none py-1.5"
+                            >
+                            <button
+                                type="button"
+                                x-show="query.length > 0"
+                                x-cloak
+                                @click="query = ''; $nextTick(() => $el.previousElementSibling.focus())"
+                                aria-label="Clear search query"
+                                class="w-7 h-7 rounded-full inline-flex items-center justify-center text-muted hover:text-ink hover:bg-paper-2 shrink-0 cursor-pointer"
+                            >
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                                </svg>
+                            </button>
+                            <button type="submit" class="btn-primary py-2 px-3.5 sm:py-1.5 sm:px-4 text-xs shrink-0 min-h-[38px]">Search</button>
+                        </form>
+
                         {{-- Mobile Native Summary Pill (taps open Passport/Filter bottom sheet) --}}
                         <div class="flex lg:hidden items-center gap-2">
                             <button
@@ -273,29 +312,6 @@
                                 </svg>
                             </button>
                         </div>
-
-                        {{-- Desktop Inline Search Input --}}
-                        <form x-ref="nlForm" method="GET" action="{{ route('home') }}" class="hidden lg:flex flex-1 items-center gap-2 rounded-[12px] bg-paper px-3.5 py-1.5 focus-within:ring-2 focus-within:ring-accent" style="box-shadow: var(--shadow-border);">
-                            <input type="hidden" name="has_gcc_residency" :value="hasGccResidency ? 1 : 0">
-                            <input type="hidden" name="has_us_uk_schengen" :value="hasUsUkSchengen ? 1 : 0">
-                            <template x-for="cp in companions" :key="'top-' + cp">
-                                <input type="hidden" name="companion_passports[]" :value="cp">
-                            </template>
-                            <svg class="w-4 h-4 text-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-                            </svg>
-                            <input
-                                type="text"
-                                name="q"
-                                data-spotlight-input
-                                autocomplete="off"
-                                x-model="query"
-                                placeholder="Refine by passport, city, days, or budget…"
-                                aria-label="Search weekend trips"
-                                class="w-full bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none py-1.5"
-                            >
-                            <button type="submit" class="btn-primary py-1.5 px-4 text-xs shrink-0">Search</button>
-                        </form>
 
                         {{-- Desktop Summary Chips & Filter Sheet Trigger --}}
                         <div class="hidden lg:flex flex-wrap items-center gap-1.5 text-xs shrink-0">
@@ -420,7 +436,11 @@
                             <div class="space-y-1.5">
                                 @if ($tcEligible)
                                     <h2 class="text-lg sm:text-xl font-bold text-ink tracking-[-0.02em]">
-                                        Yes &mdash; {{ $tcName }} ({{ $tcCode }}) is {{ $tcStatusLabel }} for {{ $intent->passportCountry }} Passports
+                                        @if ($tcUnlockedBy === 'citizenship')
+                                            Yes &mdash; {{ $tcName }} ({{ $tcCode }}) is Citizen Entry for {{ $intent->passportCountry }} Passports
+                                        @else
+                                            Yes &mdash; {{ $tcName }} ({{ $tcCode }}) is {{ $tcStatusLabel }} for {{ $intent->passportCountry }} Passports
+                                        @endif
                                     </h2>
                                 @else
                                     <h2 class="text-lg sm:text-xl font-bold text-ink tracking-[-0.02em]">
@@ -435,6 +455,10 @@
                                 @elseif ($tcUnlockedBy === 'us_uk_schengen')
                                     <span class="inline-flex items-center rounded-full bg-accent/15 text-accent px-2.5 py-0.5 text-xs font-semibold">
                                         Visa Unlock
+                                    </span>
+                                @elseif ($tcUnlockedBy === 'citizenship')
+                                    <span class="inline-flex items-center rounded-full bg-success-tint text-success px-2.5 py-0.5 text-xs font-semibold">
+                                        Home Country &middot; Citizen Entry
                                     </span>
                                 @endif
 

@@ -18,7 +18,7 @@ return [
         'api_key' => env('GEMINI_API_KEY', ''),
         'model' => env('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
         'timeout' => (int) env('GEMINI_TIMEOUT_SECONDS', 8),
-        'max_output_tokens' => (int) env('GEMINI_MAX_OUTPUT_TOKENS', 512),
+        'max_output_tokens' => (int) env('GEMINI_MAX_OUTPUT_TOKENS', 1024),
         'daily_call_cap' => (int) env('GEMINI_DAILY_CALL_CAP', 50),
         'cache_parses' => filter_var(env('GEMINI_CACHE_PARSES', true), FILTER_VALIDATE_BOOL),
     ],

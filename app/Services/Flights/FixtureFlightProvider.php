@@ -37,6 +37,8 @@ class FixtureFlightProvider implements FlightProviderInterface
         'RUH' => ['price_aed' => 640, 'airline' => 'flynas / Emirates', 'transfers' => 0, 'duration' => 130],
         'DXB' => ['price_aed' => 620, 'airline' => 'Emirates', 'transfers' => 0, 'duration' => 130],
         'AUH' => ['price_aed' => 590, 'airline' => 'Etihad Airways', 'transfers' => 0, 'duration' => 125],
+        'BOM' => ['price_aed' => 680, 'airline' => 'Emirates / IndiGo', 'transfers' => 0, 'duration' => 190],
+        'DEL' => ['price_aed' => 740, 'airline' => 'Emirates / Air India', 'transfers' => 0, 'duration' => 215],
         'GYD' => ['price_aed' => 890, 'airline' => 'Azerbaijan Airlines', 'transfers' => 0, 'duration' => 185],
         'TAS' => ['price_aed' => 1080, 'airline' => 'Centrum Air', 'transfers' => 0, 'duration' => 215],
         'SGN' => ['price_aed' => 1590, 'airline' => 'Vietjet / Emirates', 'transfers' => 0, 'duration' => 410],

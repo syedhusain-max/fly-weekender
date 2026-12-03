@@ -304,6 +304,37 @@ class VisaEligibilityService
         $target = strtoupper($targetCountry);
         $preferredUpper = $preferredIata !== null && $preferredIata !== '' ? strtoupper($preferredIata) : null;
 
+        if ($passport === $target) {
+            $homeAirport = null;
+            if ($preferredUpper !== null) {
+                $homeAirport = Airport::query()
+                    ->where('iata', $preferredUpper)
+                    ->where('country_code', $target)
+                    ->first();
+            }
+            if ($homeAirport === null) {
+                $homeAirport = Airport::query()->where('country_code', $target)->first();
+            }
+            $homeCountryName = $homeAirport?->country_name ?? $target;
+
+            return [
+                'country_code' => $target,
+                'country_name' => $homeCountryName,
+                'destination_iata' => $homeAirport?->iata,
+                'destination_city' => $homeAirport?->city,
+                'known' => true,
+                'eligible' => true,
+                'status' => VisaRule::STATUS_VISA_FREE,
+                'max_stay_days' => null,
+                'notes' => "Home-country citizen entry — {$passport} passport holders enter {$homeCountryName} without a visa using a valid passport.",
+                'source_url' => null,
+                'verified_at' => '2026-11-15',
+                'unlocked_by' => 'citizenship',
+                'can_unlock_with_gcc' => false,
+                'can_unlock_with_visa' => false,
+            ];
+        }
+
         $rule = VisaRule::query()
             ->where('passport_country', $passport)
             ->where('destination_country', $target)
@@ -425,6 +456,11 @@ class VisaEligibilityService
                 ];
             }
         }
+    }
+
+    public function isVisaStatusAllowedByPreference(string $status, string $visaPreference): bool
+    {
+        return in_array($status, $this->allowedStatuses($visaPreference), true);
     }
 
     /**
