@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\OutboundClick;
 use App\Models\SearchLog;
 use Database\Seeders\TravelReferenceSeeder;
+use Dom\HTMLDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
@@ -29,6 +30,22 @@ class Phase2WebFlowTest extends TestCase
         $response->assertOk();
         $response->assertSee('Find where your passport can fly this weekend.');
         $this->assertSame(0, SearchLog::query()->count());
+    }
+
+    public function test_selecting_a_holiday_opens_named_results_with_the_current_travelers(): void
+    {
+        $this->travelTo(now()->setDate(2026, 12, 6));
+        $page = $this->get('/?mode=manual&passport_country=GB&budget_amount=2500&budget_currency=GBP&passengers=12')->assertOk();
+        $document = HTMLDocument::createFromString($page->getContent(), LIBXML_NOERROR);
+        $link = $document->querySelector('a.fw-holiday-card')->getAttribute('href');
+        $this->assertStringEndsWith('#trip-results', $link);
+        $response = $this->get($link)->assertOk()->assertSee('Trips for New Year Long Weekend');
+        $intent = $response->viewData('result')['intent'];
+        $this->assertSame('2026-12-31', $intent->departDate);
+        $this->assertSame(12, $intent->passengers);
+        $this->assertSame('GB', $intent->passportCountry);
+        $this->assertSame(2500.0, $intent->budgetAmount);
+        $this->assertFalse($intent->hasGccResidency);
     }
 
     public function test_named_destinations_keep_the_correct_departure_and_distinguish_missing_data(): void

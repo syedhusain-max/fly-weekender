@@ -481,6 +481,9 @@ class RuleBasedFallbackParser implements IntentParserInterface
         }
 
         $passengers = max(1, min(9, (int) ($candidate['passengers'] ?? 1)));
+        if ($parserUsed === 'manual') {
+            $passengers = max(1, (int) ($candidate['passengers'] ?? 1));
+        }
         $countQuery = str_replace(["'", '"', '‘', '’', '“', '”'], ' ', $rawQuery);
         $counts = [];
         if (preg_match('/\b(\d+)\s*adults?\s*(?:,|and|\+)?\s*(\d+)\s*(?:children|child|kids?)\b/i', $countQuery, $counts)

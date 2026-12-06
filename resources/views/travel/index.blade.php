@@ -25,6 +25,15 @@
     $activeUsUkSchengen = $intent?->hasUsUkSchengenVisa ?? request()->boolean('has_us_uk_schengen');
     $activeCompanions = $intent?->companionPassports ?? (array) request('companion_passports', []);
     $activeVibe = $intent?->vibe ?? (trim((string) request('vibe', '')) ?: null);
+    $selectedHoliday = null;
+    if ($intent && request('holiday') === '1') {
+        foreach ($holidays as $holiday) {
+            if ($holiday['origin_iata'] === $activeOrigin && $holiday['depart_date'] === $activeDepart && $holiday['trip_days'] === $activeDays) {
+                $selectedHoliday = $holiday;
+                break;
+            }
+        }
+    }
 
     $baseManualParams = [
         'mode' => 'manual',
@@ -411,7 +420,14 @@
                 ];
             @endphp
 
-            <section class="app-container-wide py-5 sm:py-7 space-y-5">
+            <section id="trip-results" class="app-container-wide py-5 sm:py-7 space-y-5 scroll-mt-20">
+                @if ($selectedHoliday)
+                    <header>
+                        <h2 class="text-xl font-bold">Trips for {{ $selectedHoliday['name'] }}</h2>
+                        <p>{{ $activeOrigin }} · {{ $activeDepart }} · {{ $activeDays }} days · {{ $activePassengers }} travelers</p>
+                        <a href="#gcc-holidays" @click="$store.ui.setTab('holidays')" class="text-accent underline">Choose another holiday</a>
+                    </header>
+                @endif
                 {{-- Direct Target Country Answer Banner --}}
                 @if ($targetCheck !== null)
                     @php
@@ -913,15 +929,12 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
                 @foreach ($holidays as $hol)
                     <a
-                        href="{{ route('home', [
-                            'mode' => 'manual',
+                        href="{{ $buildFilterUrl([
+                            'holiday' => '1',
                             'origin_iata' => $hol['origin_iata'],
-                            'passport_country' => $activePassport,
                             'depart_date' => $hol['depart_date'],
                             'trip_days' => $hol['trip_days'],
-                            'budget_currency' => $activeCurrency,
-                            'has_gcc_residency' => 1,
-                        ]) }}"
+                        ]) }}#trip-results"
                         class="fw-holiday-card"
                     >
                         <div class="flex items-center justify-between gap-2">
@@ -1043,7 +1056,7 @@
                         </div>
                         <div>
                             <label for="passengers" class="block text-xs font-semibold text-muted mb-1.5">Travelers</label>
-                            <input id="passengers" type="number" inputmode="numeric" min="1" max="9" name="passengers" value="{{ $activePassengers }}" class="fw-input">
+                            <input id="passengers" type="number" inputmode="numeric" min="1" name="passengers" value="{{ $activePassengers }}" class="fw-input">
                         </div>
                     </div>
 
