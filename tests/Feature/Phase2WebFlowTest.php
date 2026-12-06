@@ -45,6 +45,24 @@ class Phase2WebFlowTest extends TestCase
         }
     }
 
+    public function test_country_and_passport_search_returns_trips_for_the_requested_party(): void
+    {
+        foreach ([
+            ["from 'India' with 'British passport' with budget '2500 GBP' and no. of passengers: adults '10' child '2'", 'BOM', 'GB', 2500.0, 'GBP', 12],
+            ['from United Arab Emirates with India passposrt with budget any price and 2 adults and 0 children', 'DXB', 'IN', null, 'AED', 2],
+        ] as [$query, $origin, $passport, $budget, $currency, $passengers]) {
+            $result = $this->get('/?'.http_build_query(['q' => $query]))->assertOk()->viewData('result');
+            $intent = $result['intent'];
+            $this->assertSame($origin, $intent->originIata);
+            $this->assertSame($passport, $intent->passportCountry);
+            $this->assertSame($budget, $intent->budgetAmount);
+            $this->assertSame($currency, $intent->budgetCurrency);
+            $this->assertSame($passengers, $intent->passengers);
+            $this->assertNull($intent->targetCountry);
+            $this->assertNotEmpty($result['recommendations']);
+        }
+    }
+
     public function test_natural_language_search_renders_editable_chips_and_excludes_visa_required(): void
     {
         $response = $this->get('/?q='.urlencode('I am in Dubai with an Indian passport, 3 days off next weekend, budget 1500 AED'));

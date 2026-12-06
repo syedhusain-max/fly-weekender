@@ -320,16 +320,52 @@ class RuleBasedFallbackParser implements IntentParserInterface
 
     public function parse(string $rawQuery, array $defaults = []): SearchIntentDTO
     {
-        $normalized = strtolower(trim($rawQuery));
+        $structured = $this->parseCountrySearch($rawQuery, $defaults);
+        if ($structured !== null) {
+            return $structured;
+        }
+
+        return $this->parseFreeText($rawQuery, $defaults);
+    }
+
+    public function parseCountrySearch(string $rawQuery, array $defaults = []): ?SearchIntentDTO
+    {
+        $clean = trim(str_replace(["'", '"', '‘', '’', '“', '”'], ' ', $rawQuery));
+        if (! preg_match('/^from\s+(.+?)\s*,?\s+with\s+(?:(?:a|an)\s+)?(.+?)\s+(?:passports?|passposrt)\b(.*)$/iu', $clean, $parts)) {
+            return null;
+        }
+        $country = WorldGeo::countryCodeForName(trim($parts[1]));
+        $origin = $country === null ? null : WorldGeo::primaryIata($country);
+        $name = WorldGeo::normalize($parts[2]);
+        $passport = self::NATIONALITY_PASSPORT_ALIASES[$name] ?? self::COUNTRY_NOUN_PASSPORT_ALIASES[$name]
+            ?? WorldGeo::countryCodeForName($name) ?? WorldGeo::demonymIndex()[$name] ?? null;
+        if ($origin === null || $passport === null) {
+            return null;
+        }
+
+        $defaults['origin_iata'] = $origin;
+        $defaults['passport_country'] = $passport;
+        $tail = preg_replace('/\bbudget\s*:\s*/i', 'budget ', $parts[3]);
+        if (preg_match('/\bany\s+(?:price|budget)\b/i', $tail)) {
+            unset($defaults['budget_amount']);
+        }
+
+        return $this->parseFreeText($rawQuery, $defaults, $tail);
+    }
+
+    private function parseFreeText(string $rawQuery, array $defaults, ?string $countrySearchTail = null): SearchIntentDTO
+    {
+        $query = $countrySearchTail ?? $rawQuery;
+        $normalized = strtolower(trim($query));
         $notes = [];
 
-        $originIata = $this->extractOriginIata($rawQuery, $normalized);
+        $originIata = $countrySearchTail !== null ? $defaults['origin_iata'] : $this->extractOriginIata($rawQuery, $normalized);
         if ($originIata === null) {
             $originIata = strtoupper((string) ($defaults['origin_iata'] ?? 'DXB'));
             $notes[] = "Origin defaulted to {$originIata}.";
         }
 
-        $passportCountry = $this->extractPassport($normalized);
+        $passportCountry = $countrySearchTail !== null ? $defaults['passport_country'] : $this->extractPassport($normalized);
         if ($passportCountry === null) {
             $passportCountry = strtoupper((string) ($defaults['passport_country'] ?? 'IN'));
             $notes[] = "Passport defaulted to {$passportCountry}.";
@@ -337,7 +373,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
 
         $tripDays = $this->extractTripDays($normalized, (int) ($defaults['trip_days'] ?? 3));
         $departDate = $this->extractDepartDate($rawQuery, $normalized);
-        [$budgetAmount, $budgetCurrency] = $this->extractBudget($rawQuery, $defaults);
+        [$budgetAmount, $budgetCurrency] = $this->extractBudget($query, $defaults);
         $visaPreference = $this->extractVisaPreference($normalized, (string) ($defaults['visa_preference'] ?? 'any_eligible'));
         $directOnly = (bool) preg_match('/\b(non[\s-]?stop|nonstop|direct)\b/i', $rawQuery);
         $passengers = $this->extractPassengers($normalized, (int) ($defaults['passengers'] ?? 1));
@@ -445,6 +481,14 @@ class RuleBasedFallbackParser implements IntentParserInterface
         }
 
         $passengers = max(1, min(9, (int) ($candidate['passengers'] ?? 1)));
+        $countQuery = str_replace(["'", '"', '‘', '’', '“', '”'], ' ', $rawQuery);
+        $counts = [];
+        if (preg_match('/\b(\d+)\s*adults?\s*(?:,|and|\+)?\s*(\d+)\s*(?:children|child|kids?)\b/i', $countQuery, $counts)
+            || preg_match('/\badults?\s*[:=]?\s*(\d+)\s*(?:,|and|\+)?\s*(?:children|child|kids?)\s*[:=]?\s*(\d+)\b/i', $countQuery, $counts)) {
+            $adults = (int) $counts[1];
+            $children = (int) $counts[2];
+            $passengers = max(1, $adults + min($children, PHP_INT_MAX - $adults));
+        }
         $directOnly = (bool) ($candidate['direct_only'] ?? false);
         $targetCountry = $this->normalizeTargetCountry($candidate['target_country'] ?? null, $originCandidate);
         $targetIata = $this->normalizeTargetIata($candidate['target_iata'] ?? null, $originCandidate, $targetCountry);
