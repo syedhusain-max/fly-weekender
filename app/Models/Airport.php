@@ -13,13 +13,17 @@ class Airport extends Model
         'country_name',
         'name',
         'is_popular_origin',
+        'lat',
+        'lon',
+        'airport_type',
     ];
 
     protected function casts(): array
     {
         return [
             'is_popular_origin' => 'boolean',
+            'lat' => 'float',
+            'lon' => 'float',
         ];
     }
 }
-

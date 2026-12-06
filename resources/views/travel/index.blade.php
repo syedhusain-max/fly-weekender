@@ -442,6 +442,9 @@
                                             Yes &mdash; {{ $tcName }} ({{ $tcCode }}) is {{ $tcStatusLabel }} for {{ $intent->passportCountry }} Passports
                                         @endif
                                     </h2>
+                                @elseif (! $targetCheck['known'])
+                                    <h2 class="text-lg font-bold">Entry requirements not verified for {{ $tcName }} ({{ $tcCode }})</h2>
+                                    <p>Check the official entry requirements for your {{ $intent->passportCountry }} passport before booking.</p>
                                 @else
                                     <h2 class="text-lg sm:text-xl font-bold text-ink tracking-[-0.02em]">
                                         Advance Visa Required for {{ $tcName }} ({{ $tcCode }})
@@ -504,6 +507,8 @@
                                         Check flight
                                     </a>
                                 </div>
+                            @else
+                                <p>Flight price unavailable for {{ $tcName }}.</p>
                             @endif
                         </div>
 

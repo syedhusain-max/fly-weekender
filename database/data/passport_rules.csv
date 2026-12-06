@@ -1,0 +1,3583 @@
+passport,destination,requirement
+BD,AL,e-visa
+BD,DZ,visa required
+BD,AD,visa required
+BD,AO,visa required
+BD,AG,e-visa
+BD,AR,visa required
+BD,AM,visa required
+BD,AU,e-visa
+BD,AT,visa required
+BD,AZ,visa required
+BD,BS,90
+BD,BH,e-visa
+BD,BD,-1
+BD,BB,180
+BD,BY,visa required
+BD,BE,visa required
+BD,BZ,visa required
+BD,BJ,e-visa
+BD,BT,14
+BD,BO,visa on arrival
+BD,BA,visa required
+BD,BW,e-visa
+BD,BR,visa required
+BD,BN,visa required
+BD,BG,visa required
+BD,BF,e-visa
+BD,BI,visa on arrival
+BD,KH,visa on arrival
+BD,CM,e-visa
+BD,CA,visa required
+BD,CV,visa on arrival
+BD,CF,visa required
+BD,TD,visa required
+BD,CL,visa required
+BD,CN,visa required
+BD,CO,e-visa
+BD,KM,visa on arrival
+BD,CG,visa required
+BD,CD,e-visa
+BD,CR,visa required
+BD,CI,eta
+BD,HR,visa required
+BD,CU,visa required
+BD,CY,visa required
+BD,CZ,visa required
+BD,DK,visa required
+BD,DJ,visa on arrival
+BD,DM,180
+BD,DO,visa required
+BD,EC,e-visa
+BD,EG,visa required
+BD,SV,e-visa
+BD,GQ,e-visa
+BD,ER,visa required
+BD,EE,visa required
+BD,SZ,visa required
+BD,ET,e-visa
+BD,FJ,120
+BD,FI,visa required
+BD,FR,visa required
+BD,GA,e-visa
+BD,GM,90
+BD,GE,e-visa
+BD,DE,visa required
+BD,GH,visa on arrival
+BD,GR,visa required
+BD,GD,90
+BD,GT,visa required
+BD,GN,e-visa
+BD,GW,visa on arrival
+BD,GY,visa required
+BD,HT,90
+BD,HN,visa required
+BD,HK,e-visa
+BD,HU,visa required
+BD,IS,visa required
+BD,IN,visa required
+BD,ID,e-visa
+BD,IR,visa required
+BD,IQ,no admission
+BD,IE,visa required
+BD,IL,visa required
+BD,IT,visa required
+BD,JM,visa free
+BD,JP,visa required
+BD,JO,visa required
+BD,KZ,e-visa
+BD,KE,eta
+BD,KI,90
+BD,XK,visa required
+BD,KW,visa required
+BD,KG,e-visa
+BD,LA,visa required
+BD,LV,visa required
+BD,LB,visa required
+BD,LS,visa required
+BD,LR,visa required
+BD,LY,no admission
+BD,LI,visa required
+BD,LT,visa required
+BD,LU,visa required
+BD,MO,visa required
+BD,MG,visa on arrival
+BD,MW,e-visa
+BD,MY,e-visa
+BD,MV,visa on arrival
+BD,ML,visa required
+BD,MT,visa required
+BD,MH,visa required
+BD,MR,visa on arrival
+BD,MU,visa required
+BD,MX,visa required
+BD,FM,30
+BD,MD,e-visa
+BD,MC,visa required
+BD,MN,visa required
+BD,ME,visa required
+BD,MA,visa required
+BD,MZ,e-visa
+BD,MM,e-visa
+BD,NA,visa required
+BD,NR,visa required
+BD,NP,visa on arrival
+BD,NL,visa required
+BD,NZ,visa required
+BD,NI,visa required
+BD,NE,visa required
+BD,NG,e-visa
+BD,KP,visa required
+BD,MK,visa required
+BD,NO,visa required
+BD,OM,e-visa
+BD,PK,e-visa
+BD,PW,visa required
+BD,PS,visa required
+BD,PA,visa required
+BD,PG,e-visa
+BD,PY,visa required
+BD,PE,visa required
+BD,PH,visa required
+BD,PL,visa required
+BD,PT,visa required
+BD,QA,e-visa
+BD,RO,visa required
+BD,RU,visa required
+BD,RW,30
+BD,KN,90
+BD,LC,visa required
+BD,WS,visa on arrival
+BD,SM,visa required
+BD,ST,e-visa
+BD,SA,visa required
+BD,SN,visa required
+BD,RS,visa required
+BD,SC,90
+BD,SL,visa on arrival
+BD,SG,e-visa
+BD,SK,visa required
+BD,SI,visa required
+BD,SB,visa required
+BD,SO,e-visa
+BD,ZA,visa required
+BD,KR,e-visa
+BD,SS,e-visa
+BD,ES,visa required
+BD,LK,visa on arrival
+BD,VC,90
+BD,SD,visa required
+BD,SR,e-visa
+BD,SE,visa required
+BD,CH,visa required
+BD,SY,e-visa
+BD,TW,visa required
+BD,TJ,e-visa
+BD,TZ,e-visa
+BD,TH,visa required
+BD,TL,visa on arrival
+BD,TG,e-visa
+BD,TO,visa required
+BD,TT,visa free
+BD,TN,visa required
+BD,TM,visa required
+BD,TV,visa on arrival
+BD,TR,visa required
+BD,UG,e-visa
+BD,UA,visa required
+BD,AE,e-visa
+BD,GB,visa required
+BD,US,visa required
+BD,UY,visa required
+BD,UZ,e-visa
+BD,VU,120
+BD,VA,visa required
+BD,VE,visa required
+BD,VN,e-visa
+BD,YE,visa required
+BD,ZM,e-visa
+BD,ZW,e-visa
+BD,AF,visa required
+CA,AL,90
+CA,DZ,visa required
+CA,AD,90
+CA,AO,30
+CA,AG,180
+CA,AR,90
+CA,AM,visa on arrival
+CA,AU,eta
+CA,AT,90
+CA,AZ,e-visa
+CA,BS,240
+CA,BH,visa on arrival
+CA,BD,visa on arrival
+CA,BB,180
+CA,BY,30
+CA,BE,90
+CA,BZ,visa free
+CA,BJ,e-visa
+CA,BT,e-visa
+CA,BO,90
+CA,BA,90
+CA,BW,90
+CA,BR,90
+CA,BN,90
+CA,BG,90
+CA,BF,visa on arrival
+CA,BI,visa on arrival
+CA,KH,visa on arrival
+CA,CM,e-visa
+CA,CA,-1
+CA,CV,30
+CA,CF,visa required
+CA,TD,visa required
+CA,CL,90
+CA,CN,visa required
+CA,CO,90
+CA,KM,visa on arrival
+CA,CG,visa required
+CA,CD,e-visa
+CA,CR,180
+CA,CI,eta
+CA,HR,90
+CA,CU,e-visa
+CA,CY,90
+CA,CZ,90
+CA,DK,90
+CA,DJ,visa on arrival
+CA,DM,180
+CA,DO,visa free
+CA,EC,90
+CA,EG,visa on arrival
+CA,SV,180
+CA,GQ,e-visa
+CA,ER,visa required
+CA,EE,90
+CA,SZ,30
+CA,ET,visa on arrival
+CA,FJ,120
+CA,FI,90
+CA,FR,90
+CA,GA,e-visa
+CA,GM,90
+CA,GE,360
+CA,DE,90
+CA,GH,visa on arrival
+CA,GR,90
+CA,GD,90
+CA,GT,90
+CA,GN,e-visa
+CA,GW,visa on arrival
+CA,GY,90
+CA,HT,90
+CA,HN,90
+CA,HK,90
+CA,HU,90
+CA,IS,90
+CA,IN,e-visa
+CA,ID,visa on arrival
+CA,IR,visa required
+CA,IQ,visa on arrival
+CA,IE,90
+CA,IL,90
+CA,IT,90
+CA,JM,visa free
+CA,JP,90
+CA,JO,visa on arrival
+CA,KZ,30
+CA,KE,eta
+CA,KI,90
+CA,XK,90
+CA,KW,visa on arrival
+CA,KG,60
+CA,LA,visa on arrival
+CA,LV,90
+CA,LB,visa on arrival
+CA,LS,visa free
+CA,LR,visa required
+CA,LY,e-visa
+CA,LI,90
+CA,LT,90
+CA,LU,90
+CA,MO,30
+CA,MG,visa on arrival
+CA,MW,30
+CA,MY,90
+CA,MV,visa on arrival
+CA,ML,visa required
+CA,MT,90
+CA,MH,visa on arrival
+CA,MR,visa on arrival
+CA,MU,90
+CA,MX,180
+CA,FM,30
+CA,MD,90
+CA,MC,90
+CA,MN,30
+CA,ME,90
+CA,MA,90
+CA,MZ,30
+CA,MM,e-visa
+CA,NA,90
+CA,NR,visa required
+CA,NP,visa on arrival
+CA,NL,90
+CA,NZ,eta
+CA,NI,90
+CA,NE,visa required
+CA,NG,e-visa
+CA,KP,visa required
+CA,MK,90
+CA,NO,90
+CA,OM,visa on arrival
+CA,PK,eta
+CA,PW,visa on arrival
+CA,PS,visa free
+CA,PA,180
+CA,PG,eta
+CA,PY,90
+CA,PE,180
+CA,PH,30
+CA,PL,90
+CA,PT,90
+CA,QA,visa on arrival
+CA,RO,90
+CA,RU,visa required
+CA,RW,30
+CA,KN,180
+CA,LC,42
+CA,WS,visa on arrival
+CA,SM,90
+CA,ST,15
+CA,SA,visa on arrival
+CA,SN,90
+CA,RS,90
+CA,SC,90
+CA,SL,visa on arrival
+CA,SG,30
+CA,SK,90
+CA,SI,90
+CA,SB,visa on arrival
+CA,SO,visa on arrival
+CA,ZA,90
+CA,KR,180
+CA,SS,e-visa
+CA,ES,90
+CA,LK,visa on arrival
+CA,VC,180
+CA,SD,visa required
+CA,SR,visa required
+CA,SE,90
+CA,CH,90
+CA,SY,e-visa
+CA,TW,90
+CA,TJ,30
+CA,TZ,visa on arrival
+CA,TH,60
+CA,TL,visa on arrival
+CA,TG,e-visa
+CA,TO,visa on arrival
+CA,TT,visa free
+CA,TN,120
+CA,TM,visa required
+CA,TV,visa on arrival
+CA,TR,90
+CA,UG,e-visa
+CA,UA,90
+CA,AE,90
+CA,GB,eta
+CA,US,180
+CA,UY,90
+CA,UZ,30
+CA,VU,120
+CA,VA,90
+CA,VE,visa required
+CA,VN,e-visa
+CA,YE,visa required
+CA,ZM,90
+CA,ZW,visa on arrival
+CA,AF,visa required
+EG,AL,e-visa
+EG,DZ,visa required
+EG,AD,visa required
+EG,AO,visa required
+EG,AG,e-visa
+EG,AR,visa required
+EG,AM,e-visa
+EG,AU,e-visa
+EG,AT,visa required
+EG,AZ,visa required
+EG,BS,e-visa
+EG,BH,e-visa
+EG,BD,visa required
+EG,BB,90
+EG,BY,visa required
+EG,BE,visa required
+EG,BZ,visa required
+EG,BJ,90
+EG,BT,e-visa
+EG,BO,visa on arrival
+EG,BA,visa required
+EG,BW,e-visa
+EG,BR,visa required
+EG,BN,visa required
+EG,BG,visa required
+EG,BF,visa on arrival
+EG,BI,visa on arrival
+EG,KH,visa on arrival
+EG,CM,e-visa
+EG,CA,visa required
+EG,CV,visa on arrival
+EG,CF,visa required
+EG,TD,visa required
+EG,CL,visa required
+EG,CN,visa required
+EG,CO,e-visa
+EG,KM,visa on arrival
+EG,CG,visa required
+EG,CD,e-visa
+EG,CR,visa required
+EG,CI,eta
+EG,HR,visa required
+EG,CU,e-visa
+EG,CY,visa required
+EG,CZ,visa required
+EG,DK,visa required
+EG,DJ,visa on arrival
+EG,DM,21
+EG,DO,visa required
+EG,EC,e-visa
+EG,EG,-1
+EG,SV,e-visa
+EG,GQ,e-visa
+EG,ER,visa required
+EG,EE,visa required
+EG,SZ,visa required
+EG,ET,e-visa
+EG,FJ,visa required
+EG,FI,visa required
+EG,FR,visa required
+EG,GA,e-visa
+EG,GM,90
+EG,GE,e-visa
+EG,DE,visa required
+EG,GH,visa on arrival
+EG,GR,visa required
+EG,GD,visa required
+EG,GT,visa required
+EG,GN,visa free
+EG,GW,visa on arrival
+EG,GY,visa required
+EG,HT,90
+EG,HN,visa required
+EG,HK,90
+EG,HU,visa required
+EG,IS,visa required
+EG,IN,visa required
+EG,ID,visa on arrival
+EG,IR,21
+EG,IQ,e-visa
+EG,IE,visa required
+EG,IL,visa required
+EG,IT,visa required
+EG,JM,visa required
+EG,JP,visa required
+EG,JO,30
+EG,KZ,e-visa
+EG,KE,eta
+EG,KI,90
+EG,XK,visa required
+EG,KW,visa required
+EG,KG,e-visa
+EG,LA,visa on arrival
+EG,LV,visa required
+EG,LB,visa on arrival
+EG,LS,e-visa
+EG,LR,visa required
+EG,LY,visa required
+EG,LI,visa required
+EG,LT,visa required
+EG,LU,visa required
+EG,MO,90
+EG,MG,visa on arrival
+EG,MW,e-visa
+EG,MY,90
+EG,MV,visa on arrival
+EG,ML,visa required
+EG,MT,visa required
+EG,MH,visa on arrival
+EG,MR,visa on arrival
+EG,MU,90
+EG,MX,visa required
+EG,FM,30
+EG,MD,e-visa
+EG,MC,visa required
+EG,MN,visa required
+EG,ME,visa required
+EG,MA,visa required
+EG,MZ,visa on arrival
+EG,MM,e-visa
+EG,NA,visa required
+EG,NR,visa required
+EG,NP,visa on arrival
+EG,NL,visa required
+EG,NZ,visa required
+EG,NI,visa on arrival
+EG,NE,visa required
+EG,NG,visa on arrival
+EG,KP,visa required
+EG,MK,visa required
+EG,NO,visa required
+EG,OM,e-visa
+EG,PK,e-visa
+EG,PW,visa on arrival
+EG,PS,visa free
+EG,PA,visa required
+EG,PG,e-visa
+EG,PY,visa required
+EG,PE,visa required
+EG,PH,visa required
+EG,PL,visa required
+EG,PT,visa required
+EG,QA,e-visa
+EG,RO,visa required
+EG,RU,visa required
+EG,RW,30
+EG,KN,90
+EG,LC,visa required
+EG,WS,visa on arrival
+EG,SM,visa required
+EG,ST,e-visa
+EG,SA,visa required
+EG,SN,visa on arrival
+EG,RS,visa required
+EG,SC,90
+EG,SL,e-visa
+EG,SG,e-visa
+EG,SK,visa required
+EG,SI,visa required
+EG,SB,visa required
+EG,SO,visa on arrival
+EG,ZA,e-visa
+EG,KR,e-visa
+EG,SS,e-visa
+EG,ES,visa required
+EG,LK,visa on arrival
+EG,VC,90
+EG,SD,visa required
+EG,SR,e-visa
+EG,SE,visa required
+EG,CH,visa required
+EG,SY,e-visa
+EG,TW,visa required
+EG,TJ,visa on arrival
+EG,TZ,visa on arrival
+EG,TH,e-visa
+EG,TL,visa on arrival
+EG,TG,e-visa
+EG,TO,visa required
+EG,TT,visa required
+EG,TN,visa required
+EG,TM,visa required
+EG,TV,visa on arrival
+EG,TR,visa required
+EG,UG,e-visa
+EG,UA,visa required
+EG,AE,e-visa
+EG,GB,visa required
+EG,US,visa required
+EG,UY,visa required
+EG,UZ,e-visa
+EG,VU,visa required
+EG,VA,visa required
+EG,VE,visa required
+EG,VN,e-visa
+EG,YE,visa on arrival
+EG,ZM,e-visa
+EG,ZW,visa on arrival
+EG,AF,visa required
+IN,AL,e-visa
+IN,DZ,visa required
+IN,AD,visa required
+IN,AO,30
+IN,AG,e-visa
+IN,AR,visa required
+IN,AM,e-visa
+IN,AU,e-visa
+IN,AT,visa required
+IN,AZ,e-visa
+IN,BS,e-visa
+IN,BH,e-visa
+IN,BD,visa required
+IN,BB,90
+IN,BY,visa required
+IN,BE,visa required
+IN,BZ,visa required
+IN,BJ,e-visa
+IN,BT,14
+IN,BO,visa on arrival
+IN,BA,visa required
+IN,BW,e-visa
+IN,BR,visa required
+IN,BN,visa required
+IN,BG,visa required
+IN,BF,e-visa
+IN,BI,visa on arrival
+IN,KH,visa on arrival
+IN,CM,e-visa
+IN,CA,visa required
+IN,CV,visa on arrival
+IN,CF,visa required
+IN,TD,visa required
+IN,CL,visa required
+IN,CN,visa required
+IN,CO,e-visa
+IN,KM,visa on arrival
+IN,CG,visa required
+IN,CD,e-visa
+IN,CR,visa required
+IN,CI,eta
+IN,HR,visa required
+IN,CU,visa required
+IN,CY,visa required
+IN,CZ,visa required
+IN,DK,visa required
+IN,DJ,visa on arrival
+IN,DM,180
+IN,DO,visa required
+IN,EC,e-visa
+IN,EG,e-visa
+IN,SV,180
+IN,GQ,e-visa
+IN,ER,visa required
+IN,EE,visa required
+IN,SZ,visa required
+IN,ET,visa on arrival
+IN,FJ,120
+IN,FI,visa required
+IN,FR,visa required
+IN,GA,e-visa
+IN,GM,90
+IN,GE,e-visa
+IN,DE,visa required
+IN,GH,visa on arrival
+IN,GR,visa required
+IN,GD,90
+IN,GT,visa required
+IN,GN,e-visa
+IN,GW,visa on arrival
+IN,GY,visa required
+IN,HT,90
+IN,HN,visa required
+IN,HK,e-visa
+IN,HU,visa required
+IN,IS,visa required
+IN,IN,-1
+IN,ID,visa on arrival
+IN,IR,15
+IN,IQ,e-visa
+IN,IE,visa required
+IN,IL,visa required
+IN,IT,visa required
+IN,JM,visa free
+IN,JP,e-visa
+IN,JO,visa on arrival
+IN,KZ,14
+IN,KE,eta
+IN,KI,90
+IN,XK,visa required
+IN,KW,visa required
+IN,KG,e-visa
+IN,LA,visa on arrival
+IN,LV,visa required
+IN,LB,visa required
+IN,LS,e-visa
+IN,LR,visa required
+IN,LY,e-visa
+IN,LI,visa required
+IN,LT,visa required
+IN,LU,visa required
+IN,MO,30
+IN,MG,visa on arrival
+IN,MW,e-visa
+IN,MY,visa free
+IN,MV,visa on arrival
+IN,ML,visa required
+IN,MT,visa required
+IN,MH,visa on arrival
+IN,MR,visa on arrival
+IN,MU,90
+IN,MX,visa required
+IN,FM,30
+IN,MD,e-visa
+IN,MC,visa required
+IN,MN,visa on arrival
+IN,ME,visa required
+IN,MA,e-visa
+IN,MZ,e-visa
+IN,MM,visa on arrival
+IN,NA,visa required
+IN,NR,visa required
+IN,NP,visa free
+IN,NL,visa required
+IN,NZ,visa required
+IN,NI,visa required
+IN,NE,visa required
+IN,NG,e-visa
+IN,KP,visa required
+IN,MK,visa required
+IN,NO,visa required
+IN,OM,e-visa
+IN,PK,visa required
+IN,PW,visa on arrival
+IN,PS,visa free
+IN,PA,visa required
+IN,PG,eta
+IN,PY,visa required
+IN,PE,visa required
+IN,PH,visa required
+IN,PL,visa required
+IN,PT,visa required
+IN,QA,visa on arrival
+IN,RO,visa required
+IN,RU,e-visa
+IN,RW,30
+IN,KN,90
+IN,LC,visa on arrival
+IN,WS,visa on arrival
+IN,SM,visa required
+IN,ST,e-visa
+IN,SA,visa required
+IN,SN,90
+IN,RS,visa required
+IN,SC,90
+IN,SL,visa on arrival
+IN,SG,e-visa
+IN,SK,visa required
+IN,SI,visa required
+IN,SB,visa required
+IN,SO,e-visa
+IN,ZA,e-visa
+IN,KR,e-visa
+IN,SS,e-visa
+IN,ES,visa required
+IN,LK,visa on arrival
+IN,VC,90
+IN,SD,visa required
+IN,SR,e-visa
+IN,SE,visa required
+IN,CH,visa required
+IN,SY,e-visa
+IN,TW,visa required
+IN,TJ,e-visa
+IN,TZ,visa on arrival
+IN,TH,60
+IN,TL,visa on arrival
+IN,TG,e-visa
+IN,TO,visa required
+IN,TT,90
+IN,TN,visa required
+IN,TM,visa required
+IN,TV,visa on arrival
+IN,TR,visa required
+IN,UG,e-visa
+IN,UA,visa required
+IN,AE,e-visa
+IN,GB,visa required
+IN,US,visa required
+IN,UY,visa required
+IN,UZ,e-visa
+IN,VU,120
+IN,VA,visa required
+IN,VE,visa required
+IN,VN,e-visa
+IN,YE,visa required
+IN,ZM,e-visa
+IN,ZW,visa on arrival
+IN,AF,visa required
+JO,AL,e-visa
+JO,DZ,visa required
+JO,AD,visa required
+JO,AO,visa required
+JO,AG,e-visa
+JO,AR,visa required
+JO,AM,visa on arrival
+JO,AU,e-visa
+JO,AT,visa required
+JO,AZ,e-visa
+JO,BS,e-visa
+JO,BH,e-visa
+JO,BD,visa required
+JO,BB,90
+JO,BY,visa required
+JO,BE,visa required
+JO,BZ,visa required
+JO,BJ,e-visa
+JO,BT,e-visa
+JO,BO,visa on arrival
+JO,BA,visa required
+JO,BW,e-visa
+JO,BR,visa required
+JO,BN,visa required
+JO,BG,visa required
+JO,BF,e-visa
+JO,BI,visa on arrival
+JO,KH,visa on arrival
+JO,CM,e-visa
+JO,CA,visa required
+JO,CV,visa on arrival
+JO,CF,visa required
+JO,TD,visa required
+JO,CL,visa required
+JO,CN,visa required
+JO,CO,e-visa
+JO,KM,visa on arrival
+JO,CG,visa required
+JO,CD,e-visa
+JO,CR,visa required
+JO,CI,eta
+JO,HR,visa required
+JO,CU,e-visa
+JO,CY,visa required
+JO,CZ,visa required
+JO,DK,visa required
+JO,DJ,visa on arrival
+JO,DM,21
+JO,DO,visa required
+JO,EC,90
+JO,EG,90
+JO,SV,e-visa
+JO,GQ,e-visa
+JO,ER,visa required
+JO,EE,visa required
+JO,SZ,visa required
+JO,ET,visa on arrival
+JO,FJ,visa required
+JO,FI,visa required
+JO,FR,visa required
+JO,GA,e-visa
+JO,GM,visa required
+JO,GE,360
+JO,DE,visa required
+JO,GH,visa on arrival
+JO,GR,visa required
+JO,GD,visa required
+JO,GT,visa required
+JO,GN,e-visa
+JO,GW,visa on arrival
+JO,GY,visa required
+JO,HT,90
+JO,HN,visa required
+JO,HK,30
+JO,HU,visa required
+JO,IS,visa required
+JO,IN,e-visa
+JO,ID,visa on arrival
+JO,IR,visa required
+JO,IQ,e-visa
+JO,IE,visa required
+JO,IL,visa required
+JO,IT,visa required
+JO,JM,visa required
+JO,JP,visa required
+JO,JO,-1
+JO,KZ,visa required
+JO,KE,eta
+JO,KI,visa required
+JO,XK,90
+JO,KW,visa required
+JO,KG,e-visa
+JO,LA,visa required
+JO,LV,visa required
+JO,LB,180
+JO,LS,e-visa
+JO,LR,visa required
+JO,LY,e-visa
+JO,LI,visa required
+JO,LT,visa required
+JO,LU,visa required
+JO,MO,visa on arrival
+JO,MG,visa on arrival
+JO,MW,visa on arrival
+JO,MY,90
+JO,MV,visa on arrival
+JO,ML,visa required
+JO,MT,visa required
+JO,MH,visa required
+JO,MR,visa on arrival
+JO,MU,visa on arrival
+JO,MX,visa required
+JO,FM,30
+JO,MD,e-visa
+JO,MC,visa required
+JO,MN,visa required
+JO,ME,visa required
+JO,MA,e-visa
+JO,MZ,visa on arrival
+JO,MM,e-visa
+JO,NA,visa required
+JO,NR,visa required
+JO,NP,visa on arrival
+JO,NL,visa required
+JO,NZ,visa required
+JO,NI,visa on arrival
+JO,NE,visa required
+JO,NG,e-visa
+JO,KP,visa required
+JO,MK,visa required
+JO,NO,visa required
+JO,OM,e-visa
+JO,PK,eta
+JO,PW,visa on arrival
+JO,PS,visa required
+JO,PA,visa required
+JO,PG,e-visa
+JO,PY,visa required
+JO,PE,visa required
+JO,PH,visa required
+JO,PL,visa required
+JO,PT,visa required
+JO,QA,e-visa
+JO,RO,visa required
+JO,RU,e-visa
+JO,RW,visa on arrival
+JO,KN,90
+JO,LC,visa required
+JO,WS,visa on arrival
+JO,SM,visa required
+JO,ST,e-visa
+JO,SA,visa required
+JO,SN,visa required
+JO,RS,visa required
+JO,SC,90
+JO,SL,e-visa
+JO,SG,e-visa
+JO,SK,visa required
+JO,SI,visa required
+JO,SB,visa required
+JO,SO,e-visa
+JO,ZA,30
+JO,KR,e-visa
+JO,SS,e-visa
+JO,ES,visa required
+JO,LK,visa on arrival
+JO,VC,visa required
+JO,SD,visa required
+JO,SR,visa required
+JO,SE,visa required
+JO,CH,visa required
+JO,SY,visa free
+JO,TW,visa required
+JO,TJ,30
+JO,TZ,visa on arrival
+JO,TH,60
+JO,TL,visa on arrival
+JO,TG,e-visa
+JO,TO,visa required
+JO,TT,visa required
+JO,TN,90
+JO,TM,visa required
+JO,TV,visa on arrival
+JO,TR,90
+JO,UG,e-visa
+JO,UA,visa required
+JO,AE,e-visa
+JO,GB,visa required
+JO,US,visa required
+JO,UY,visa required
+JO,UZ,e-visa
+JO,VU,visa required
+JO,VA,visa required
+JO,VE,visa required
+JO,VN,e-visa
+JO,YE,visa on arrival
+JO,ZM,e-visa
+JO,ZW,e-visa
+JO,AF,visa required
+KW,AL,90
+KW,DZ,visa required
+KW,AD,visa required
+KW,AO,visa required
+KW,AG,e-visa
+KW,AR,visa required
+KW,AM,180
+KW,AU,e-visa
+KW,AT,visa required
+KW,AZ,visa on arrival
+KW,BS,90
+KW,BH,visa free
+KW,BD,visa on arrival
+KW,BB,90
+KW,BY,30
+KW,BE,visa required
+KW,BZ,visa required
+KW,BJ,e-visa
+KW,BT,e-visa
+KW,BO,visa on arrival
+KW,BA,90
+KW,BW,90
+KW,BR,visa required
+KW,BN,visa on arrival
+KW,BG,visa required
+KW,BF,e-visa
+KW,BI,visa on arrival
+KW,KH,visa on arrival
+KW,CM,e-visa
+KW,CA,visa required
+KW,CV,visa on arrival
+KW,CF,visa required
+KW,TD,visa required
+KW,CL,visa required
+KW,CN,visa required
+KW,CO,e-visa
+KW,KM,visa on arrival
+KW,CG,visa required
+KW,CD,e-visa
+KW,CR,visa required
+KW,CI,eta
+KW,HR,visa required
+KW,CU,e-visa
+KW,CY,visa required
+KW,CZ,visa required
+KW,DK,visa required
+KW,DJ,visa on arrival
+KW,DM,21
+KW,DO,visa free
+KW,EC,90
+KW,EG,180
+KW,SV,180
+KW,GQ,e-visa
+KW,ER,visa required
+KW,EE,visa required
+KW,SZ,30
+KW,ET,visa on arrival
+KW,FJ,visa required
+KW,FI,visa required
+KW,FR,visa required
+KW,GA,e-visa
+KW,GM,visa required
+KW,GE,360
+KW,DE,visa required
+KW,GH,visa on arrival
+KW,GR,visa required
+KW,GD,visa required
+KW,GT,90
+KW,GN,e-visa
+KW,GW,visa on arrival
+KW,GY,visa required
+KW,HT,90
+KW,HN,90
+KW,HK,30
+KW,HU,visa required
+KW,IS,visa required
+KW,IN,visa required
+KW,ID,visa on arrival
+KW,IR,15
+KW,IQ,visa on arrival
+KW,IE,visa required
+KW,IL,visa required
+KW,IT,visa required
+KW,JM,visa required
+KW,JP,visa required
+KW,JO,90
+KW,KZ,30
+KW,KE,eta
+KW,KI,visa required
+KW,XK,90
+KW,KW,-1
+KW,KG,60
+KW,LA,visa on arrival
+KW,LV,visa required
+KW,LB,180
+KW,LS,e-visa
+KW,LR,visa required
+KW,LY,e-visa
+KW,LI,visa required
+KW,LT,visa required
+KW,LU,visa required
+KW,MO,visa on arrival
+KW,MG,visa on arrival
+KW,MW,visa on arrival
+KW,MY,90
+KW,MV,visa on arrival
+KW,ML,visa required
+KW,MT,visa required
+KW,MH,visa on arrival
+KW,MR,visa on arrival
+KW,MU,90
+KW,MX,visa required
+KW,FM,30
+KW,MD,e-visa
+KW,MC,visa required
+KW,MN,visa on arrival
+KW,ME,90
+KW,MA,90
+KW,MZ,visa on arrival
+KW,MM,e-visa
+KW,NA,visa required
+KW,NR,visa required
+KW,NP,visa on arrival
+KW,NL,visa required
+KW,NZ,eta
+KW,NI,90
+KW,NE,visa required
+KW,NG,e-visa
+KW,KP,visa required
+KW,MK,visa required
+KW,NO,visa required
+KW,OM,visa free
+KW,PK,90
+KW,PW,visa on arrival
+KW,PS,visa free
+KW,PA,90
+KW,PG,e-visa
+KW,PY,visa required
+KW,PE,visa required
+KW,PH,30
+KW,PL,visa required
+KW,PT,visa required
+KW,QA,visa free
+KW,RO,visa required
+KW,RU,e-visa
+KW,RW,visa on arrival
+KW,KN,90
+KW,LC,42
+KW,WS,visa on arrival
+KW,SM,visa required
+KW,ST,15
+KW,SA,visa free
+KW,SN,visa on arrival
+KW,RS,90
+KW,SC,90
+KW,SL,visa on arrival
+KW,SG,30
+KW,SK,visa required
+KW,SI,visa required
+KW,SB,visa on arrival
+KW,SO,visa on arrival
+KW,ZA,visa required
+KW,KR,30
+KW,SS,e-visa
+KW,ES,visa required
+KW,LK,visa on arrival
+KW,VC,90
+KW,SD,visa free
+KW,SR,visa required
+KW,SE,visa required
+KW,CH,visa required
+KW,SY,visa free
+KW,TW,e-visa
+KW,TJ,30
+KW,TZ,visa on arrival
+KW,TH,60
+KW,TL,visa on arrival
+KW,TG,e-visa
+KW,TO,visa required
+KW,TT,visa required
+KW,TN,90
+KW,TM,visa required
+KW,TV,visa on arrival
+KW,TR,90
+KW,UG,e-visa
+KW,UA,90
+KW,AE,visa free
+KW,GB,eta
+KW,US,visa required
+KW,UY,visa required
+KW,UZ,10
+KW,VU,120
+KW,VA,visa required
+KW,VE,visa required
+KW,VN,e-visa
+KW,YE,visa on arrival
+KW,ZM,90
+KW,ZW,visa on arrival
+KW,AF,visa required
+LB,AL,e-visa
+LB,DZ,visa required
+LB,AD,visa required
+LB,AO,visa required
+LB,AG,e-visa
+LB,AR,visa required
+LB,AM,visa on arrival
+LB,AU,e-visa
+LB,AT,visa required
+LB,AZ,visa required
+LB,BS,e-visa
+LB,BH,e-visa
+LB,BD,visa required
+LB,BB,90
+LB,BY,visa required
+LB,BE,visa required
+LB,BZ,visa required
+LB,BJ,e-visa
+LB,BT,e-visa
+LB,BO,visa on arrival
+LB,BA,visa required
+LB,BW,e-visa
+LB,BR,visa required
+LB,BN,visa required
+LB,BG,visa required
+LB,BF,e-visa
+LB,BI,visa on arrival
+LB,KH,visa on arrival
+LB,CM,e-visa
+LB,CA,visa required
+LB,CV,visa on arrival
+LB,CF,visa required
+LB,TD,visa required
+LB,CL,visa required
+LB,CN,visa required
+LB,CO,e-visa
+LB,KM,visa on arrival
+LB,CG,visa required
+LB,CD,e-visa
+LB,CR,visa required
+LB,CI,eta
+LB,HR,visa required
+LB,CU,e-visa
+LB,CY,visa required
+LB,CZ,visa required
+LB,DK,visa required
+LB,DJ,visa on arrival
+LB,DM,21
+LB,DO,visa required
+LB,EC,90
+LB,EG,visa required
+LB,SV,e-visa
+LB,GQ,e-visa
+LB,ER,visa required
+LB,EE,visa required
+LB,SZ,visa required
+LB,ET,visa on arrival
+LB,FJ,visa required
+LB,FI,visa required
+LB,FR,visa required
+LB,GA,e-visa
+LB,GM,visa required
+LB,GE,360
+LB,DE,visa required
+LB,GH,visa on arrival
+LB,GR,visa required
+LB,GD,visa required
+LB,GT,visa required
+LB,GN,e-visa
+LB,GW,visa on arrival
+LB,GY,visa required
+LB,HT,90
+LB,HN,visa required
+LB,HK,e-visa
+LB,HU,visa required
+LB,IS,visa required
+LB,IN,visa required
+LB,ID,e-visa
+LB,IR,30
+LB,IQ,visa on arrival
+LB,IE,visa required
+LB,IL,visa required
+LB,IT,visa required
+LB,JM,visa required
+LB,JP,visa required
+LB,JO,90
+LB,KZ,e-visa
+LB,KE,eta
+LB,KI,visa required
+LB,XK,visa required
+LB,KW,visa required
+LB,KG,e-visa
+LB,LA,visa on arrival
+LB,LV,visa required
+LB,LB,-1
+LB,LS,e-visa
+LB,LR,visa required
+LB,LY,e-visa
+LB,LI,visa required
+LB,LT,visa required
+LB,LU,visa required
+LB,MO,90
+LB,MG,visa on arrival
+LB,MW,e-visa
+LB,MY,90
+LB,MV,visa on arrival
+LB,ML,visa required
+LB,MT,visa required
+LB,MH,visa on arrival
+LB,MR,visa on arrival
+LB,MU,visa on arrival
+LB,MX,visa required
+LB,FM,30
+LB,MD,e-visa
+LB,MC,visa required
+LB,MN,visa required
+LB,ME,visa required
+LB,MA,visa required
+LB,MZ,visa on arrival
+LB,MM,visa required
+LB,NA,visa required
+LB,NR,visa required
+LB,NP,visa on arrival
+LB,NL,visa required
+LB,NZ,visa required
+LB,NI,visa required
+LB,NE,visa required
+LB,NG,e-visa
+LB,KP,visa required
+LB,MK,visa required
+LB,NO,visa required
+LB,OM,visa on arrival
+LB,PK,e-visa
+LB,PW,visa on arrival
+LB,PS,visa free
+LB,PA,visa required
+LB,PG,e-visa
+LB,PY,visa required
+LB,PE,visa required
+LB,PH,visa required
+LB,PL,visa required
+LB,PT,visa required
+LB,QA,visa on arrival
+LB,RO,visa required
+LB,RU,visa required
+LB,RW,30
+LB,KN,e-visa
+LB,LC,visa required
+LB,WS,visa on arrival
+LB,SM,visa required
+LB,ST,e-visa
+LB,SA,visa required
+LB,SN,visa required
+LB,RS,visa required
+LB,SC,90
+LB,SL,visa on arrival
+LB,SG,e-visa
+LB,SK,visa required
+LB,SI,visa required
+LB,SB,visa required
+LB,SO,e-visa
+LB,ZA,visa required
+LB,KR,e-visa
+LB,SS,e-visa
+LB,ES,visa required
+LB,LK,visa on arrival
+LB,VC,visa required
+LB,SD,visa required
+LB,SR,visa required
+LB,SE,visa required
+LB,CH,visa required
+LB,SY,visa free
+LB,TW,visa required
+LB,TJ,visa on arrival
+LB,TZ,e-visa
+LB,TH,e-visa
+LB,TL,visa on arrival
+LB,TG,e-visa
+LB,TO,visa required
+LB,TT,visa required
+LB,TN,visa required
+LB,TM,visa required
+LB,TV,visa on arrival
+LB,TR,90
+LB,UG,e-visa
+LB,UA,visa required
+LB,AE,e-visa
+LB,GB,visa required
+LB,US,visa required
+LB,UY,visa required
+LB,UZ,e-visa
+LB,VU,visa required
+LB,VA,visa required
+LB,VE,visa required
+LB,VN,e-visa
+LB,YE,visa required
+LB,ZM,e-visa
+LB,ZW,e-visa
+LB,AF,visa required
+NP,AL,e-visa
+NP,DZ,visa required
+NP,AD,visa required
+NP,AO,visa required
+NP,AG,e-visa
+NP,AR,visa required
+NP,AM,visa required
+NP,AU,e-visa
+NP,AT,visa required
+NP,AZ,e-visa
+NP,BS,e-visa
+NP,BH,e-visa
+NP,BD,visa on arrival
+NP,BB,90
+NP,BY,visa required
+NP,BE,visa required
+NP,BZ,visa required
+NP,BJ,e-visa
+NP,BT,e-visa
+NP,BO,visa on arrival
+NP,BA,visa required
+NP,BW,e-visa
+NP,BR,visa required
+NP,BN,visa required
+NP,BG,visa required
+NP,BF,e-visa
+NP,BI,visa on arrival
+NP,KH,visa on arrival
+NP,CM,e-visa
+NP,CA,visa required
+NP,CV,visa on arrival
+NP,CF,visa required
+NP,TD,visa required
+NP,CL,visa required
+NP,CN,visa required
+NP,CO,e-visa
+NP,KM,visa on arrival
+NP,CG,visa required
+NP,CD,e-visa
+NP,CR,visa required
+NP,CI,eta
+NP,HR,visa required
+NP,CU,visa required
+NP,CY,visa required
+NP,CZ,visa required
+NP,DK,visa required
+NP,DJ,visa on arrival
+NP,DM,21
+NP,DO,visa required
+NP,EC,e-visa
+NP,EG,visa on arrival
+NP,SV,e-visa
+NP,GQ,e-visa
+NP,ER,visa required
+NP,EE,visa required
+NP,SZ,visa required
+NP,ET,e-visa
+NP,FJ,visa required
+NP,FI,visa required
+NP,FR,visa required
+NP,GA,e-visa
+NP,GM,90
+NP,GE,e-visa
+NP,DE,visa required
+NP,GH,visa on arrival
+NP,GR,visa required
+NP,GD,visa required
+NP,GT,visa required
+NP,GN,e-visa
+NP,GW,visa on arrival
+NP,GY,visa required
+NP,HT,90
+NP,HN,visa required
+NP,HK,e-visa
+NP,HU,visa required
+NP,IS,visa required
+NP,IN,visa free
+NP,ID,e-visa
+NP,IR,visa on arrival
+NP,IQ,e-visa
+NP,IE,visa required
+NP,IL,visa required
+NP,IT,visa required
+NP,JM,visa required
+NP,JP,visa required
+NP,JO,visa required
+NP,KZ,e-visa
+NP,KE,eta
+NP,KI,visa required
+NP,XK,visa required
+NP,KW,visa required
+NP,KG,e-visa
+NP,LA,visa on arrival
+NP,LV,visa required
+NP,LB,visa required
+NP,LS,e-visa
+NP,LR,visa required
+NP,LY,e-visa
+NP,LI,visa required
+NP,LT,visa required
+NP,LU,visa required
+NP,MO,visa required
+NP,MG,visa on arrival
+NP,MW,e-visa
+NP,MY,e-visa
+NP,MV,visa on arrival
+NP,ML,visa required
+NP,MT,visa required
+NP,MH,visa required
+NP,MR,visa on arrival
+NP,MU,visa on arrival
+NP,MX,visa required
+NP,FM,30
+NP,MD,e-visa
+NP,MC,visa required
+NP,MN,e-visa
+NP,ME,visa required
+NP,MA,visa required
+NP,MZ,visa on arrival
+NP,MM,e-visa
+NP,NA,visa required
+NP,NR,visa required
+NP,NP,-1
+NP,NL,visa required
+NP,NZ,visa required
+NP,NI,visa required
+NP,NE,visa required
+NP,NG,e-visa
+NP,KP,visa required
+NP,MK,visa required
+NP,NO,visa required
+NP,OM,e-visa
+NP,PK,30
+NP,PW,visa on arrival
+NP,PS,visa free
+NP,PA,visa required
+NP,PG,e-visa
+NP,PY,visa required
+NP,PE,visa required
+NP,PH,30
+NP,PL,visa required
+NP,PT,visa required
+NP,QA,e-visa
+NP,RO,visa required
+NP,RU,visa required
+NP,RW,visa on arrival
+NP,KN,e-visa
+NP,LC,visa required
+NP,WS,visa on arrival
+NP,SM,visa required
+NP,ST,e-visa
+NP,SA,visa required
+NP,SN,visa on arrival
+NP,RS,visa required
+NP,SC,90
+NP,SL,e-visa
+NP,SG,30
+NP,SK,visa required
+NP,SI,visa required
+NP,SB,visa required
+NP,SO,e-visa
+NP,ZA,visa required
+NP,KR,e-visa
+NP,SS,e-visa
+NP,ES,visa required
+NP,LK,visa on arrival
+NP,VC,90
+NP,SD,visa required
+NP,SR,e-visa
+NP,SE,visa required
+NP,CH,visa required
+NP,SY,e-visa
+NP,TW,visa required
+NP,TJ,e-visa
+NP,TZ,visa on arrival
+NP,TH,visa required
+NP,TL,visa on arrival
+NP,TG,e-visa
+NP,TO,visa required
+NP,TT,visa required
+NP,TN,visa required
+NP,TM,visa required
+NP,TV,visa on arrival
+NP,TR,visa required
+NP,UG,e-visa
+NP,UA,visa required
+NP,AE,e-visa
+NP,GB,visa required
+NP,US,visa required
+NP,UY,visa required
+NP,UZ,e-visa
+NP,VU,visa required
+NP,VA,visa required
+NP,VE,visa required
+NP,VN,e-visa
+NP,YE,visa required
+NP,ZM,e-visa
+NP,ZW,e-visa
+NP,AF,visa required
+NG,AL,e-visa
+NG,DZ,visa required
+NG,AD,visa required
+NG,AO,visa required
+NG,AG,e-visa
+NG,AR,visa required
+NG,AM,visa required
+NG,AU,e-visa
+NG,AT,visa required
+NG,AZ,visa required
+NG,BS,e-visa
+NG,BH,e-visa
+NG,BD,visa required
+NG,BB,180
+NG,BY,visa required
+NG,BE,visa required
+NG,BZ,visa required
+NG,BJ,90
+NG,BT,e-visa
+NG,BO,visa on arrival
+NG,BA,visa required
+NG,BW,e-visa
+NG,BR,visa required
+NG,BN,visa required
+NG,BG,visa required
+NG,BF,visa free
+NG,BI,visa on arrival
+NG,KH,visa on arrival
+NG,CM,90
+NG,CA,visa required
+NG,CV,visa free
+NG,CF,visa required
+NG,TD,90
+NG,CL,visa required
+NG,CN,visa required
+NG,CO,e-visa
+NG,KM,visa on arrival
+NG,CG,visa required
+NG,CD,e-visa
+NG,CR,visa required
+NG,CI,90
+NG,HR,visa required
+NG,CU,visa required
+NG,CY,visa required
+NG,CZ,visa required
+NG,DK,visa required
+NG,DJ,visa on arrival
+NG,DM,180
+NG,DO,visa required
+NG,EC,e-visa
+NG,EG,visa required
+NG,SV,e-visa
+NG,GQ,e-visa
+NG,ER,visa required
+NG,EE,visa required
+NG,SZ,visa required
+NG,ET,e-visa
+NG,FJ,120
+NG,FI,visa required
+NG,FR,visa required
+NG,GA,e-visa
+NG,GM,90
+NG,GE,e-visa
+NG,DE,visa required
+NG,GH,visa free
+NG,GR,visa required
+NG,GD,visa required
+NG,GT,visa required
+NG,GN,visa free
+NG,GW,visa free
+NG,GY,visa required
+NG,HT,90
+NG,HN,visa required
+NG,HK,e-visa
+NG,HU,visa required
+NG,IS,visa required
+NG,IN,visa required
+NG,ID,e-visa
+NG,IR,visa on arrival
+NG,IQ,e-visa
+NG,IE,visa required
+NG,IL,visa required
+NG,IT,visa required
+NG,JM,visa required
+NG,JP,visa required
+NG,JO,visa required
+NG,KZ,e-visa
+NG,KE,eta
+NG,KI,90
+NG,XK,visa required
+NG,KW,visa required
+NG,KG,e-visa
+NG,LA,visa required
+NG,LV,visa required
+NG,LB,visa on arrival
+NG,LS,e-visa
+NG,LR,visa free
+NG,LY,e-visa
+NG,LI,visa required
+NG,LT,visa required
+NG,LU,visa required
+NG,MO,visa required
+NG,MG,visa on arrival
+NG,MW,e-visa
+NG,MY,e-visa
+NG,MV,visa on arrival
+NG,ML,visa free
+NG,MT,visa required
+NG,MH,visa required
+NG,MR,visa on arrival
+NG,MU,visa on arrival
+NG,MX,visa required
+NG,FM,30
+NG,MD,e-visa
+NG,MC,visa required
+NG,MN,visa required
+NG,ME,visa required
+NG,MA,visa required
+NG,MZ,visa on arrival
+NG,MM,visa required
+NG,NA,visa required
+NG,NR,visa required
+NG,NP,visa required
+NG,NL,visa required
+NG,NZ,visa required
+NG,NI,visa required
+NG,NE,visa free
+NG,NG,-1
+NG,KP,visa required
+NG,MK,visa required
+NG,NO,visa required
+NG,OM,e-visa
+NG,PK,e-visa
+NG,PW,visa on arrival
+NG,PS,visa required
+NG,PA,visa required
+NG,PG,e-visa
+NG,PY,visa required
+NG,PE,visa required
+NG,PH,visa required
+NG,PL,visa required
+NG,PT,visa required
+NG,QA,e-visa
+NG,RO,visa required
+NG,RU,visa required
+NG,RW,30
+NG,KN,90
+NG,LC,visa required
+NG,WS,visa on arrival
+NG,SM,visa required
+NG,ST,e-visa
+NG,SA,visa required
+NG,SN,90
+NG,RS,visa required
+NG,SC,90
+NG,SL,visa free
+NG,SG,e-visa
+NG,SK,visa required
+NG,SI,visa required
+NG,SB,visa required
+NG,SO,e-visa
+NG,ZA,e-visa
+NG,KR,e-visa
+NG,SS,e-visa
+NG,ES,visa required
+NG,LK,visa required
+NG,VC,visa required
+NG,SD,visa required
+NG,SR,e-visa
+NG,SE,visa required
+NG,CH,visa required
+NG,SY,e-visa
+NG,TW,visa required
+NG,TJ,e-visa
+NG,TZ,e-visa
+NG,TH,visa required
+NG,TL,visa on arrival
+NG,TG,visa free
+NG,TO,visa required
+NG,TT,visa required
+NG,TN,visa required
+NG,TM,visa required
+NG,TV,visa on arrival
+NG,TR,visa required
+NG,UG,e-visa
+NG,UA,visa required
+NG,AE,e-visa
+NG,GB,visa required
+NG,US,visa required
+NG,UY,visa required
+NG,UZ,visa required
+NG,VU,120
+NG,VA,visa required
+NG,VE,visa required
+NG,VN,e-visa
+NG,YE,visa required
+NG,ZM,e-visa
+NG,ZW,e-visa
+NG,AF,visa required
+PK,AL,e-visa
+PK,DZ,visa required
+PK,AD,visa required
+PK,AO,visa required
+PK,AG,e-visa
+PK,AR,visa required
+PK,AM,visa required
+PK,AU,e-visa
+PK,AT,visa required
+PK,AZ,e-visa
+PK,BS,e-visa
+PK,BH,e-visa
+PK,BD,visa required
+PK,BB,90
+PK,BY,visa required
+PK,BE,visa required
+PK,BZ,visa required
+PK,BJ,e-visa
+PK,BT,e-visa
+PK,BO,visa on arrival
+PK,BA,visa required
+PK,BW,e-visa
+PK,BR,visa required
+PK,BN,visa required
+PK,BG,visa required
+PK,BF,e-visa
+PK,BI,visa on arrival
+PK,KH,visa on arrival
+PK,CM,e-visa
+PK,CA,visa required
+PK,CV,visa on arrival
+PK,CF,visa required
+PK,TD,visa required
+PK,CL,visa required
+PK,CN,visa required
+PK,CO,e-visa
+PK,KM,visa on arrival
+PK,CG,visa required
+PK,CD,e-visa
+PK,CR,visa required
+PK,CI,eta
+PK,HR,visa required
+PK,CU,visa required
+PK,CY,visa required
+PK,CZ,visa required
+PK,DK,visa required
+PK,DJ,visa on arrival
+PK,DM,180
+PK,DO,visa required
+PK,EC,e-visa
+PK,EG,visa required
+PK,SV,e-visa
+PK,GQ,e-visa
+PK,ER,visa required
+PK,EE,visa required
+PK,SZ,visa required
+PK,ET,e-visa
+PK,FJ,visa required
+PK,FI,visa required
+PK,FR,visa required
+PK,GA,e-visa
+PK,GM,90
+PK,GE,e-visa
+PK,DE,visa required
+PK,GH,visa on arrival
+PK,GR,visa required
+PK,GD,visa required
+PK,GT,visa required
+PK,GN,e-visa
+PK,GW,visa on arrival
+PK,GY,visa required
+PK,HT,90
+PK,HN,visa required
+PK,HK,e-visa
+PK,HU,visa required
+PK,IS,visa required
+PK,IN,visa required
+PK,ID,e-visa
+PK,IR,visa required
+PK,IQ,e-visa
+PK,IE,visa required
+PK,IL,visa required
+PK,IT,visa required
+PK,JM,visa required
+PK,JP,visa required
+PK,JO,visa required
+PK,KZ,visa required
+PK,KE,eta
+PK,KI,visa required
+PK,XK,visa required
+PK,KW,visa required
+PK,KG,e-visa
+PK,LA,visa required
+PK,LV,visa required
+PK,LB,visa required
+PK,LS,e-visa
+PK,LR,visa required
+PK,LY,no admission
+PK,LI,visa required
+PK,LT,visa required
+PK,LU,visa required
+PK,MO,visa required
+PK,MG,visa on arrival
+PK,MW,e-visa
+PK,MY,e-visa
+PK,MV,visa on arrival
+PK,ML,visa required
+PK,MT,visa required
+PK,MH,visa required
+PK,MR,visa on arrival
+PK,MU,visa required
+PK,MX,visa required
+PK,FM,30
+PK,MD,e-visa
+PK,MC,visa required
+PK,MN,visa required
+PK,ME,visa required
+PK,MA,visa required
+PK,MZ,e-visa
+PK,MM,e-visa
+PK,NA,visa required
+PK,NR,visa required
+PK,NP,visa on arrival
+PK,NL,visa required
+PK,NZ,visa required
+PK,NI,visa required
+PK,NE,visa required
+PK,NG,e-visa
+PK,KP,visa required
+PK,MK,visa required
+PK,NO,visa required
+PK,OM,e-visa
+PK,PK,-1
+PK,PW,visa on arrival
+PK,PS,visa required
+PK,PA,visa required
+PK,PG,e-visa
+PK,PY,visa required
+PK,PE,visa required
+PK,PH,visa required
+PK,PL,visa required
+PK,PT,visa required
+PK,QA,visa on arrival
+PK,RO,visa required
+PK,RU,visa required
+PK,RW,30
+PK,KN,e-visa
+PK,LC,visa required
+PK,WS,visa on arrival
+PK,SM,visa required
+PK,ST,e-visa
+PK,SA,visa required
+PK,SN,visa on arrival
+PK,RS,visa required
+PK,SC,90
+PK,SL,visa on arrival
+PK,SG,e-visa
+PK,SK,visa required
+PK,SI,visa required
+PK,SB,visa required
+PK,SO,e-visa
+PK,ZA,e-visa
+PK,KR,e-visa
+PK,SS,e-visa
+PK,ES,visa required
+PK,LK,visa on arrival
+PK,VC,90
+PK,SD,visa required
+PK,SR,e-visa
+PK,SE,visa required
+PK,CH,visa required
+PK,SY,e-visa
+PK,TW,visa required
+PK,TJ,e-visa
+PK,TZ,e-visa
+PK,TH,visa required
+PK,TL,visa on arrival
+PK,TG,e-visa
+PK,TO,visa required
+PK,TT,visa free
+PK,TN,visa required
+PK,TM,visa required
+PK,TV,visa on arrival
+PK,TR,visa required
+PK,UG,e-visa
+PK,UA,visa required
+PK,AE,e-visa
+PK,GB,visa required
+PK,US,visa required
+PK,UY,visa required
+PK,UZ,visa required
+PK,VU,120
+PK,VA,visa required
+PK,VE,visa required
+PK,VN,e-visa
+PK,YE,visa required
+PK,ZM,e-visa
+PK,ZW,e-visa
+PK,AF,visa required
+PH,AL,e-visa
+PH,DZ,visa required
+PH,AD,visa required
+PH,AO,visa required
+PH,AG,e-visa
+PH,AR,visa required
+PH,AM,e-visa
+PH,AU,e-visa
+PH,AT,visa required
+PH,AZ,visa required
+PH,BS,e-visa
+PH,BH,e-visa
+PH,BD,visa required
+PH,BB,90
+PH,BY,visa required
+PH,BE,visa required
+PH,BZ,visa required
+PH,BJ,e-visa
+PH,BT,e-visa
+PH,BO,90
+PH,BA,visa required
+PH,BW,e-visa
+PH,BR,90
+PH,BN,14
+PH,BG,visa required
+PH,BF,e-visa
+PH,BI,visa on arrival
+PH,KH,visa free
+PH,CM,e-visa
+PH,CA,visa required
+PH,CV,visa on arrival
+PH,CF,visa required
+PH,TD,visa required
+PH,CL,visa required
+PH,CN,visa required
+PH,CO,90
+PH,KM,visa on arrival
+PH,CG,visa required
+PH,CD,e-visa
+PH,CR,30
+PH,CI,90
+PH,HR,visa required
+PH,CU,visa required
+PH,CY,visa required
+PH,CZ,visa required
+PH,DK,visa required
+PH,DJ,visa on arrival
+PH,DM,21
+PH,DO,visa required
+PH,EC,e-visa
+PH,EG,visa required
+PH,SV,e-visa
+PH,GQ,e-visa
+PH,ER,visa required
+PH,EE,visa required
+PH,SZ,visa required
+PH,ET,visa on arrival
+PH,FJ,120
+PH,FI,visa required
+PH,FR,visa required
+PH,GA,e-visa
+PH,GM,90
+PH,GE,e-visa
+PH,DE,visa required
+PH,GH,visa on arrival
+PH,GR,visa required
+PH,GD,visa required
+PH,GT,visa required
+PH,GN,e-visa
+PH,GW,visa on arrival
+PH,GY,visa required
+PH,HT,90
+PH,HN,visa required
+PH,HK,14
+PH,HU,visa required
+PH,IS,visa required
+PH,IN,e-visa
+PH,ID,30
+PH,IR,visa on arrival
+PH,IQ,e-visa
+PH,IE,visa required
+PH,IL,90
+PH,IT,visa required
+PH,JM,visa required
+PH,JP,visa required
+PH,JO,visa required
+PH,KZ,30
+PH,KE,eta
+PH,KI,90
+PH,XK,visa required
+PH,KW,no admission
+PH,KG,visa on arrival
+PH,LA,30
+PH,LV,visa required
+PH,LB,visa required
+PH,LS,e-visa
+PH,LR,visa required
+PH,LY,e-visa
+PH,LI,visa required
+PH,LT,visa required
+PH,LU,visa required
+PH,MO,30
+PH,MG,visa on arrival
+PH,MW,visa on arrival
+PH,MY,30
+PH,MV,visa on arrival
+PH,ML,visa required
+PH,MT,visa required
+PH,MH,visa on arrival
+PH,MR,visa on arrival
+PH,MU,visa on arrival
+PH,MX,visa required
+PH,FM,30
+PH,MD,e-visa
+PH,MC,visa required
+PH,MN,21
+PH,ME,visa required
+PH,MA,90
+PH,MZ,visa on arrival
+PH,MM,14
+PH,NA,visa required
+PH,NR,visa required
+PH,NP,visa on arrival
+PH,NL,visa required
+PH,NZ,visa required
+PH,NI,visa on arrival
+PH,NE,visa required
+PH,NG,e-visa
+PH,KP,visa required
+PH,MK,visa required
+PH,NO,visa required
+PH,OM,e-visa
+PH,PK,eta
+PH,PW,visa on arrival
+PH,PS,visa free
+PH,PA,visa required
+PH,PG,eta
+PH,PY,visa required
+PH,PE,180
+PH,PH,-1
+PH,PL,visa required
+PH,PT,visa required
+PH,QA,e-visa
+PH,RO,visa required
+PH,RU,e-visa
+PH,RW,90
+PH,KN,e-visa
+PH,LC,visa on arrival
+PH,WS,visa on arrival
+PH,SM,visa required
+PH,ST,e-visa
+PH,SA,visa required
+PH,SN,visa on arrival
+PH,RS,visa required
+PH,SC,90
+PH,SL,e-visa
+PH,SG,30
+PH,SK,visa required
+PH,SI,visa required
+PH,SB,visa required
+PH,SO,e-visa
+PH,ZA,e-visa
+PH,KR,e-visa
+PH,SS,e-visa
+PH,ES,visa required
+PH,LK,visa on arrival
+PH,VC,90
+PH,SD,visa required
+PH,SR,30
+PH,SE,visa required
+PH,CH,visa required
+PH,SY,e-visa
+PH,TW,14
+PH,TJ,30
+PH,TZ,visa on arrival
+PH,TH,60
+PH,TL,visa on arrival
+PH,TG,e-visa
+PH,TO,visa required
+PH,TT,visa on arrival
+PH,TN,visa required
+PH,TM,visa required
+PH,TV,visa on arrival
+PH,TR,visa required
+PH,UG,e-visa
+PH,UA,visa required
+PH,AE,e-visa
+PH,GB,visa required
+PH,US,visa required
+PH,UY,visa required
+PH,UZ,e-visa
+PH,VU,120
+PH,VA,visa required
+PH,VE,visa required
+PH,VN,21
+PH,YE,visa required
+PH,ZM,e-visa
+PH,ZW,e-visa
+PH,AF,visa required
+QA,AL,90
+QA,DZ,visa required
+QA,AD,visa required
+QA,AO,30
+QA,AG,e-visa
+QA,AR,90
+QA,AM,180
+QA,AU,e-visa
+QA,AT,visa required
+QA,AZ,30
+QA,BS,90
+QA,BH,visa free
+QA,BD,visa on arrival
+QA,BB,90
+QA,BY,30
+QA,BE,visa required
+QA,BZ,visa required
+QA,BJ,e-visa
+QA,BT,e-visa
+QA,BO,visa on arrival
+QA,BA,90
+QA,BW,90
+QA,BR,90
+QA,BN,visa on arrival
+QA,BG,visa required
+QA,BF,e-visa
+QA,BI,visa on arrival
+QA,KH,visa on arrival
+QA,CM,e-visa
+QA,CA,visa required
+QA,CV,visa on arrival
+QA,CF,visa required
+QA,TD,visa required
+QA,CL,visa required
+QA,CN,30
+QA,CO,90
+QA,KM,visa on arrival
+QA,CG,visa required
+QA,CD,e-visa
+QA,CR,180
+QA,CI,eta
+QA,HR,visa required
+QA,CU,e-visa
+QA,CY,visa required
+QA,CZ,visa required
+QA,DK,visa required
+QA,DJ,visa on arrival
+QA,DM,21
+QA,DO,visa free
+QA,EC,90
+QA,EG,180
+QA,SV,180
+QA,GQ,e-visa
+QA,ER,visa required
+QA,EE,visa required
+QA,SZ,30
+QA,ET,visa on arrival
+QA,FJ,visa required
+QA,FI,visa required
+QA,FR,visa required
+QA,GA,e-visa
+QA,GM,visa required
+QA,GE,360
+QA,DE,visa required
+QA,GH,visa on arrival
+QA,GR,visa required
+QA,GD,visa required
+QA,GT,90
+QA,GN,e-visa
+QA,GW,visa on arrival
+QA,GY,visa required
+QA,HT,90
+QA,HN,90
+QA,HK,30
+QA,HU,visa required
+QA,IS,visa required
+QA,IN,visa required
+QA,ID,visa on arrival
+QA,IR,15
+QA,IQ,visa on arrival
+QA,IE,visa required
+QA,IL,30
+QA,IT,visa required
+QA,JM,visa required
+QA,JP,30
+QA,JO,90
+QA,KZ,30
+QA,KE,eta
+QA,KI,90
+QA,XK,90
+QA,KW,visa free
+QA,KG,60
+QA,LA,visa on arrival
+QA,LV,visa required
+QA,LB,180
+QA,LS,e-visa
+QA,LR,visa required
+QA,LY,e-visa
+QA,LI,visa required
+QA,LT,visa required
+QA,LU,visa required
+QA,MO,visa on arrival
+QA,MG,visa on arrival
+QA,MW,e-visa
+QA,MY,90
+QA,MV,visa on arrival
+QA,ML,visa required
+QA,MT,visa required
+QA,MH,visa required
+QA,MR,visa on arrival
+QA,MU,90
+QA,MX,visa required
+QA,FM,30
+QA,MD,e-visa
+QA,MC,visa required
+QA,MN,visa on arrival
+QA,ME,90
+QA,MA,90
+QA,MZ,visa on arrival
+QA,MM,e-visa
+QA,NA,visa required
+QA,NR,visa required
+QA,NP,visa on arrival
+QA,NL,visa required
+QA,NZ,eta
+QA,NI,90
+QA,NE,visa required
+QA,NG,e-visa
+QA,KP,visa required
+QA,MK,visa required
+QA,NO,visa required
+QA,OM,visa free
+QA,PK,90
+QA,PW,visa on arrival
+QA,PS,visa free
+QA,PA,90
+QA,PG,e-visa
+QA,PY,visa on arrival
+QA,PE,visa required
+QA,PH,30
+QA,PL,visa required
+QA,PT,visa required
+QA,QA,-1
+QA,RO,visa required
+QA,RU,90
+QA,RW,90
+QA,KN,90
+QA,LC,visa required
+QA,WS,visa on arrival
+QA,SM,visa required
+QA,ST,15
+QA,SA,visa free
+QA,SN,visa required
+QA,RS,90
+QA,SC,90
+QA,SL,visa on arrival
+QA,SG,30
+QA,SK,visa required
+QA,SI,visa required
+QA,SB,visa required
+QA,SO,visa on arrival
+QA,ZA,90
+QA,KR,90
+QA,SS,e-visa
+QA,ES,visa required
+QA,LK,visa on arrival
+QA,VC,90
+QA,SD,30
+QA,SR,visa required
+QA,SE,visa required
+QA,CH,visa required
+QA,SY,visa free
+QA,TW,e-visa
+QA,TJ,30
+QA,TZ,visa on arrival
+QA,TH,60
+QA,TL,visa on arrival
+QA,TG,e-visa
+QA,TO,visa required
+QA,TT,visa required
+QA,TN,90
+QA,TM,visa required
+QA,TV,visa on arrival
+QA,TR,90
+QA,UG,e-visa
+QA,UA,90
+QA,AE,visa free
+QA,GB,eta
+QA,US,eta
+QA,UY,visa required
+QA,UZ,10
+QA,VU,120
+QA,VA,visa required
+QA,VE,90
+QA,VN,e-visa
+QA,YE,visa on arrival
+QA,ZM,90
+QA,ZW,e-visa
+QA,AF,visa required
+SA,AL,90
+SA,DZ,visa required
+SA,AD,visa required
+SA,AO,30
+SA,AG,e-visa
+SA,AR,visa required
+SA,AM,e-visa
+SA,AU,e-visa
+SA,AT,visa required
+SA,AZ,visa on arrival
+SA,BS,e-visa
+SA,BH,visa free
+SA,BD,visa on arrival
+SA,BB,90
+SA,BY,30
+SA,BE,visa required
+SA,BZ,visa required
+SA,BJ,e-visa
+SA,BT,e-visa
+SA,BO,visa on arrival
+SA,BA,visa required
+SA,BW,90
+SA,BR,visa required
+SA,BN,visa on arrival
+SA,BG,visa required
+SA,BF,e-visa
+SA,BI,visa on arrival
+SA,KH,visa on arrival
+SA,CM,e-visa
+SA,CA,visa required
+SA,CV,visa on arrival
+SA,CF,visa required
+SA,TD,visa required
+SA,CL,visa required
+SA,CN,visa required
+SA,CO,e-visa
+SA,KM,visa on arrival
+SA,CG,visa required
+SA,CD,e-visa
+SA,CR,visa required
+SA,CI,eta
+SA,HR,visa required
+SA,CU,e-visa
+SA,CY,visa required
+SA,CZ,visa required
+SA,DK,visa required
+SA,DJ,visa on arrival
+SA,DM,21
+SA,DO,visa required
+SA,EC,90
+SA,EG,180
+SA,SV,180
+SA,GQ,e-visa
+SA,ER,visa required
+SA,EE,visa required
+SA,SZ,visa required
+SA,ET,visa on arrival
+SA,FJ,visa required
+SA,FI,visa required
+SA,FR,visa required
+SA,GA,e-visa
+SA,GM,90
+SA,GE,360
+SA,DE,visa required
+SA,GH,visa on arrival
+SA,GR,visa required
+SA,GD,visa required
+SA,GT,90
+SA,GN,e-visa
+SA,GW,visa on arrival
+SA,GY,visa required
+SA,HT,90
+SA,HN,90
+SA,HK,30
+SA,HU,visa required
+SA,IS,visa required
+SA,IN,e-visa
+SA,ID,visa on arrival
+SA,IR,15
+SA,IQ,visa on arrival
+SA,IE,visa required
+SA,IL,visa required
+SA,IT,visa required
+SA,JM,visa required
+SA,JP,e-visa
+SA,JO,90
+SA,KZ,30
+SA,KE,eta
+SA,KI,90
+SA,XK,90
+SA,KW,visa free
+SA,KG,60
+SA,LA,visa on arrival
+SA,LV,visa required
+SA,LB,180
+SA,LS,e-visa
+SA,LR,visa required
+SA,LY,e-visa
+SA,LI,visa required
+SA,LT,visa required
+SA,LU,visa required
+SA,MO,visa on arrival
+SA,MG,visa on arrival
+SA,MW,visa on arrival
+SA,MY,90
+SA,MV,visa on arrival
+SA,ML,visa required
+SA,MT,visa required
+SA,MH,visa required
+SA,MR,visa on arrival
+SA,MU,90
+SA,MX,visa required
+SA,FM,30
+SA,MD,e-visa
+SA,MC,visa required
+SA,MN,e-visa
+SA,ME,visa required
+SA,MA,90
+SA,MZ,30
+SA,MM,e-visa
+SA,NA,visa required
+SA,NR,visa required
+SA,NP,visa on arrival
+SA,NL,visa required
+SA,NZ,eta
+SA,NI,90
+SA,NE,visa required
+SA,NG,e-visa
+SA,KP,visa required
+SA,MK,visa required
+SA,NO,visa required
+SA,OM,visa free
+SA,PK,90
+SA,PW,visa on arrival
+SA,PS,visa free
+SA,PA,90
+SA,PG,e-visa
+SA,PY,visa required
+SA,PE,visa required
+SA,PH,30
+SA,PL,visa required
+SA,PT,visa required
+SA,QA,visa free
+SA,RO,visa required
+SA,RU,e-visa
+SA,RW,visa on arrival
+SA,KN,90
+SA,LC,visa required
+SA,WS,visa on arrival
+SA,SM,visa required
+SA,ST,e-visa
+SA,SA,-1
+SA,SN,visa required
+SA,RS,visa required
+SA,SC,90
+SA,SL,visa on arrival
+SA,SG,visa free
+SA,SK,visa required
+SA,SI,visa required
+SA,SB,visa required
+SA,SO,visa on arrival
+SA,ZA,90
+SA,KR,30
+SA,SS,e-visa
+SA,ES,visa required
+SA,LK,visa on arrival
+SA,VC,90
+SA,SD,visa required
+SA,SR,visa required
+SA,SE,visa required
+SA,CH,visa required
+SA,SY,visa free
+SA,TW,e-visa
+SA,TJ,30
+SA,TZ,visa on arrival
+SA,TH,60
+SA,TL,visa on arrival
+SA,TG,e-visa
+SA,TO,visa required
+SA,TT,visa required
+SA,TN,90
+SA,TM,visa required
+SA,TV,visa on arrival
+SA,TR,90
+SA,UG,e-visa
+SA,UA,90
+SA,AE,visa free
+SA,GB,eta
+SA,US,visa required
+SA,UY,visa required
+SA,UZ,90
+SA,VU,120
+SA,VA,visa required
+SA,VE,visa required
+SA,VN,e-visa
+SA,YE,visa on arrival
+SA,ZM,90
+SA,ZW,e-visa
+SA,AF,visa required
+ZA,AL,e-visa
+ZA,DZ,visa required
+ZA,AD,visa required
+ZA,AO,30
+ZA,AG,180
+ZA,AR,90
+ZA,AM,visa on arrival
+ZA,AU,e-visa
+ZA,AT,visa required
+ZA,AZ,e-visa
+ZA,BS,90
+ZA,BH,e-visa
+ZA,BD,visa required
+ZA,BB,180
+ZA,BY,visa required
+ZA,BE,visa required
+ZA,BZ,visa free
+ZA,BJ,90
+ZA,BT,e-visa
+ZA,BO,visa on arrival
+ZA,BA,visa required
+ZA,BW,90
+ZA,BR,90
+ZA,BN,visa required
+ZA,BG,visa required
+ZA,BF,e-visa
+ZA,BI,visa on arrival
+ZA,KH,visa on arrival
+ZA,CM,e-visa
+ZA,CA,visa required
+ZA,CV,visa on arrival
+ZA,CF,visa required
+ZA,TD,visa required
+ZA,CL,90
+ZA,CN,visa required
+ZA,CO,e-visa
+ZA,KM,visa on arrival
+ZA,CG,visa required
+ZA,CD,e-visa
+ZA,CR,180
+ZA,CI,eta
+ZA,HR,visa required
+ZA,CU,e-visa
+ZA,CY,visa required
+ZA,CZ,visa required
+ZA,DK,visa required
+ZA,DJ,visa on arrival
+ZA,DM,180
+ZA,DO,visa free
+ZA,EC,90
+ZA,EG,visa on arrival
+ZA,SV,180
+ZA,GQ,e-visa
+ZA,ER,visa required
+ZA,EE,visa required
+ZA,SZ,30
+ZA,ET,visa on arrival
+ZA,FJ,120
+ZA,FI,visa required
+ZA,FR,visa required
+ZA,GA,30
+ZA,GM,90
+ZA,GE,360
+ZA,DE,visa required
+ZA,GH,90
+ZA,GR,visa required
+ZA,GD,90
+ZA,GT,90
+ZA,GN,e-visa
+ZA,GW,visa on arrival
+ZA,GY,30
+ZA,HT,90
+ZA,HN,90
+ZA,HK,30
+ZA,HU,visa required
+ZA,IS,visa required
+ZA,IN,e-visa
+ZA,ID,visa on arrival
+ZA,IR,visa on arrival
+ZA,IQ,e-visa
+ZA,IE,visa required
+ZA,IL,90
+ZA,IT,visa required
+ZA,JM,visa free
+ZA,JP,e-visa
+ZA,JO,visa on arrival
+ZA,KZ,e-visa
+ZA,KE,eta
+ZA,KI,90
+ZA,XK,visa required
+ZA,KW,visa required
+ZA,KG,visa on arrival
+ZA,LA,visa on arrival
+ZA,LV,visa required
+ZA,LB,visa required
+ZA,LS,visa free
+ZA,LR,visa required
+ZA,LY,e-visa
+ZA,LI,visa required
+ZA,LT,visa required
+ZA,LU,visa required
+ZA,MO,30
+ZA,MG,visa on arrival
+ZA,MW,90
+ZA,MY,90
+ZA,MV,visa on arrival
+ZA,ML,visa required
+ZA,MT,visa required
+ZA,MH,visa on arrival
+ZA,MR,visa on arrival
+ZA,MU,90
+ZA,MX,visa required
+ZA,FM,30
+ZA,MD,e-visa
+ZA,MC,visa required
+ZA,MN,e-visa
+ZA,ME,visa required
+ZA,MA,visa required
+ZA,MZ,visa free
+ZA,MM,e-visa
+ZA,NA,90
+ZA,NR,visa required
+ZA,NP,visa on arrival
+ZA,NL,visa required
+ZA,NZ,visa required
+ZA,NI,90
+ZA,NE,visa required
+ZA,NG,visa on arrival
+ZA,KP,visa required
+ZA,MK,visa required
+ZA,NO,visa required
+ZA,OM,visa on arrival
+ZA,PK,eta
+ZA,PW,visa on arrival
+ZA,PS,visa free
+ZA,PA,90
+ZA,PG,eta
+ZA,PY,90
+ZA,PE,180
+ZA,PH,30
+ZA,PL,visa required
+ZA,PT,visa required
+ZA,QA,visa on arrival
+ZA,RO,visa required
+ZA,RU,90
+ZA,RW,30
+ZA,KN,90
+ZA,LC,42
+ZA,WS,visa on arrival
+ZA,SM,visa required
+ZA,ST,e-visa
+ZA,SA,visa on arrival
+ZA,SN,visa on arrival
+ZA,RS,visa required
+ZA,SC,90
+ZA,SL,visa on arrival
+ZA,SG,30
+ZA,SK,visa required
+ZA,SI,visa required
+ZA,SB,visa required
+ZA,SO,visa on arrival
+ZA,ZA,-1
+ZA,KR,eta
+ZA,SS,e-visa
+ZA,ES,visa required
+ZA,LK,visa on arrival
+ZA,VC,90
+ZA,SD,visa required
+ZA,SR,e-visa
+ZA,SE,visa required
+ZA,CH,visa required
+ZA,SY,e-visa
+ZA,TW,visa required
+ZA,TJ,visa on arrival
+ZA,TZ,90
+ZA,TH,60
+ZA,TL,visa on arrival
+ZA,TG,e-visa
+ZA,TO,visa required
+ZA,TT,90
+ZA,TN,90
+ZA,TM,visa required
+ZA,TV,visa on arrival
+ZA,TR,e-visa
+ZA,UG,e-visa
+ZA,UA,visa required
+ZA,AE,e-visa
+ZA,GB,visa required
+ZA,US,visa required
+ZA,UY,90
+ZA,UZ,visa required
+ZA,VU,120
+ZA,VA,visa required
+ZA,VE,90
+ZA,VN,e-visa
+ZA,YE,visa required
+ZA,ZM,90
+ZA,ZW,90
+ZA,AF,visa required
+LK,AL,e-visa
+LK,DZ,visa required
+LK,AD,visa required
+LK,AO,visa required
+LK,AG,e-visa
+LK,AR,visa required
+LK,AM,visa required
+LK,AU,e-visa
+LK,AT,visa required
+LK,AZ,e-visa
+LK,BS,90
+LK,BH,e-visa
+LK,BD,visa required
+LK,BB,180
+LK,BY,visa required
+LK,BE,visa required
+LK,BZ,visa required
+LK,BJ,e-visa
+LK,BT,e-visa
+LK,BO,visa on arrival
+LK,BA,visa required
+LK,BW,e-visa
+LK,BR,visa required
+LK,BN,visa required
+LK,BG,visa required
+LK,BF,e-visa
+LK,BI,visa on arrival
+LK,KH,visa on arrival
+LK,CM,e-visa
+LK,CA,visa required
+LK,CV,visa on arrival
+LK,CF,visa required
+LK,TD,visa required
+LK,CL,visa required
+LK,CN,visa required
+LK,CO,e-visa
+LK,KM,visa on arrival
+LK,CG,visa required
+LK,CD,e-visa
+LK,CR,visa required
+LK,CI,eta
+LK,HR,visa required
+LK,CU,visa required
+LK,CY,visa required
+LK,CZ,visa required
+LK,DK,visa required
+LK,DJ,visa on arrival
+LK,DM,180
+LK,DO,visa required
+LK,EC,e-visa
+LK,EG,visa required
+LK,SV,e-visa
+LK,GQ,e-visa
+LK,ER,visa required
+LK,EE,visa required
+LK,SZ,visa required
+LK,ET,e-visa
+LK,FJ,visa required
+LK,FI,visa required
+LK,FR,visa required
+LK,GA,e-visa
+LK,GM,90
+LK,GE,e-visa
+LK,DE,visa required
+LK,GH,visa on arrival
+LK,GR,visa required
+LK,GD,90
+LK,GT,visa required
+LK,GN,e-visa
+LK,GW,visa on arrival
+LK,GY,visa required
+LK,HT,90
+LK,HN,visa required
+LK,HK,e-visa
+LK,HU,visa required
+LK,IS,visa required
+LK,IN,e-visa
+LK,ID,e-visa
+LK,IR,visa on arrival
+LK,IQ,e-visa
+LK,IE,visa required
+LK,IL,visa required
+LK,IT,visa required
+LK,JM,visa required
+LK,JP,visa required
+LK,JO,visa required
+LK,KZ,e-visa
+LK,KE,eta
+LK,KI,90
+LK,XK,visa required
+LK,KW,visa required
+LK,KG,e-visa
+LK,LA,visa on arrival
+LK,LV,visa required
+LK,LB,visa required
+LK,LS,visa free
+LK,LR,visa required
+LK,LY,e-visa
+LK,LI,visa required
+LK,LT,visa required
+LK,LU,visa required
+LK,MO,visa required
+LK,MG,visa on arrival
+LK,MW,90
+LK,MY,e-visa
+LK,MV,visa on arrival
+LK,ML,visa required
+LK,MT,visa required
+LK,MH,visa required
+LK,MR,visa on arrival
+LK,MU,visa on arrival
+LK,MX,visa required
+LK,FM,30
+LK,MD,e-visa
+LK,MC,visa required
+LK,MN,visa required
+LK,ME,visa required
+LK,MA,visa required
+LK,MZ,e-visa
+LK,MM,e-visa
+LK,NA,visa required
+LK,NR,visa required
+LK,NP,visa on arrival
+LK,NL,visa required
+LK,NZ,visa required
+LK,NI,visa required
+LK,NE,visa required
+LK,NG,e-visa
+LK,KP,visa required
+LK,MK,visa required
+LK,NO,visa required
+LK,OM,e-visa
+LK,PK,eta
+LK,PW,visa on arrival
+LK,PS,visa required
+LK,PA,visa required
+LK,PG,e-visa
+LK,PY,visa required
+LK,PE,visa required
+LK,PH,visa required
+LK,PL,visa required
+LK,PT,visa required
+LK,QA,e-visa
+LK,RO,visa required
+LK,RU,visa required
+LK,RW,30
+LK,KN,90
+LK,LC,visa required
+LK,WS,visa on arrival
+LK,SM,visa required
+LK,ST,e-visa
+LK,SA,visa required
+LK,SN,visa required
+LK,RS,visa required
+LK,SC,90
+LK,SL,visa on arrival
+LK,SG,30
+LK,SK,visa required
+LK,SI,visa required
+LK,SB,visa required
+LK,SO,e-visa
+LK,ZA,visa required
+LK,KR,e-visa
+LK,SS,e-visa
+LK,ES,visa required
+LK,LK,-1
+LK,VC,90
+LK,SD,visa required
+LK,SR,e-visa
+LK,SE,visa required
+LK,CH,visa required
+LK,SY,e-visa
+LK,TW,visa required
+LK,TJ,30
+LK,TZ,visa on arrival
+LK,TH,60
+LK,TL,visa on arrival
+LK,TG,e-visa
+LK,TO,visa required
+LK,TT,visa required
+LK,TN,visa required
+LK,TM,visa required
+LK,TV,visa on arrival
+LK,TR,visa required
+LK,UG,e-visa
+LK,UA,visa required
+LK,AE,e-visa
+LK,GB,visa required
+LK,US,visa required
+LK,UY,visa required
+LK,UZ,e-visa
+LK,VU,120
+LK,VA,visa required
+LK,VE,90
+LK,VN,e-visa
+LK,YE,visa required
+LK,ZM,e-visa
+LK,ZW,e-visa
+LK,AF,visa required
+AE,AL,90
+AE,DZ,visa required
+AE,AD,90
+AE,AO,30
+AE,AG,90
+AE,AR,90
+AE,AM,180
+AE,AU,e-visa
+AE,AT,90
+AE,AZ,90
+AE,BS,90
+AE,BH,visa free
+AE,BD,visa on arrival
+AE,BB,90
+AE,BY,90
+AE,BE,90
+AE,BZ,visa required
+AE,BJ,e-visa
+AE,BT,e-visa
+AE,BO,visa on arrival
+AE,BA,90
+AE,BW,90
+AE,BR,90
+AE,BN,30
+AE,BG,90
+AE,BF,visa free
+AE,BI,visa on arrival
+AE,KH,visa on arrival
+AE,CM,e-visa
+AE,CA,eta
+AE,CV,visa on arrival
+AE,CF,visa on arrival
+AE,TD,visa free
+AE,CL,90
+AE,CN,30
+AE,CO,90
+AE,KM,visa on arrival
+AE,CG,visa on arrival
+AE,CD,e-visa
+AE,CR,180
+AE,CI,eta
+AE,HR,90
+AE,CU,90
+AE,CY,90
+AE,CZ,90
+AE,DK,90
+AE,DJ,visa on arrival
+AE,DM,180
+AE,DO,visa free
+AE,EC,90
+AE,EG,180
+AE,SV,180
+AE,GQ,90
+AE,ER,visa required
+AE,EE,90
+AE,SZ,visa required
+AE,ET,visa on arrival
+AE,FJ,120
+AE,FI,90
+AE,FR,90
+AE,GA,e-visa
+AE,GM,90
+AE,GE,90
+AE,DE,90
+AE,GH,visa on arrival
+AE,GR,90
+AE,GD,90
+AE,GT,90
+AE,GN,visa on arrival
+AE,GW,visa on arrival
+AE,GY,visa on arrival
+AE,HT,90
+AE,HN,90
+AE,HK,30
+AE,HU,90
+AE,IS,90
+AE,IN,visa on arrival
+AE,ID,visa on arrival
+AE,IR,15
+AE,IQ,visa on arrival
+AE,IE,90
+AE,IL,90
+AE,IT,90
+AE,JM,visa on arrival
+AE,JP,30
+AE,JO,90
+AE,KZ,30
+AE,KE,eta
+AE,KI,90
+AE,XK,90
+AE,KW,visa free
+AE,KG,60
+AE,LA,visa on arrival
+AE,LV,90
+AE,LB,180
+AE,LS,e-visa
+AE,LR,visa required
+AE,LY,e-visa
+AE,LI,90
+AE,LT,90
+AE,LU,90
+AE,MO,90
+AE,MG,visa on arrival
+AE,MW,e-visa
+AE,MY,90
+AE,MV,visa on arrival
+AE,ML,90
+AE,MT,90
+AE,MH,visa on arrival
+AE,MR,visa on arrival
+AE,MU,90
+AE,MX,180
+AE,FM,30
+AE,MD,90
+AE,MC,90
+AE,MN,30
+AE,ME,90
+AE,MA,90
+AE,MZ,30
+AE,MM,visa required
+AE,NA,visa on arrival
+AE,NR,visa free
+AE,NP,visa on arrival
+AE,NL,90
+AE,NZ,eta
+AE,NI,90
+AE,NE,visa required
+AE,NG,e-visa
+AE,KP,visa required
+AE,MK,90
+AE,NO,90
+AE,OM,visa free
+AE,PK,90
+AE,PW,visa on arrival
+AE,PS,visa free
+AE,PA,90
+AE,PG,e-visa
+AE,PY,90
+AE,PE,90
+AE,PH,30
+AE,PL,90
+AE,PT,90
+AE,QA,visa free
+AE,RO,90
+AE,RU,90
+AE,RW,visa on arrival
+AE,KN,90
+AE,LC,60
+AE,WS,visa on arrival
+AE,SM,90
+AE,ST,15
+AE,SA,visa free
+AE,SN,90
+AE,RS,90
+AE,SC,90
+AE,SL,visa on arrival
+AE,SG,30
+AE,SK,90
+AE,SI,90
+AE,SB,90
+AE,SO,visa on arrival
+AE,ZA,90
+AE,KR,90
+AE,SS,e-visa
+AE,ES,90
+AE,LK,visa on arrival
+AE,VC,90
+AE,SD,visa free
+AE,SR,visa required
+AE,SE,90
+AE,CH,90
+AE,SY,visa free
+AE,TW,e-visa
+AE,TJ,30
+AE,TZ,visa on arrival
+AE,TH,60
+AE,TL,visa on arrival
+AE,TG,e-visa
+AE,TO,60
+AE,TT,visa required
+AE,TN,90
+AE,TM,visa required
+AE,TV,visa on arrival
+AE,TR,90
+AE,UG,e-visa
+AE,UA,90
+AE,AE,-1
+AE,GB,eta
+AE,US,visa required
+AE,UY,90
+AE,UZ,30
+AE,VU,120
+AE,VA,90
+AE,VE,visa required
+AE,VN,e-visa
+AE,YE,visa on arrival
+AE,ZM,90
+AE,ZW,visa on arrival
+AE,AF,visa required
+GB,AL,90
+GB,DZ,visa required
+GB,AD,90
+GB,AO,30
+GB,AG,180
+GB,AR,90
+GB,AM,180
+GB,AU,eta
+GB,AT,90
+GB,AZ,e-visa
+GB,BS,240
+GB,BH,visa on arrival
+GB,BD,visa on arrival
+GB,BB,180
+GB,BY,30
+GB,BE,90
+GB,BZ,visa free
+GB,BJ,e-visa
+GB,BT,e-visa
+GB,BO,90
+GB,BA,90
+GB,BW,90
+GB,BR,90
+GB,BN,90
+GB,BG,90
+GB,BF,visa on arrival
+GB,BI,visa on arrival
+GB,KH,visa on arrival
+GB,CM,e-visa
+GB,CA,eta
+GB,CV,30
+GB,CF,visa required
+GB,TD,visa required
+GB,CL,90
+GB,CN,visa required
+GB,CO,90
+GB,KM,visa on arrival
+GB,CG,visa required
+GB,CD,e-visa
+GB,CR,180
+GB,CI,eta
+GB,HR,90
+GB,CU,e-visa
+GB,CY,90
+GB,CZ,90
+GB,DK,90
+GB,DJ,visa on arrival
+GB,DM,180
+GB,DO,visa free
+GB,EC,90
+GB,EG,visa on arrival
+GB,SV,180
+GB,GQ,e-visa
+GB,ER,visa required
+GB,EE,90
+GB,SZ,30
+GB,ET,visa on arrival
+GB,FJ,120
+GB,FI,90
+GB,FR,90
+GB,GA,e-visa
+GB,GM,90
+GB,GE,360
+GB,DE,90
+GB,GH,visa on arrival
+GB,GR,90
+GB,GD,90
+GB,GT,90
+GB,GN,e-visa
+GB,GW,visa on arrival
+GB,GY,90
+GB,HT,90
+GB,HN,visa required
+GB,HK,180
+GB,HU,90
+GB,IS,90
+GB,IN,e-visa
+GB,ID,visa on arrival
+GB,IR,visa required
+GB,IQ,visa on arrival
+GB,IE,visa free
+GB,IL,90
+GB,IT,90
+GB,JM,visa free
+GB,JP,90
+GB,JO,visa on arrival
+GB,KZ,30
+GB,KE,eta
+GB,KI,90
+GB,XK,90
+GB,KW,visa on arrival
+GB,KG,60
+GB,LA,visa on arrival
+GB,LV,90
+GB,LB,visa on arrival
+GB,LS,visa free
+GB,LR,visa required
+GB,LY,e-visa
+GB,LI,90
+GB,LT,90
+GB,LU,90
+GB,MO,180
+GB,MG,visa on arrival
+GB,MW,30
+GB,MY,visa free
+GB,MV,visa on arrival
+GB,ML,visa required
+GB,MT,90
+GB,MH,90
+GB,MR,visa on arrival
+GB,MU,90
+GB,MX,180
+GB,FM,30
+GB,MD,90
+GB,MC,90
+GB,MN,30
+GB,ME,90
+GB,MA,90
+GB,MZ,30
+GB,MM,e-visa
+GB,NA,90
+GB,NR,visa required
+GB,NP,visa on arrival
+GB,NL,90
+GB,NZ,eta
+GB,NI,90
+GB,NE,visa required
+GB,NG,e-visa
+GB,KP,visa required
+GB,MK,90
+GB,NO,90
+GB,OM,visa on arrival
+GB,PK,eta
+GB,PW,visa on arrival
+GB,PS,visa free
+GB,PA,90
+GB,PG,eta
+GB,PY,90
+GB,PE,180
+GB,PH,30
+GB,PL,90
+GB,PT,90
+GB,QA,visa on arrival
+GB,RO,90
+GB,RU,visa required
+GB,RW,30
+GB,KN,180
+GB,LC,42
+GB,WS,visa on arrival
+GB,SM,90
+GB,ST,15
+GB,SA,visa on arrival
+GB,SN,90
+GB,RS,90
+GB,SC,90
+GB,SL,visa on arrival
+GB,SG,visa free
+GB,SK,90
+GB,SI,90
+GB,SB,visa on arrival
+GB,SO,visa on arrival
+GB,ZA,90
+GB,KR,90
+GB,SS,e-visa
+GB,ES,90
+GB,LK,visa on arrival
+GB,VC,180
+GB,SD,visa required
+GB,SR,visa required
+GB,SE,90
+GB,CH,90
+GB,SY,e-visa
+GB,TW,90
+GB,TJ,visa on arrival
+GB,TZ,visa on arrival
+GB,TH,60
+GB,TL,visa on arrival
+GB,TG,e-visa
+GB,TO,visa on arrival
+GB,TT,visa free
+GB,TN,90
+GB,TM,visa required
+GB,TV,visa on arrival
+GB,TR,90
+GB,UG,e-visa
+GB,UA,90
+GB,AE,30
+GB,GB,-1
+GB,US,eta
+GB,UY,90
+GB,UZ,30
+GB,VU,120
+GB,VA,90
+GB,VE,90
+GB,VN,45
+GB,YE,visa required
+GB,ZM,90
+GB,ZW,visa on arrival
+GB,AF,visa required
+US,AL,360
+US,DZ,visa required
+US,AD,90
+US,AO,30
+US,AG,180
+US,AR,90
+US,AM,180
+US,AU,eta
+US,AT,90
+US,AZ,e-visa
+US,BS,240
+US,BH,visa on arrival
+US,BD,visa on arrival
+US,BB,180
+US,BY,visa required
+US,BE,90
+US,BZ,180
+US,BJ,e-visa
+US,BT,e-visa
+US,BO,visa on arrival
+US,BA,90
+US,BW,90
+US,BR,90
+US,BN,90
+US,BG,90
+US,BF,visa on arrival
+US,BI,visa on arrival
+US,KH,visa on arrival
+US,CM,e-visa
+US,CA,180
+US,CV,30
+US,CF,visa required
+US,TD,visa required
+US,CL,90
+US,CN,e-visa
+US,CO,visa free
+US,KM,visa on arrival
+US,CG,visa required
+US,CD,e-visa
+US,CR,180
+US,CI,eta
+US,HR,90
+US,CU,e-visa
+US,CY,90
+US,CZ,90
+US,DK,90
+US,DJ,visa on arrival
+US,DM,180
+US,DO,visa free
+US,EC,90
+US,EG,visa on arrival
+US,SV,180
+US,GQ,e-visa
+US,ER,visa required
+US,EE,90
+US,SZ,30
+US,ET,visa on arrival
+US,FJ,120
+US,FI,90
+US,FR,90
+US,GA,e-visa
+US,GM,visa on arrival
+US,GE,360
+US,DE,90
+US,GH,visa on arrival
+US,GR,90
+US,GD,90
+US,GT,90
+US,GN,e-visa
+US,GW,visa on arrival
+US,GY,90
+US,HT,90
+US,HN,90
+US,HK,90
+US,HU,90
+US,IS,90
+US,IN,e-visa
+US,ID,visa on arrival
+US,IR,visa required
+US,IQ,visa on arrival
+US,IE,90
+US,IL,90
+US,IT,90
+US,JM,180
+US,JP,90
+US,JO,visa on arrival
+US,KZ,30
+US,KE,eta
+US,KI,90
+US,XK,90
+US,KW,visa on arrival
+US,KG,60
+US,LA,visa on arrival
+US,LV,90
+US,LB,visa on arrival
+US,LS,visa free
+US,LR,visa required
+US,LY,e-visa
+US,LI,90
+US,LT,90
+US,LU,90
+US,MO,30
+US,MG,visa on arrival
+US,MW,30
+US,MY,visa free
+US,MV,visa on arrival
+US,ML,visa required
+US,MT,90
+US,MH,visa free
+US,MR,visa on arrival
+US,MU,90
+US,MX,180
+US,FM,30
+US,MD,90
+US,MC,90
+US,MN,90
+US,ME,90
+US,MA,90
+US,MZ,30
+US,MM,e-visa
+US,NA,90
+US,NR,visa required
+US,NP,visa on arrival
+US,NL,90
+US,NZ,eta
+US,NI,90
+US,NE,visa required
+US,NG,e-visa
+US,KP,visa required
+US,MK,90
+US,NO,90
+US,OM,visa on arrival
+US,PK,eta
+US,PW,360
+US,PS,visa free
+US,PA,180
+US,PG,eta
+US,PY,90
+US,PE,180
+US,PH,30
+US,PL,90
+US,PT,90
+US,QA,90
+US,RO,90
+US,RU,visa required
+US,RW,visa on arrival
+US,KN,180
+US,LC,42
+US,WS,visa on arrival
+US,SM,90
+US,ST,15
+US,SA,visa on arrival
+US,SN,90
+US,RS,90
+US,SC,90
+US,SL,visa on arrival
+US,SG,visa free
+US,SK,90
+US,SI,90
+US,SB,visa on arrival
+US,SO,visa on arrival
+US,ZA,90
+US,KR,90
+US,SS,e-visa
+US,ES,90
+US,LK,visa on arrival
+US,VC,180
+US,SD,visa required
+US,SR,visa required
+US,SE,90
+US,CH,90
+US,SY,e-visa
+US,TW,90
+US,TJ,30
+US,TZ,visa on arrival
+US,TH,60
+US,TL,visa on arrival
+US,TG,e-visa
+US,TO,visa on arrival
+US,TT,90
+US,TN,120
+US,TM,visa required
+US,TV,visa on arrival
+US,TR,visa free
+US,UG,e-visa
+US,UA,90
+US,AE,30
+US,GB,eta
+US,US,-1
+US,UY,90
+US,UZ,e-visa
+US,VU,120
+US,VA,90
+US,VE,visa required
+US,VN,e-visa
+US,YE,visa required
+US,ZM,90
+US,ZW,visa on arrival
+US,AF,visa required

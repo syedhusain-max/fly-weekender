@@ -77,16 +77,11 @@ class FixtureFlightProvider implements FlightProviderInterface
 
         foreach ($destinationIatas as $iata) {
             $dest = strtoupper($iata);
-            if (! isset($airports[$dest])) {
+            if (! isset($airports[$dest], self::ROUTE_CATALOG[$dest])) {
                 continue;
             }
 
-            $meta = self::ROUTE_CATALOG[$dest] ?? [
-                'price_aed' => 1450,
-                'airline' => 'Partner Airline',
-                'transfers' => 1,
-                'duration' => 300,
-            ];
+            $meta = self::ROUTE_CATALOG[$dest];
 
             if ($intent->directOnly && $meta['transfers'] > 0) {
                 continue;
@@ -119,4 +114,3 @@ class FixtureFlightProvider implements FlightProviderInterface
         return $offers;
     }
 }
-

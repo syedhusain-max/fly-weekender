@@ -4,6 +4,7 @@ namespace App\Services\Visa;
 
 use App\Models\Airport;
 use App\Models\VisaRule;
+use App\Support\WorldGeo;
 
 class VisaEligibilityService
 {
@@ -184,6 +185,7 @@ class VisaEligibilityService
 
         // Fetch ALL curated rules for this passport first so residency/visa unlocks can upgrade a visa_required or eVisa rule cleanly
         $allDbRules = VisaRule::query()
+            ->where('source_url', '!=', 'https://www.passportindex.org/')
             ->where('passport_country', $passportUpper)
             ->where('destination_iata', '!=', $originUpper)
             ->when($originCountry !== null, fn ($q) => $q->where('destination_country', '!=', $originCountry))
@@ -336,11 +338,13 @@ class VisaEligibilityService
         }
 
         $rule = VisaRule::query()
+            ->where('source_url', '!=', 'https://www.passportindex.org/')
             ->where('passport_country', $passport)
             ->where('destination_country', $target)
             ->first();
 
         $airport = null;
+        $preferredUpper ??= $rule?->destination_iata ?? WorldGeo::primaryIata($target);
         if ($preferredUpper !== null) {
             $airport = Airport::query()
                 ->where('iata', $preferredUpper)
@@ -406,7 +410,7 @@ class VisaEligibilityService
 
         return [
             'country_code' => $target,
-            'country_name' => $airport?->country_name ?? $target,
+            'country_name' => $airport?->country_name ?? WorldGeo::country($target)['name'] ?? $target,
             'destination_iata' => $destIata,
             'destination_city' => $airport?->city,
             'known' => $rule !== null || $unlockedBy !== null,

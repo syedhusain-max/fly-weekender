@@ -4,11 +4,138 @@ namespace Database\Seeders;
 
 use App\Models\Airport;
 use App\Models\VisaRule;
+use App\Support\WorldGeo;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class TravelReferenceSeeder extends Seeder
 {
+    /** Date the open Passport Index dataset snapshot was imported into database/data. */
+    private const WORLD_DATASET_DATE = '2026-12-04';
+
     public function run(): void
+    {
+        $this->seedWorldAirports();
+        $this->seedWorldVisaRules();
+        $this->seedCuratedReference();
+    }
+
+    /**
+     * Every commercial airport (large/medium with scheduled service) from OurAirports.
+     */
+    private function seedWorldAirports(): void
+    {
+        $now = now();
+        $rows = [];
+        foreach (WorldGeo::airports() as $a) {
+            $country = WorldGeo::country($a['country_code']);
+            if ($country === null) {
+                continue;
+            }
+            $rows[] = [
+                'iata' => $a['iata'],
+                'city' => mb_substr($a['city'], 0, 120),
+                'country_code' => $a['country_code'],
+                'country_name' => $country['name'],
+                'name' => mb_substr($a['name'], 0, 190),
+                'lat' => (float) $a['lat'],
+                'lon' => (float) $a['lon'],
+                'airport_type' => $a['type'],
+                'is_popular_origin' => false,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ];
+        }
+
+        DB::transaction(function () use ($rows): void {
+            foreach (array_chunk($rows, 400) as $chunk) {
+                Airport::query()->upsert(
+                    $chunk,
+                    ['iata'],
+                    ['city', 'country_code', 'country_name', 'name', 'lat', 'lon', 'airport_type', 'updated_at']
+                );
+            }
+        });
+    }
+
+    /**
+     * Visa requirements for all destination countries from the open Passport Index dataset.
+     * Curated rules in seedCuratedReference() overwrite these where we have verified official sources.
+     */
+    private function seedWorldVisaRules(): void
+    {
+        $path = database_path('data/passport_rules.csv');
+        if (! is_file($path) || ($fh = fopen($path, 'r')) === false) {
+            return;
+        }
+
+        $now = now();
+        $rows = [];
+        fgetcsv($fh, escape: '\\');
+        while (($row = fgetcsv($fh, escape: '\\')) !== false) {
+            if (count($row) < 3) {
+                continue;
+            }
+            [$passport, $destination, $requirement] = array_map('trim', $row);
+            if ($passport === $destination || $requirement === '-1') {
+                continue;
+            }
+            $iata = WorldGeo::primaryIata($destination);
+            $country = WorldGeo::country($destination);
+            if ($iata === null || $country === null) {
+                continue;
+            }
+
+            [$status, $maxStay, $notes] = $this->mapRequirement($requirement, $country['name']);
+
+            $rows[] = [
+                'passport_country' => $passport,
+                'destination_country' => $destination,
+                'destination_iata' => $iata,
+                'status' => $status,
+                'max_stay_days' => $maxStay,
+                'notes' => $notes,
+                'source_url' => 'https://www.passportindex.org/',
+                'verified_at' => self::WORLD_DATASET_DATE,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ];
+        }
+        fclose($fh);
+
+        DB::transaction(function () use ($rows): void {
+            foreach (array_chunk($rows, 400) as $chunk) {
+                VisaRule::query()->upsert(
+                    $chunk,
+                    ['passport_country', 'destination_country'],
+                    ['destination_iata', 'status', 'max_stay_days', 'notes', 'source_url', 'verified_at', 'updated_at']
+                );
+            }
+        });
+    }
+
+    /**
+     * @return array{0: string, 1: ?int, 2: string}
+     */
+    private function mapRequirement(string $requirement, string $countryName): array
+    {
+        $suffix = ' Based on the Passport Index open dataset — always confirm with the official embassy before booking.';
+        $req = strtolower($requirement);
+
+        if (ctype_digit($req)) {
+            return [VisaRule::STATUS_VISA_FREE, (int) $req, "Visa-free entry to {$countryName} for up to {$req} days.".$suffix];
+        }
+
+        return match ($req) {
+            'visa free' => [VisaRule::STATUS_VISA_FREE, null, "Visa-free entry to {$countryName}.".$suffix],
+            'visa on arrival' => [VisaRule::STATUS_VISA_ON_ARRIVAL, null, "Visa on arrival available in {$countryName}.".$suffix],
+            'e-visa' => [VisaRule::STATUS_EVISA, null, "Online eVisa required for {$countryName} before departure.".$suffix],
+            'eta' => [VisaRule::STATUS_EVISA, null, "Electronic Travel Authorisation (ETA) required online for {$countryName} before departure.".$suffix],
+            default => [VisaRule::STATUS_VISA_REQUIRED, null, "Visa required in advance for {$countryName} via embassy or consulate.".$suffix],
+        };
+    }
+
+    private function seedCuratedReference(): void
     {
         $airports = [
             // Popular Origins
@@ -327,4 +454,3 @@ class TravelReferenceSeeder extends Seeder
         }
     }
 }
-

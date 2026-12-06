@@ -1,0 +1,4316 @@
+[
+{
+"code": "AD",
+"name": "Andorra",
+"names": [
+"Andorra",
+"Principality of Andorra",
+"Principat d'Andorra"
+],
+"demonyms": [
+"andorran"
+],
+"capital": "Andorra la Vella",
+"region": "Southern Europe",
+"lat": 42.5,
+"lon": 1.5,
+"primary_iata": null
+},
+{
+"code": "AE",
+"name": "United Arab Emirates",
+"names": [
+"Emirates",
+"United Arab Emirates"
+],
+"demonyms": [
+"emirati"
+],
+"capital": "Abu Dhabi",
+"region": "Western Asia",
+"lat": 24,
+"lon": 54,
+"primary_iata": "DXB"
+},
+{
+"code": "AF",
+"name": "Afghanistan",
+"names": [
+"Afghanistan",
+"Afġānistān",
+"Islamic Republic of Afghanistan"
+],
+"demonyms": [
+"afghan"
+],
+"capital": "Kabul",
+"region": "Southern Asia",
+"lat": 33,
+"lon": 65,
+"primary_iata": "KBL"
+},
+{
+"code": "AG",
+"name": "Antigua and Barbuda",
+"names": [
+"Antigua and Barbuda"
+],
+"demonyms": [
+"antiguan, barbudan"
+],
+"capital": "Saint John's",
+"region": "Caribbean",
+"lat": 17.05,
+"lon": -61.8,
+"primary_iata": "ANU"
+},
+{
+"code": "AI",
+"name": "Anguilla",
+"names": [
+"Anguilla"
+],
+"demonyms": [
+"anguillian"
+],
+"capital": "The Valley",
+"region": "Caribbean",
+"lat": 18.25,
+"lon": -63.1667,
+"primary_iata": "AXA"
+},
+{
+"code": "AL",
+"name": "Albania",
+"names": [
+"Albania",
+"Republic of Albania",
+"Shqipnia",
+"Shqipëri",
+"Shqipëria"
+],
+"demonyms": [
+"albanian"
+],
+"capital": "Tirana",
+"region": "Southeast Europe",
+"lat": 41,
+"lon": 20,
+"primary_iata": "TIA"
+},
+{
+"code": "AM",
+"name": "Armenia",
+"names": [
+"Armenia",
+"Hayastan",
+"Republic of Armenia",
+"Հայաստանի Հանրապետություն"
+],
+"demonyms": [
+"armenian"
+],
+"capital": "Yerevan",
+"region": "Western Asia",
+"lat": 40,
+"lon": 45,
+"primary_iata": "EVN"
+},
+{
+"code": "AO",
+"name": "Angola",
+"names": [
+"Angola",
+"Republic of Angola",
+"República de Angola",
+"ʁɛpublika de an'ɡɔla"
+],
+"demonyms": [
+"angolan"
+],
+"capital": "Luanda",
+"region": "Middle Africa",
+"lat": -12.5,
+"lon": 18.5,
+"primary_iata": "NBJ"
+},
+{
+"code": "AQ",
+"name": "Antarctica",
+"names": [
+"Antarctica"
+],
+"demonyms": [
+"antarctican"
+],
+"capital": null,
+"region": "Antarctic",
+"lat": -90,
+"lon": 0,
+"primary_iata": null
+},
+{
+"code": "AR",
+"name": "Argentina",
+"names": [
+"Argentina",
+"Argentine Republic",
+"República Argentina"
+],
+"demonyms": [
+"argentine"
+],
+"capital": "Buenos Aires",
+"region": "South America",
+"lat": -34,
+"lon": -64,
+"primary_iata": "AEP"
+},
+{
+"code": "AS",
+"name": "American Samoa",
+"names": [
+"Amelika Sāmoa",
+"American Samoa",
+"Amerika Sāmoa",
+"Sāmoa Amelika"
+],
+"demonyms": [
+"american samoan"
+],
+"capital": "Pago Pago",
+"region": "Polynesia",
+"lat": -14.3333,
+"lon": -170,
+"primary_iata": "PPG"
+},
+{
+"code": "AT",
+"name": "Austria",
+"names": [
+"Austria",
+"Oesterreich",
+"Osterreich",
+"Republic of Austria"
+],
+"demonyms": [
+"austrian"
+],
+"capital": "Vienna",
+"region": "Central Europe",
+"lat": 47.3333,
+"lon": 13.3333,
+"primary_iata": "VIE"
+},
+{
+"code": "AU",
+"name": "Australia",
+"names": [
+"Australia",
+"Commonwealth of Australia"
+],
+"demonyms": [
+"australian"
+],
+"capital": "Canberra",
+"region": "Australia and New Zealand",
+"lat": -27,
+"lon": 133,
+"primary_iata": "SYD"
+},
+{
+"code": "AW",
+"name": "Aruba",
+"names": [
+"Aruba"
+],
+"demonyms": [
+"aruban"
+],
+"capital": "Oranjestad",
+"region": "Caribbean",
+"lat": 12.5,
+"lon": -69.9667,
+"primary_iata": "AUA"
+},
+{
+"code": "AX",
+"name": "Åland Islands",
+"names": [
+"Aaland",
+"Ahvenanmaa",
+"Aland",
+"Åland Islands"
+],
+"demonyms": [
+"ålandish"
+],
+"capital": "Mariehamn",
+"region": "Northern Europe",
+"lat": 60.1167,
+"lon": 19.9,
+"primary_iata": null
+},
+{
+"code": "AZ",
+"name": "Azerbaijan",
+"names": [
+"Azerbaijan",
+"Azərbaycan Respublikası",
+"Republic of Azerbaijan"
+],
+"demonyms": [
+"azerbaijani"
+],
+"capital": "Baku",
+"region": "Western Asia",
+"lat": 40.5,
+"lon": 47.5,
+"primary_iata": "GYD"
+},
+{
+"code": "BA",
+"name": "Bosnia and Herzegovina",
+"names": [
+"Bosnia and Herzegovina",
+"Bosnia-Herzegovina",
+"Босна и Херцеговина"
+],
+"demonyms": [
+"bosnian, herzegovinian"
+],
+"capital": "Sarajevo",
+"region": "Southeast Europe",
+"lat": 44,
+"lon": 18,
+"primary_iata": "SJJ"
+},
+{
+"code": "BB",
+"name": "Barbados",
+"names": [
+"Barbados"
+],
+"demonyms": [
+"barbadian"
+],
+"capital": "Bridgetown",
+"region": "Caribbean",
+"lat": 13.1667,
+"lon": -59.5333,
+"primary_iata": "BGI"
+},
+{
+"code": "BD",
+"name": "Bangladesh",
+"names": [
+"Bangladesh",
+"Gônôprôjatôntri Bangladesh",
+"People's Republic of Bangladesh"
+],
+"demonyms": [
+"bangladeshi"
+],
+"capital": "Dhaka",
+"region": "Southern Asia",
+"lat": 24,
+"lon": 90,
+"primary_iata": "DAC"
+},
+{
+"code": "BE",
+"name": "Belgium",
+"names": [
+"Belgie",
+"Belgien",
+"Belgique",
+"Belgium",
+"België",
+"Kingdom of Belgium",
+"Koninkrijk België",
+"Königreich Belgien",
+"Royaume de Belgique"
+],
+"demonyms": [
+"belgian"
+],
+"capital": "Brussels",
+"region": "Western Europe",
+"lat": 50.8333,
+"lon": 4,
+"primary_iata": "BRU"
+},
+{
+"code": "BF",
+"name": "Burkina Faso",
+"names": [
+"Burkina Faso"
+],
+"demonyms": [
+"burkinabe"
+],
+"capital": "Ouagadougou",
+"region": "Western Africa",
+"lat": 13,
+"lon": -2,
+"primary_iata": "OUA"
+},
+{
+"code": "BG",
+"name": "Bulgaria",
+"names": [
+"Bulgaria",
+"Republic of Bulgaria",
+"Република България"
+],
+"demonyms": [
+"bulgarian"
+],
+"capital": "Sofia",
+"region": "Southeast Europe",
+"lat": 43,
+"lon": 25,
+"primary_iata": "SOF"
+},
+{
+"code": "BH",
+"name": "Bahrain",
+"names": [
+"Bahrain",
+"Kingdom of Bahrain",
+"Mamlakat al-Baḥrayn"
+],
+"demonyms": [
+"bahraini"
+],
+"capital": "Manama",
+"region": "Western Asia",
+"lat": 26,
+"lon": 50.55,
+"primary_iata": "BAH"
+},
+{
+"code": "BI",
+"name": "Burundi",
+"names": [
+"Burundi",
+"Republic of Burundi",
+"Republika y'Uburundi",
+"République du Burundi"
+],
+"demonyms": [
+"burundian"
+],
+"capital": "Gitega",
+"region": "Eastern Africa",
+"lat": -3.5,
+"lon": 30,
+"primary_iata": "GID"
+},
+{
+"code": "BJ",
+"name": "Benin",
+"names": [
+"Benin",
+"Republic of Benin",
+"République du Bénin"
+],
+"demonyms": [
+"beninese"
+],
+"capital": "Porto-Novo",
+"region": "Western Africa",
+"lat": 9.5,
+"lon": 2.25,
+"primary_iata": "COO"
+},
+{
+"code": "BL",
+"name": "Saint Barthélemy",
+"names": [
+"Collectivity of Saint Barthélemy",
+"Collectivité de Saint-Barthélemy",
+"Saint Barthélemy",
+"St. Barthelemy"
+],
+"demonyms": [
+"saint barthélemy islander"
+],
+"capital": "Gustavia",
+"region": "Caribbean",
+"lat": 18.5,
+"lon": -63.4167,
+"primary_iata": "SBH"
+},
+{
+"code": "BM",
+"name": "Bermuda",
+"names": [
+"Bermuda",
+"Somers Isles",
+"The Bermudas",
+"The Islands of Bermuda"
+],
+"demonyms": [
+"bermudian"
+],
+"capital": "Hamilton",
+"region": "North America",
+"lat": 32.3333,
+"lon": -64.75,
+"primary_iata": "BDA"
+},
+{
+"code": "BN",
+"name": "Brunei",
+"names": [
+"Brunei",
+"Brunei Darussalam",
+"Nation of Brunei",
+"Nation of Brunei, Abode of Peace",
+"the Abode of Peace"
+],
+"demonyms": [
+"bruneian"
+],
+"capital": "Bandar Seri Begawan",
+"region": "South-Eastern Asia",
+"lat": 4.5,
+"lon": 114.6667,
+"primary_iata": "BWN"
+},
+{
+"code": "BO",
+"name": "Bolivia",
+"names": [
+"Bolivia",
+"Bolivia, Plurinational State of",
+"Buliwya",
+"Buliwya Mamallaqta",
+"Estado Plurinacional de Bolivia",
+"Plurinational State of Bolivia",
+"Tetã Volívia",
+"Wuliwya",
+"Wuliwya Suyu"
+],
+"demonyms": [
+"bolivian"
+],
+"capital": "Sucre",
+"region": "South America",
+"lat": -17,
+"lon": -65,
+"primary_iata": "VVI"
+},
+{
+"code": "BQ",
+"name": "Caribbean Netherlands",
+"names": [
+"BES islands",
+"Bonaire Sint Eustatius and Saba",
+"Bonaire, Sint Eustatius and Saba",
+"Caribbean Netherlands"
+],
+"demonyms": [
+"dutch"
+],
+"capital": "Kralendijk",
+"region": "Caribbean",
+"lat": 12.18,
+"lon": -68.25,
+"primary_iata": "BON"
+},
+{
+"code": "BR",
+"name": "Brazil",
+"names": [
+"Brasil",
+"Brazil",
+"Federative Republic of Brazil",
+"República Federativa do Brasil"
+],
+"demonyms": [
+"brazilian"
+],
+"capital": "Brasília",
+"region": "South America",
+"lat": -10,
+"lon": -55,
+"primary_iata": "GRU"
+},
+{
+"code": "BS",
+"name": "Bahamas",
+"names": [
+"Bahamas",
+"Commonwealth of the Bahamas"
+],
+"demonyms": [
+"bahamian"
+],
+"capital": "Nassau",
+"region": "Caribbean",
+"lat": 24.25,
+"lon": -76,
+"primary_iata": "NAS"
+},
+{
+"code": "BT",
+"name": "Bhutan",
+"names": [
+"Bhutan",
+"Kingdom of Bhutan"
+],
+"demonyms": [
+"bhutanese"
+],
+"capital": "Thimphu",
+"region": "Southern Asia",
+"lat": 27.5,
+"lon": 90.5,
+"primary_iata": "PBH"
+},
+{
+"code": "BV",
+"name": "Bouvet Island",
+"names": [
+"Bouvet Island",
+"Bouvet-øya",
+"Bouvetøya"
+],
+"demonyms": [],
+"capital": null,
+"region": "Antarctic",
+"lat": -54.4333,
+"lon": 3.4,
+"primary_iata": null
+},
+{
+"code": "BW",
+"name": "Botswana",
+"names": [
+"Botswana",
+"Lefatshe la Botswana",
+"Republic of Botswana"
+],
+"demonyms": [
+"motswana"
+],
+"capital": "Gaborone",
+"region": "Southern Africa",
+"lat": -22,
+"lon": 24,
+"primary_iata": "GBE"
+},
+{
+"code": "BY",
+"name": "Belarus",
+"names": [
+"Belarus",
+"Bielaruś",
+"Republic of Belarus",
+"Белоруссия",
+"Республика Белоруссия"
+],
+"demonyms": [
+"belarusian"
+],
+"capital": "Minsk",
+"region": "Eastern Europe",
+"lat": 53,
+"lon": 28,
+"primary_iata": "MSQ"
+},
+{
+"code": "BZ",
+"name": "Belize",
+"names": [
+"Belize"
+],
+"demonyms": [
+"belizean"
+],
+"capital": "Belmopan",
+"region": "Central America",
+"lat": 17.25,
+"lon": -88.75,
+"primary_iata": "BZE"
+},
+{
+"code": "CA",
+"name": "Canada",
+"names": [
+"Canada"
+],
+"demonyms": [
+"canadian"
+],
+"capital": "Ottawa",
+"region": "North America",
+"lat": 60,
+"lon": -95,
+"primary_iata": "YYZ"
+},
+{
+"code": "CC",
+"name": "Cocos (Keeling) Islands",
+"names": [
+"Cocos (Keeling) Islands",
+"Cocos Islands",
+"Keeling Islands",
+"Territory of the Cocos (Keeling) Islands"
+],
+"demonyms": [
+"cocos islander"
+],
+"capital": "West Island",
+"region": "Australia and New Zealand",
+"lat": -12.5,
+"lon": 96.8333,
+"primary_iata": "CCK"
+},
+{
+"code": "CD",
+"name": "DR Congo",
+"names": [
+"Congo, the Democratic Republic of the",
+"Congo-Kinshasa",
+"DR Congo",
+"Democratic Republic of Congo",
+"Democratic Republic of the Congo"
+],
+"demonyms": [
+"congolese"
+],
+"capital": "Kinshasa",
+"region": "Middle Africa",
+"lat": 0,
+"lon": 25,
+"primary_iata": "FIH"
+},
+{
+"code": "CF",
+"name": "Central African Republic",
+"names": [
+"Central African Republic",
+"République centrafricaine"
+],
+"demonyms": [
+"central african"
+],
+"capital": "Bangui",
+"region": "Middle Africa",
+"lat": 7,
+"lon": 21,
+"primary_iata": "BGF"
+},
+{
+"code": "CG",
+"name": "Congo",
+"names": [
+"Congo",
+"Congo-Brazzaville",
+"Republic of the Congo"
+],
+"demonyms": [
+"congolese"
+],
+"capital": "Brazzaville",
+"region": "Middle Africa",
+"lat": -1,
+"lon": 15,
+"primary_iata": "BZV"
+},
+{
+"code": "CH",
+"name": "Switzerland",
+"names": [
+"Schweiz",
+"Suisse",
+"Svizra",
+"Svizzera",
+"Swiss Confederation",
+"Switzerland"
+],
+"demonyms": [
+"swiss"
+],
+"capital": "Bern",
+"region": "Western Europe",
+"lat": 47,
+"lon": 8,
+"primary_iata": "ZRH"
+},
+{
+"code": "CI",
+"name": "Ivory Coast",
+"names": [
+"Cote d'Ivoire",
+"Côte d'Ivoire",
+"Ivory Coast",
+"Republic of Côte d'Ivoire",
+"République de Côte d'Ivoire"
+],
+"demonyms": [
+"ivorian"
+],
+"capital": "Yamoussoukro",
+"region": "Western Africa",
+"lat": 8,
+"lon": -5,
+"primary_iata": "ABJ"
+},
+{
+"code": "CK",
+"name": "Cook Islands",
+"names": [
+"Cook Islands",
+"Kūki 'Āirani"
+],
+"demonyms": [
+"cook islander"
+],
+"capital": "Avarua",
+"region": "Polynesia",
+"lat": -21.2333,
+"lon": -159.7667,
+"primary_iata": "RAR"
+},
+{
+"code": "CL",
+"name": "Chile",
+"names": [
+"Chile",
+"Republic of Chile",
+"República de Chile"
+],
+"demonyms": [
+"chilean"
+],
+"capital": "Santiago",
+"region": "South America",
+"lat": -30,
+"lon": -71,
+"primary_iata": "SCL"
+},
+{
+"code": "CM",
+"name": "Cameroon",
+"names": [
+"Cameroon",
+"Republic of Cameroon",
+"République du Cameroun"
+],
+"demonyms": [
+"cameroonian"
+],
+"capital": "Yaoundé",
+"region": "Middle Africa",
+"lat": 6,
+"lon": 12,
+"primary_iata": "NSI"
+},
+{
+"code": "CN",
+"name": "China",
+"names": [
+"China",
+"People's Republic of China",
+"Zhongguo",
+"Zhonghua",
+"Zhōngguó",
+"Zhōnghuá Rénmín Gònghéguó",
+"中华人民共和国"
+],
+"demonyms": [
+"chinese"
+],
+"capital": "Beijing",
+"region": "Eastern Asia",
+"lat": 35,
+"lon": 105,
+"primary_iata": "PEK"
+},
+{
+"code": "CO",
+"name": "Colombia",
+"names": [
+"Colombia",
+"Republic of Colombia",
+"República de Colombia"
+],
+"demonyms": [
+"colombian"
+],
+"capital": "Bogotá",
+"region": "South America",
+"lat": 4,
+"lon": -72,
+"primary_iata": "BOG"
+},
+{
+"code": "CR",
+"name": "Costa Rica",
+"names": [
+"Costa Rica",
+"Republic of Costa Rica",
+"República de Costa Rica"
+],
+"demonyms": [
+"costa rican"
+],
+"capital": "San José",
+"region": "Central America",
+"lat": 10,
+"lon": -84,
+"primary_iata": "SJO"
+},
+{
+"code": "CU",
+"name": "Cuba",
+"names": [
+"Cuba",
+"Republic of Cuba",
+"República de Cuba"
+],
+"demonyms": [
+"cuban"
+],
+"capital": "Havana",
+"region": "Caribbean",
+"lat": 21.5,
+"lon": -80,
+"primary_iata": "HAV"
+},
+{
+"code": "CV",
+"name": "Cape Verde",
+"names": [
+"Cape Verde",
+"Republic of Cabo Verde",
+"República de Cabo Verde"
+],
+"demonyms": [
+"cape verdian"
+],
+"capital": "Praia",
+"region": "Western Africa",
+"lat": 16,
+"lon": -24,
+"primary_iata": "RAI"
+},
+{
+"code": "CW",
+"name": "Curaçao",
+"names": [
+"Country of Curaçao",
+"Curacao",
+"Curaçao",
+"Kòrsou",
+"Land Curaçao",
+"Pais Kòrsou"
+],
+"demonyms": [
+"curaçaoan"
+],
+"capital": "Willemstad",
+"region": "Caribbean",
+"lat": 12.1167,
+"lon": -68.9333,
+"primary_iata": "CUR"
+},
+{
+"code": "CX",
+"name": "Christmas Island",
+"names": [
+"Christmas Island",
+"Territory of Christmas Island"
+],
+"demonyms": [
+"christmas islander"
+],
+"capital": "Flying Fish Cove",
+"region": "Australia and New Zealand",
+"lat": -10.5,
+"lon": 105.6667,
+"primary_iata": "XCH"
+},
+{
+"code": "CY",
+"name": "Cyprus",
+"names": [
+"Cyprus",
+"Kýpros",
+"Kıbrıs",
+"Kıbrıs Cumhuriyeti",
+"Republic of Cyprus",
+"Κυπριακή Δημοκρατία"
+],
+"demonyms": [
+"cypriot"
+],
+"capital": "Nicosia",
+"region": "Southern Europe",
+"lat": 35,
+"lon": 33,
+"primary_iata": "LCA"
+},
+{
+"code": "CZ",
+"name": "Czechia",
+"names": [
+"Czech Republic",
+"Czechia",
+"Česko",
+"Česká republika"
+],
+"demonyms": [
+"czech"
+],
+"capital": "Prague",
+"region": "Central Europe",
+"lat": 49.75,
+"lon": 15.5,
+"primary_iata": "PRG"
+},
+{
+"code": "DE",
+"name": "Germany",
+"names": [
+"Bundesrepublik Deutschland",
+"Federal Republic of Germany",
+"Germany"
+],
+"demonyms": [
+"german"
+],
+"capital": "Berlin",
+"region": "Western Europe",
+"lat": 51,
+"lon": 9,
+"primary_iata": "BER"
+},
+{
+"code": "DJ",
+"name": "Djibouti",
+"names": [
+"Djibouti",
+"Gabuuti",
+"Gabuutih Ummuuno",
+"Jabuuti",
+"Jamhuuriyadda Jabuuti",
+"Republic of Djibouti",
+"République de Djibouti"
+],
+"demonyms": [
+"djibouti"
+],
+"capital": "Djibouti",
+"region": "Eastern Africa",
+"lat": 11.5,
+"lon": 43,
+"primary_iata": "JIB"
+},
+{
+"code": "DK",
+"name": "Denmark",
+"names": [
+"Danmark",
+"Denmark",
+"Kingdom of Denmark",
+"Kongeriget Danmark"
+],
+"demonyms": [
+"danish"
+],
+"capital": "Copenhagen",
+"region": "Northern Europe",
+"lat": 56,
+"lon": 10,
+"primary_iata": "CPH"
+},
+{
+"code": "DM",
+"name": "Dominica",
+"names": [
+"Commonwealth of Dominica",
+"Dominica",
+"Dominique",
+"Wai‘tu kubuli"
+],
+"demonyms": [
+"dominican"
+],
+"capital": "Roseau",
+"region": "Caribbean",
+"lat": 15.4167,
+"lon": -61.3333,
+"primary_iata": "DCF"
+},
+{
+"code": "DO",
+"name": "Dominican Republic",
+"names": [
+"Dominican Republic"
+],
+"demonyms": [
+"dominican"
+],
+"capital": "Santo Domingo",
+"region": "Caribbean",
+"lat": 19,
+"lon": -70.6667,
+"primary_iata": "SDQ"
+},
+{
+"code": "DZ",
+"name": "Algeria",
+"names": [
+"Algeria",
+"Algérie",
+"Dzayer",
+"People's Democratic Republic of Algeria"
+],
+"demonyms": [
+"algerian"
+],
+"capital": "Algiers",
+"region": "Northern Africa",
+"lat": 28,
+"lon": 3,
+"primary_iata": "ALG"
+},
+{
+"code": "EC",
+"name": "Ecuador",
+"names": [
+"Ecuador",
+"Republic of Ecuador",
+"República del Ecuador"
+],
+"demonyms": [
+"ecuadorean"
+],
+"capital": "Quito",
+"region": "South America",
+"lat": -2,
+"lon": -77.5,
+"primary_iata": "UIO"
+},
+{
+"code": "EE",
+"name": "Estonia",
+"names": [
+"Eesti",
+"Eesti Vabariik",
+"Estonia",
+"Republic of Estonia"
+],
+"demonyms": [
+"estonian"
+],
+"capital": "Tallinn",
+"region": "Northern Europe",
+"lat": 59,
+"lon": 26,
+"primary_iata": "TLL"
+},
+{
+"code": "EG",
+"name": "Egypt",
+"names": [
+"Arab Republic of Egypt",
+"Egypt"
+],
+"demonyms": [
+"egyptian"
+],
+"capital": "Cairo",
+"region": "Northern Africa",
+"lat": 27,
+"lon": 30,
+"primary_iata": "CAI"
+},
+{
+"code": "EH",
+"name": "Western Sahara",
+"names": [
+"Sahrawi Arab Democratic Republic",
+"Taneẓroft Tutrimt",
+"Western Sahara"
+],
+"demonyms": [
+"sahrawi"
+],
+"capital": "El Aaiún",
+"region": "Northern Africa",
+"lat": 24.5,
+"lon": -13,
+"primary_iata": "EUN"
+},
+{
+"code": "ER",
+"name": "Eritrea",
+"names": [
+"Dawlat Iritriyá",
+"Eritrea",
+"Iritriyā",
+"State of Eritrea",
+"ʾErtrā",
+"ሃገረ ኤርትራ"
+],
+"demonyms": [
+"eritrean"
+],
+"capital": "Asmara",
+"region": "Eastern Africa",
+"lat": 15,
+"lon": 39,
+"primary_iata": "ASM"
+},
+{
+"code": "ES",
+"name": "Spain",
+"names": [
+"Kingdom of Spain",
+"Reino de España",
+"Spain"
+],
+"demonyms": [
+"spanish"
+],
+"capital": "Madrid",
+"region": "Southern Europe",
+"lat": 40,
+"lon": -4,
+"primary_iata": "BCN"
+},
+{
+"code": "ET",
+"name": "Ethiopia",
+"names": [
+"Ethiopia",
+"Federal Democratic Republic of Ethiopia",
+"ʾĪtyōṗṗyā",
+"የኢትዮጵያ ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ"
+],
+"demonyms": [
+"ethiopian"
+],
+"capital": "Addis Ababa",
+"region": "Eastern Africa",
+"lat": 8,
+"lon": 38,
+"primary_iata": "ADD"
+},
+{
+"code": "FI",
+"name": "Finland",
+"names": [
+"Finland",
+"Republic of Finland",
+"Republiken Finland",
+"Suomen tasavalta",
+"Suomi"
+],
+"demonyms": [
+"finnish"
+],
+"capital": "Helsinki",
+"region": "Northern Europe",
+"lat": 64,
+"lon": 26,
+"primary_iata": "HEL"
+},
+{
+"code": "FJ",
+"name": "Fiji",
+"names": [
+"Fiji",
+"Fijī Gaṇarājya",
+"Matanitu ko Viti",
+"Republic of Fiji",
+"Viti"
+],
+"demonyms": [
+"fijian"
+],
+"capital": "Suva",
+"region": "Melanesia",
+"lat": -18,
+"lon": 175,
+"primary_iata": "NAN"
+},
+{
+"code": "FK",
+"name": "Falkland Islands",
+"names": [
+"Falkland Islands",
+"Falkland Islands (Malvinas)",
+"Islas Malvinas"
+],
+"demonyms": [
+"falkland islander"
+],
+"capital": "Stanley",
+"region": "South America",
+"lat": -51.75,
+"lon": -59,
+"primary_iata": "MPN"
+},
+{
+"code": "FM",
+"name": "Micronesia",
+"names": [
+"Federated States of Micronesia",
+"Micronesia",
+"Micronesia, Federated States of"
+],
+"demonyms": [
+"micronesian"
+],
+"capital": "Palikir",
+"region": "Micronesia",
+"lat": 6.9167,
+"lon": 158.25,
+"primary_iata": "KSA"
+},
+{
+"code": "FO",
+"name": "Faroe Islands",
+"names": [
+"Faeroe Islands",
+"Faroe Islands",
+"Færøerne",
+"Føroyar"
+],
+"demonyms": [
+"faroese"
+],
+"capital": "Tórshavn",
+"region": "Northern Europe",
+"lat": 62,
+"lon": -7,
+"primary_iata": "FAE"
+},
+{
+"code": "FR",
+"name": "France",
+"names": [
+"France",
+"French Republic",
+"République française"
+],
+"demonyms": [
+"french"
+],
+"capital": "Paris",
+"region": "Western Europe",
+"lat": 46,
+"lon": 2,
+"primary_iata": "CDG"
+},
+{
+"code": "GA",
+"name": "Gabon",
+"names": [
+"Gabon",
+"Gabonese Republic",
+"République Gabonaise"
+],
+"demonyms": [
+"gabonese"
+],
+"capital": "Libreville",
+"region": "Middle Africa",
+"lat": -1,
+"lon": 11.75,
+"primary_iata": "LBV"
+},
+{
+"code": "GB",
+"name": "United Kingdom",
+"names": [
+"Great Britain",
+"United Kingdom",
+"United Kingdom of Great Britain and Northern Ireland"
+],
+"demonyms": [
+"british"
+],
+"capital": "London",
+"region": "Northern Europe",
+"lat": 54,
+"lon": -2,
+"primary_iata": "LHR"
+},
+{
+"code": "GD",
+"name": "Grenada",
+"names": [
+"Grenada"
+],
+"demonyms": [
+"grenadian"
+],
+"capital": "St. George's",
+"region": "Caribbean",
+"lat": 12.1167,
+"lon": -61.6667,
+"primary_iata": "GND"
+},
+{
+"code": "GE",
+"name": "Georgia",
+"names": [
+"Georgia",
+"Sakartvelo"
+],
+"demonyms": [
+"georgian"
+],
+"capital": "Tbilisi",
+"region": "Western Asia",
+"lat": 42,
+"lon": 43.5,
+"primary_iata": "TBS"
+},
+{
+"code": "GF",
+"name": "French Guiana",
+"names": [
+"French Guiana",
+"Guiana",
+"Guyane"
+],
+"demonyms": [
+"guianan"
+],
+"capital": "Cayenne",
+"region": "South America",
+"lat": 4,
+"lon": -53,
+"primary_iata": "CAY"
+},
+{
+"code": "GG",
+"name": "Guernsey",
+"names": [
+"Bailiwick of Guernsey",
+"Bailliage de Guernesey",
+"Guernsey"
+],
+"demonyms": [
+"channel islander"
+],
+"capital": "St. Peter Port",
+"region": "Northern Europe",
+"lat": 49.4667,
+"lon": -2.5833,
+"primary_iata": "GCI"
+},
+{
+"code": "GH",
+"name": "Ghana",
+"names": [
+"Ghana",
+"Republic of Ghana"
+],
+"demonyms": [
+"ghanaian"
+],
+"capital": "Accra",
+"region": "Western Africa",
+"lat": 8,
+"lon": -2,
+"primary_iata": "ACC"
+},
+{
+"code": "GI",
+"name": "Gibraltar",
+"names": [
+"Gibraltar"
+],
+"demonyms": [
+"gibraltar"
+],
+"capital": "Gibraltar",
+"region": "Southern Europe",
+"lat": 36.1333,
+"lon": -5.35,
+"primary_iata": "GIB"
+},
+{
+"code": "GL",
+"name": "Greenland",
+"names": [
+"Greenland",
+"Grønland"
+],
+"demonyms": [
+"greenlandic"
+],
+"capital": "Nuuk",
+"region": "North America",
+"lat": 72,
+"lon": -40,
+"primary_iata": "GOH"
+},
+{
+"code": "GM",
+"name": "Gambia",
+"names": [
+"Gambia",
+"Republic of the Gambia"
+],
+"demonyms": [
+"gambian"
+],
+"capital": "Banjul",
+"region": "Western Africa",
+"lat": 13.4667,
+"lon": -16.5667,
+"primary_iata": "BJL"
+},
+{
+"code": "GN",
+"name": "Guinea",
+"names": [
+"Guinea",
+"Republic of Guinea",
+"République de Guinée"
+],
+"demonyms": [
+"guinean"
+],
+"capital": "Conakry",
+"region": "Western Africa",
+"lat": 11,
+"lon": -10,
+"primary_iata": "CKY"
+},
+{
+"code": "GP",
+"name": "Guadeloupe",
+"names": [
+"Guadeloupe",
+"Gwadloup"
+],
+"demonyms": [
+"guadeloupian"
+],
+"capital": "Basse-Terre",
+"region": "Caribbean",
+"lat": 16.25,
+"lon": -61.5833,
+"primary_iata": "PTP"
+},
+{
+"code": "GQ",
+"name": "Equatorial Guinea",
+"names": [
+"Equatorial Guinea",
+"Republic of Equatorial Guinea",
+"República da Guiné Equatorial",
+"República de Guinea Ecuatorial",
+"République de Guinée équatoriale"
+],
+"demonyms": [
+"equatorial guinean"
+],
+"capital": "Ciudad de la Paz",
+"region": "Middle Africa",
+"lat": 2,
+"lon": 10,
+"primary_iata": "BSG"
+},
+{
+"code": "GR",
+"name": "Greece",
+"names": [
+"Elláda",
+"Greece",
+"Hellenic Republic",
+"Ελληνική Δημοκρατία"
+],
+"demonyms": [
+"greek"
+],
+"capital": "Athens",
+"region": "Southern Europe",
+"lat": 39,
+"lon": 22,
+"primary_iata": "EFL"
+},
+{
+"code": "GS",
+"name": "South Georgia",
+"names": [
+"South Georgia",
+"South Georgia and the South Sandwich Islands"
+],
+"demonyms": [
+"south georgian south sandwich islander"
+],
+"capital": "King Edward Point",
+"region": "Antarctic",
+"lat": -54.5,
+"lon": -37,
+"primary_iata": null
+},
+{
+"code": "GT",
+"name": "Guatemala",
+"names": [
+"Guatemala",
+"Republic of Guatemala"
+],
+"demonyms": [
+"guatemalan"
+],
+"capital": "Guatemala City",
+"region": "Central America",
+"lat": 15.5,
+"lon": -90.25,
+"primary_iata": "GUA"
+},
+{
+"code": "GU",
+"name": "Guam",
+"names": [
+"Guam",
+"Guåhån"
+],
+"demonyms": [
+"guamanian"
+],
+"capital": "Hagåtña",
+"region": "Micronesia",
+"lat": 13.4667,
+"lon": 144.7833,
+"primary_iata": "GUM"
+},
+{
+"code": "GW",
+"name": "Guinea-Bissau",
+"names": [
+"Guinea-Bissau",
+"Republic of Guinea-Bissau",
+"República da Guiné-Bissau"
+],
+"demonyms": [
+"guinea-bissauan"
+],
+"capital": "Bissau",
+"region": "Western Africa",
+"lat": 12,
+"lon": -15,
+"primary_iata": "OXB"
+},
+{
+"code": "GY",
+"name": "Guyana",
+"names": [
+"Co-operative Republic of Guyana",
+"Guyana"
+],
+"demonyms": [
+"guyanese"
+],
+"capital": "Georgetown",
+"region": "South America",
+"lat": 5,
+"lon": -59,
+"primary_iata": "GEO"
+},
+{
+"code": "HK",
+"name": "Hong Kong",
+"names": [
+"Hong Kong",
+"Hong Kong Special Administrative Region of the People's Republic of China"
+],
+"demonyms": [
+"hong konger"
+],
+"capital": "City of Victoria",
+"region": "Eastern Asia",
+"lat": 22.267,
+"lon": 114.188,
+"primary_iata": "HKG"
+},
+{
+"code": "HM",
+"name": "Heard Island and McDonald Islands",
+"names": [
+"Heard Island and McDonald Islands"
+],
+"demonyms": [
+"heard and mcdonald islander"
+],
+"capital": null,
+"region": "Antarctic",
+"lat": -53.1,
+"lon": 72.5167,
+"primary_iata": null
+},
+{
+"code": "HN",
+"name": "Honduras",
+"names": [
+"Honduras",
+"Republic of Honduras",
+"República de Honduras"
+],
+"demonyms": [
+"honduran"
+],
+"capital": "Tegucigalpa",
+"region": "Central America",
+"lat": 15,
+"lon": -86.5,
+"primary_iata": "TGU"
+},
+{
+"code": "HR",
+"name": "Croatia",
+"names": [
+"Croatia",
+"Hrvatska",
+"Republic of Croatia",
+"Republika Hrvatska"
+],
+"demonyms": [
+"croatian"
+],
+"capital": "Zagreb",
+"region": "Southeast Europe",
+"lat": 45.1667,
+"lon": 15.5,
+"primary_iata": "RJK"
+},
+{
+"code": "HT",
+"name": "Haiti",
+"names": [
+"Haiti",
+"Repiblik Ayiti",
+"Republic of Haiti",
+"République d'Haïti"
+],
+"demonyms": [
+"haitian"
+],
+"capital": "Port-au-Prince",
+"region": "Caribbean",
+"lat": 19,
+"lon": -72.4167,
+"primary_iata": "PAP"
+},
+{
+"code": "HU",
+"name": "Hungary",
+"names": [
+"Hungary"
+],
+"demonyms": [
+"hungarian"
+],
+"capital": "Budapest",
+"region": "Central Europe",
+"lat": 47,
+"lon": 20,
+"primary_iata": "BUD"
+},
+{
+"code": "ID",
+"name": "Indonesia",
+"names": [
+"Indonesia",
+"Republic of Indonesia",
+"Republik Indonesia"
+],
+"demonyms": [
+"indonesian"
+],
+"capital": "Jakarta",
+"region": "South-Eastern Asia",
+"lat": -5,
+"lon": 120,
+"primary_iata": "DPS"
+},
+{
+"code": "IE",
+"name": "Ireland",
+"names": [
+"Ireland",
+"Poblacht na hÉireann",
+"Republic of Ireland",
+"Éire"
+],
+"demonyms": [
+"irish"
+],
+"capital": "Dublin",
+"region": "Northern Europe",
+"lat": 53,
+"lon": -8,
+"primary_iata": "DUB"
+},
+{
+"code": "IL",
+"name": "Israel",
+"names": [
+"Israel",
+"Medīnat Yisrā'el",
+"State of Israel"
+],
+"demonyms": [
+"israeli"
+],
+"capital": "Jerusalem",
+"region": "Western Asia",
+"lat": 31.47,
+"lon": 35.13,
+"primary_iata": "TLV"
+},
+{
+"code": "IM",
+"name": "Isle of Man",
+"names": [
+"Ellan Vannin",
+"Isle of Man",
+"Mann",
+"Mannin"
+],
+"demonyms": [
+"manx"
+],
+"capital": "Douglas",
+"region": "Northern Europe",
+"lat": 54.25,
+"lon": -4.5,
+"primary_iata": "IOM"
+},
+{
+"code": "IN",
+"name": "India",
+"names": [
+"Bharat Ganrajya",
+"Bhārat",
+"India",
+"Republic of India",
+"இந்தியா"
+],
+"demonyms": [
+"indian"
+],
+"capital": "New Delhi",
+"region": "Southern Asia",
+"lat": 20,
+"lon": 77,
+"primary_iata": "BOM"
+},
+{
+"code": "IO",
+"name": "British Indian Ocean Territory",
+"names": [
+"British Indian Ocean Territory"
+],
+"demonyms": [
+"indian"
+],
+"capital": "Diego Garcia",
+"region": "Eastern Africa",
+"lat": -6,
+"lon": 71.5,
+"primary_iata": null
+},
+{
+"code": "IQ",
+"name": "Iraq",
+"names": [
+"Iraq",
+"Jumhūriyyat al-‘Irāq",
+"Republic of Iraq"
+],
+"demonyms": [
+"iraqi"
+],
+"capital": "Baghdad",
+"region": "Western Asia",
+"lat": 33,
+"lon": 44,
+"primary_iata": "BGW"
+},
+{
+"code": "IR",
+"name": "Iran",
+"names": [
+"Iran",
+"Iran, Islamic Republic of",
+"Islamic Republic of Iran",
+"Jomhuri-ye Eslāmi-ye Irān"
+],
+"demonyms": [
+"iranian"
+],
+"capital": "Tehran",
+"region": "Southern Asia",
+"lat": 32,
+"lon": 53,
+"primary_iata": "IKA"
+},
+{
+"code": "IS",
+"name": "Iceland",
+"names": [
+"Iceland",
+"Island",
+"Lýðveldið Ísland",
+"Republic of Iceland"
+],
+"demonyms": [
+"icelander"
+],
+"capital": "Reykjavik",
+"region": "Northern Europe",
+"lat": 65,
+"lon": -18,
+"primary_iata": "AEY"
+},
+{
+"code": "IT",
+"name": "Italy",
+"names": [
+"Italian Republic",
+"Italy",
+"Repubblica italiana"
+],
+"demonyms": [
+"italian"
+],
+"capital": "Rome",
+"region": "Southern Europe",
+"lat": 42.8333,
+"lon": 12.8333,
+"primary_iata": "FCO"
+},
+{
+"code": "JE",
+"name": "Jersey",
+"names": [
+"Bailiwick of Jersey",
+"Bailliage de Jersey",
+"Bailliage dé Jèrri",
+"Jersey"
+],
+"demonyms": [
+"channel islander"
+],
+"capital": "Saint Helier",
+"region": "Northern Europe",
+"lat": 49.25,
+"lon": -2.1667,
+"primary_iata": "JER"
+},
+{
+"code": "JM",
+"name": "Jamaica",
+"names": [
+"Jamaica"
+],
+"demonyms": [
+"jamaican"
+],
+"capital": "Kingston",
+"region": "Caribbean",
+"lat": 18.25,
+"lon": -77.5,
+"primary_iata": "KIN"
+},
+{
+"code": "JO",
+"name": "Jordan",
+"names": [
+"Hashemite Kingdom of Jordan",
+"Jordan",
+"al-Mamlakah al-Urdunīyah al-Hāshimīyah"
+],
+"demonyms": [
+"jordanian"
+],
+"capital": "Amman",
+"region": "Western Asia",
+"lat": 31,
+"lon": 36,
+"primary_iata": "AMM"
+},
+{
+"code": "JP",
+"name": "Japan",
+"names": [
+"Japan",
+"Nihon",
+"Nippon"
+],
+"demonyms": [
+"japanese"
+],
+"capital": "Tokyo",
+"region": "Eastern Asia",
+"lat": 36,
+"lon": 138,
+"primary_iata": "NRT"
+},
+{
+"code": "KE",
+"name": "Kenya",
+"names": [
+"Jamhuri ya Kenya",
+"Kenya",
+"Republic of Kenya"
+],
+"demonyms": [
+"kenyan"
+],
+"capital": "Nairobi",
+"region": "Eastern Africa",
+"lat": 1,
+"lon": 38,
+"primary_iata": "NBO"
+},
+{
+"code": "KG",
+"name": "Kyrgyzstan",
+"names": [
+"Kyrgyz Republic",
+"Kyrgyz Respublikasy",
+"Kyrgyzstan",
+"Киргизия",
+"Кыргыз Республикасы"
+],
+"demonyms": [
+"kirghiz"
+],
+"capital": "Bishkek",
+"region": "Central Asia",
+"lat": 41,
+"lon": 75,
+"primary_iata": "BSZ"
+},
+{
+"code": "KH",
+"name": "Cambodia",
+"names": [
+"Cambodia",
+"Kingdom of Cambodia"
+],
+"demonyms": [
+"cambodian"
+],
+"capital": "Phnom Penh",
+"region": "South-Eastern Asia",
+"lat": 13,
+"lon": 105,
+"primary_iata": "KTI"
+},
+{
+"code": "KI",
+"name": "Kiribati",
+"names": [
+"Independent and Sovereign Republic of Kiribati",
+"Kiribati",
+"Republic of Kiribati",
+"Ribaberiki Kiribati"
+],
+"demonyms": [
+"i-kiribati"
+],
+"capital": "South Tarawa",
+"region": "Micronesia",
+"lat": 1.4167,
+"lon": 173,
+"primary_iata": "TRW"
+},
+{
+"code": "KM",
+"name": "Comoros",
+"names": [
+"Comoros",
+"Udzima wa Komori",
+"Union des Comores",
+"Union of the Comoros",
+"al-Ittiḥād al-Qumurī"
+],
+"demonyms": [
+"comoran"
+],
+"capital": "Moroni",
+"region": "Eastern Africa",
+"lat": -12.1667,
+"lon": 44.25,
+"primary_iata": "HAH"
+},
+{
+"code": "KN",
+"name": "Saint Kitts and Nevis",
+"names": [
+"Federation of Saint Christopher and Nevis",
+"Saint Kitts and Nevis"
+],
+"demonyms": [
+"kittitian or nevisian"
+],
+"capital": "Basseterre",
+"region": "Caribbean",
+"lat": 17.3333,
+"lon": -62.75,
+"primary_iata": "SKB"
+},
+{
+"code": "KP",
+"name": "North Korea",
+"names": [
+"Chosŏn Minjujuŭi Inmin Konghwaguk",
+"Democratic People's Republic of Korea",
+"Korea, Democratic People's Republic of",
+"North Korea",
+"조선민주주의인민공화국"
+],
+"demonyms": [
+"north korean"
+],
+"capital": "Pyongyang",
+"region": "Eastern Asia",
+"lat": 40,
+"lon": 127,
+"primary_iata": "FNJ"
+},
+{
+"code": "KR",
+"name": "South Korea",
+"names": [
+"Korea, Republic of",
+"Republic of Korea",
+"South Korea"
+],
+"demonyms": [
+"south korean"
+],
+"capital": "Seoul",
+"region": "Eastern Asia",
+"lat": 37,
+"lon": 127.5,
+"primary_iata": "GMP"
+},
+{
+"code": "KW",
+"name": "Kuwait",
+"names": [
+"Dawlat al-Kuwait",
+"Kuwait",
+"State of Kuwait"
+],
+"demonyms": [
+"kuwaiti"
+],
+"capital": "Kuwait City",
+"region": "Western Asia",
+"lat": 29.5,
+"lon": 45.75,
+"primary_iata": "KWI"
+},
+{
+"code": "KY",
+"name": "Cayman Islands",
+"names": [
+"Cayman Islands"
+],
+"demonyms": [
+"caymanian"
+],
+"capital": "George Town",
+"region": "Caribbean",
+"lat": 19.5,
+"lon": -80.5,
+"primary_iata": "GCM"
+},
+{
+"code": "KZ",
+"name": "Kazakhstan",
+"names": [
+"Kazakhstan",
+"Qazaqstan",
+"Qazaqstan Respublïkası",
+"Republic of Kazakhstan",
+"Respublika Kazakhstan",
+"Казахстан",
+"Республика Казахстан",
+"Қазақстан Республикасы"
+],
+"demonyms": [
+"kazakhstani"
+],
+"capital": "Astana",
+"region": "Central Asia",
+"lat": 48,
+"lon": 68,
+"primary_iata": "ALA"
+},
+{
+"code": "LA",
+"name": "Laos",
+"names": [
+"Lao People's Democratic Republic",
+"Laos",
+"Sathalanalat Paxathipatai Paxaxon Lao"
+],
+"demonyms": [
+"laotian"
+],
+"capital": "Vientiane",
+"region": "South-Eastern Asia",
+"lat": 18,
+"lon": 105,
+"primary_iata": "VTE"
+},
+{
+"code": "LB",
+"name": "Lebanon",
+"names": [
+"Al-Jumhūrīyah Al-Libnānīyah",
+"Lebanese Republic",
+"Lebanon"
+],
+"demonyms": [
+"lebanese"
+],
+"capital": "Beirut",
+"region": "Western Asia",
+"lat": 33.8333,
+"lon": 35.8333,
+"primary_iata": "BEY"
+},
+{
+"code": "LC",
+"name": "Saint Lucia",
+"names": [
+"Saint Lucia"
+],
+"demonyms": [
+"saint lucian"
+],
+"capital": "Castries",
+"region": "Caribbean",
+"lat": 13.8833,
+"lon": -60.9667,
+"primary_iata": "SLU"
+},
+{
+"code": "LI",
+"name": "Liechtenstein",
+"names": [
+"Fürstentum Liechtenstein",
+"Liechtenstein",
+"Principality of Liechtenstein"
+],
+"demonyms": [
+"liechtensteiner"
+],
+"capital": "Vaduz",
+"region": "Western Europe",
+"lat": 47.2667,
+"lon": 9.5333,
+"primary_iata": null
+},
+{
+"code": "LK",
+"name": "Sri Lanka",
+"names": [
+"Democratic Socialist Republic of Sri Lanka",
+"Sri Lanka",
+"ilaṅkai"
+],
+"demonyms": [
+"sri lankan"
+],
+"capital": "Colombo",
+"region": "Southern Asia",
+"lat": 7,
+"lon": 81,
+"primary_iata": "CMB"
+},
+{
+"code": "LR",
+"name": "Liberia",
+"names": [
+"Liberia",
+"Republic of Liberia"
+],
+"demonyms": [
+"liberian"
+],
+"capital": "Monrovia",
+"region": "Western Africa",
+"lat": 6.5,
+"lon": -9.5,
+"primary_iata": "ROB"
+},
+{
+"code": "LS",
+"name": "Lesotho",
+"names": [
+"Kingdom of Lesotho",
+"Lesotho",
+"Muso oa Lesotho"
+],
+"demonyms": [
+"mosotho"
+],
+"capital": "Maseru",
+"region": "Southern Africa",
+"lat": -29.5,
+"lon": 28.5,
+"primary_iata": "MSU"
+},
+{
+"code": "LT",
+"name": "Lithuania",
+"names": [
+"Lietuvos Respublika",
+"Lithuania",
+"Republic of Lithuania"
+],
+"demonyms": [
+"lithuanian"
+],
+"capital": "Vilnius",
+"region": "Northern Europe",
+"lat": 56,
+"lon": 24,
+"primary_iata": "VNO"
+},
+{
+"code": "LU",
+"name": "Luxembourg",
+"names": [
+"Grand Duchy of Luxembourg",
+"Grand-Duché de Luxembourg",
+"Groussherzogtum Lëtzebuerg",
+"Großherzogtum Luxemburg",
+"Luxembourg"
+],
+"demonyms": [
+"luxembourger"
+],
+"capital": "Luxembourg",
+"region": "Western Europe",
+"lat": 49.75,
+"lon": 6.1667,
+"primary_iata": "LUX"
+},
+{
+"code": "LV",
+"name": "Latvia",
+"names": [
+"Latvia",
+"Latvijas Republika",
+"Republic of Latvia"
+],
+"demonyms": [
+"latvian"
+],
+"capital": "Riga",
+"region": "Northern Europe",
+"lat": 57,
+"lon": 25,
+"primary_iata": "RIX"
+},
+{
+"code": "LY",
+"name": "Libya",
+"names": [
+"Dawlat Libya",
+"Libya",
+"State of Libya"
+],
+"demonyms": [
+"libyan"
+],
+"capital": "Tripoli",
+"region": "Northern Africa",
+"lat": 25,
+"lon": 17,
+"primary_iata": "MJI"
+},
+{
+"code": "MA",
+"name": "Morocco",
+"names": [
+"Al-Mamlakah al-Maġribiyah",
+"Kingdom of Morocco",
+"Morocco"
+],
+"demonyms": [
+"moroccan"
+],
+"capital": "Rabat",
+"region": "Northern Africa",
+"lat": 32,
+"lon": -5,
+"primary_iata": "RAK"
+},
+{
+"code": "MC",
+"name": "Monaco",
+"names": [
+"Monaco",
+"Principality of Monaco",
+"Principauté de Monaco"
+],
+"demonyms": [
+"monegasque"
+],
+"capital": "Monaco",
+"region": "Western Europe",
+"lat": 43.7333,
+"lon": 7.4,
+"primary_iata": null
+},
+{
+"code": "MD",
+"name": "Moldova",
+"names": [
+"Moldova",
+"Moldova, Republic of",
+"Republic of Moldova",
+"Republica Moldova"
+],
+"demonyms": [
+"moldovan"
+],
+"capital": "Chișinău",
+"region": "Eastern Europe",
+"lat": 47,
+"lon": 29,
+"primary_iata": "RMO"
+},
+{
+"code": "ME",
+"name": "Montenegro",
+"names": [
+"Crna Gora",
+"Montenegro"
+],
+"demonyms": [
+"montenegrin"
+],
+"capital": "Podgorica",
+"region": "Southeast Europe",
+"lat": 42.5,
+"lon": 19.3,
+"primary_iata": "TGD"
+},
+{
+"code": "MF",
+"name": "Saint Martin",
+"names": [
+"Collectivity of Saint Martin",
+"Collectivité de Saint-Martin",
+"Saint Martin",
+"Saint Martin (French part)"
+],
+"demonyms": [
+"saint martin islander"
+],
+"capital": "Marigot",
+"region": "Caribbean",
+"lat": 18.0833,
+"lon": -63.95,
+"primary_iata": "SFG"
+},
+{
+"code": "MG",
+"name": "Madagascar",
+"names": [
+"Madagascar",
+"Repoblikan'i Madagasikara",
+"Republic of Madagascar",
+"République de Madagascar"
+],
+"demonyms": [
+"malagasy"
+],
+"capital": "Antananarivo",
+"region": "Eastern Africa",
+"lat": -20,
+"lon": 47,
+"primary_iata": "TNR"
+},
+{
+"code": "MH",
+"name": "Marshall Islands",
+"names": [
+"Aolepān Aorōkin M̧ajeļ",
+"Marshall Islands",
+"Republic of the Marshall Islands"
+],
+"demonyms": [
+"marshallese"
+],
+"capital": "Majuro",
+"region": "Micronesia",
+"lat": 9,
+"lon": 168,
+"primary_iata": "MAJ"
+},
+{
+"code": "MK",
+"name": "North Macedonia",
+"names": [
+"Macedonia",
+"Macedonia, The Former Yugoslav Republic of",
+"North Macedonia",
+"Republic of North Macedonia",
+"The former Yugoslav Republic of Macedonia",
+"Република Северна Македонија"
+],
+"demonyms": [
+"macedonian"
+],
+"capital": "Skopje",
+"region": "Southeast Europe",
+"lat": 41.8333,
+"lon": 22,
+"primary_iata": "SKP"
+},
+{
+"code": "ML",
+"name": "Mali",
+"names": [
+"Mali",
+"Republic of Mali",
+"République du Mali"
+],
+"demonyms": [
+"malian"
+],
+"capital": "Bamako",
+"region": "Western Africa",
+"lat": 17,
+"lon": -4,
+"primary_iata": "BKO"
+},
+{
+"code": "MM",
+"name": "Myanmar",
+"names": [
+"Burma",
+"Myanmar",
+"Pyidaunzu Thanmăda Myăma Nainngandaw",
+"Republic of the Union of Myanmar"
+],
+"demonyms": [
+"burmese"
+],
+"capital": "Naypyidaw",
+"region": "South-Eastern Asia",
+"lat": 22,
+"lon": 98,
+"primary_iata": "MDL"
+},
+{
+"code": "MN",
+"name": "Mongolia",
+"names": [
+"Mongolia"
+],
+"demonyms": [
+"mongolian"
+],
+"capital": "Ulan Bator",
+"region": "Eastern Asia",
+"lat": 46,
+"lon": 105,
+"primary_iata": "UBN"
+},
+{
+"code": "MO",
+"name": "Macau",
+"names": [
+"Macao",
+"Macao Special Administrative Region of the People's Republic of China",
+"Macau",
+"Região Administrativa Especial de Macau da República Popular da China",
+"中華人民共和國澳門特別行政區"
+],
+"demonyms": [
+"macanese"
+],
+"capital": null,
+"region": "Eastern Asia",
+"lat": 22.1667,
+"lon": 113.55,
+"primary_iata": "MFM"
+},
+{
+"code": "MP",
+"name": "Northern Mariana Islands",
+"names": [
+"Commonwealth of the Northern Mariana Islands",
+"Northern Mariana Islands",
+"Sankattan Siha Na Islas Mariånas"
+],
+"demonyms": [
+"american"
+],
+"capital": "Saipan",
+"region": "Micronesia",
+"lat": 15.2,
+"lon": 145.75,
+"primary_iata": "ROP"
+},
+{
+"code": "MQ",
+"name": "Martinique",
+"names": [
+"Martinique"
+],
+"demonyms": [
+"martinican"
+],
+"capital": "Fort-de-France",
+"region": "Caribbean",
+"lat": 14.6667,
+"lon": -61,
+"primary_iata": "FDF"
+},
+{
+"code": "MR",
+"name": "Mauritania",
+"names": [
+"Islamic Republic of Mauritania",
+"Mauritania",
+"al-Jumhūriyyah al-ʾIslāmiyyah al-Mūrītāniyyah"
+],
+"demonyms": [
+"mauritanian"
+],
+"capital": "Nouakchott",
+"region": "Western Africa",
+"lat": 20,
+"lon": -12,
+"primary_iata": "NKC"
+},
+{
+"code": "MS",
+"name": "Montserrat",
+"names": [
+"Montserrat"
+],
+"demonyms": [
+"montserratian"
+],
+"capital": "Plymouth",
+"region": "Caribbean",
+"lat": 16.75,
+"lon": -62.2,
+"primary_iata": "MNI"
+},
+{
+"code": "MT",
+"name": "Malta",
+"names": [
+"Malta",
+"Repubblika ta' Malta",
+"Republic of Malta"
+],
+"demonyms": [
+"maltese"
+],
+"capital": "Valletta",
+"region": "Southern Europe",
+"lat": 35.8333,
+"lon": 14.5833,
+"primary_iata": "MLA"
+},
+{
+"code": "MU",
+"name": "Mauritius",
+"names": [
+"Mauritius",
+"Republic of Mauritius",
+"République de Maurice"
+],
+"demonyms": [
+"mauritian"
+],
+"capital": "Port Louis",
+"region": "Eastern Africa",
+"lat": -20.2833,
+"lon": 57.55,
+"primary_iata": "MRU"
+},
+{
+"code": "MV",
+"name": "Maldives",
+"names": [
+"Dhivehi Raajjeyge Jumhooriyya",
+"Maldive Islands",
+"Maldives",
+"Republic of the Maldives"
+],
+"demonyms": [
+"maldivan"
+],
+"capital": "Malé",
+"region": "Southern Asia",
+"lat": 3.25,
+"lon": 73,
+"primary_iata": "MLE"
+},
+{
+"code": "MW",
+"name": "Malawi",
+"names": [
+"Malawi",
+"Republic of Malawi"
+],
+"demonyms": [
+"malawian"
+],
+"capital": "Lilongwe",
+"region": "Eastern Africa",
+"lat": -13.5,
+"lon": 34,
+"primary_iata": "LLW"
+},
+{
+"code": "MX",
+"name": "Mexico",
+"names": [
+"Estados Unidos Mexicanos",
+"Mexicanos",
+"Mexico",
+"United Mexican States"
+],
+"demonyms": [
+"mexican"
+],
+"capital": "Mexico City",
+"region": "North America",
+"lat": 23,
+"lon": -102,
+"primary_iata": "CUN"
+},
+{
+"code": "MY",
+"name": "Malaysia",
+"names": [
+"Malaysia"
+],
+"demonyms": [
+"malaysian"
+],
+"capital": "Kuala Lumpur",
+"region": "South-Eastern Asia",
+"lat": 2.5,
+"lon": 112.5,
+"primary_iata": "KUL"
+},
+{
+"code": "MZ",
+"name": "Mozambique",
+"names": [
+"Mozambique",
+"Republic of Mozambique",
+"República de Moçambique"
+],
+"demonyms": [
+"mozambican"
+],
+"capital": "Maputo",
+"region": "Eastern Africa",
+"lat": -18.25,
+"lon": 35,
+"primary_iata": "MPM"
+},
+{
+"code": "NA",
+"name": "Namibia",
+"names": [
+"Namibia",
+"Namibië",
+"Republic of Namibia"
+],
+"demonyms": [
+"namibian"
+],
+"capital": "Windhoek",
+"region": "Southern Africa",
+"lat": -22,
+"lon": 17,
+"primary_iata": "WDH"
+},
+{
+"code": "NC",
+"name": "New Caledonia",
+"names": [
+"New Caledonia"
+],
+"demonyms": [
+"new caledonian"
+],
+"capital": "Nouméa",
+"region": "Melanesia",
+"lat": -21.5,
+"lon": 165.5,
+"primary_iata": "NOU"
+},
+{
+"code": "NE",
+"name": "Niger",
+"names": [
+"Niger",
+"Nijar",
+"Republic of Niger"
+],
+"demonyms": [
+"nigerien"
+],
+"capital": "Niamey",
+"region": "Western Africa",
+"lat": 16,
+"lon": 8,
+"primary_iata": "NIM"
+},
+{
+"code": "NF",
+"name": "Norfolk Island",
+"names": [
+"Norfolk Island",
+"Teratri of Norf'k Ailen",
+"Territory of Norfolk Island"
+],
+"demonyms": [
+"norfolk islander"
+],
+"capital": "Kingston",
+"region": "Australia and New Zealand",
+"lat": -29.0333,
+"lon": 167.95,
+"primary_iata": "NLK"
+},
+{
+"code": "NG",
+"name": "Nigeria",
+"names": [
+"Federal Republic of Nigeria",
+"Naíjíríà",
+"Nigeria",
+"Nijeriya"
+],
+"demonyms": [
+"nigerian"
+],
+"capital": "Abuja",
+"region": "Western Africa",
+"lat": 10,
+"lon": 8,
+"primary_iata": "LOS"
+},
+{
+"code": "NI",
+"name": "Nicaragua",
+"names": [
+"Nicaragua",
+"Republic of Nicaragua",
+"República de Nicaragua"
+],
+"demonyms": [
+"nicaraguan"
+],
+"capital": "Managua",
+"region": "Central America",
+"lat": 13,
+"lon": -85,
+"primary_iata": "MGA"
+},
+{
+"code": "NL",
+"name": "Netherlands",
+"names": [
+"Holland",
+"Kingdom of the Netherlands",
+"Nederland",
+"Netherlands",
+"The Netherlands"
+],
+"demonyms": [
+"dutch"
+],
+"capital": "Amsterdam",
+"region": "Western Europe",
+"lat": 52.5,
+"lon": 5.75,
+"primary_iata": "AMS"
+},
+{
+"code": "NO",
+"name": "Norway",
+"names": [
+"Kingdom of Norway",
+"Kongeriket Noreg",
+"Kongeriket Norge",
+"Noreg",
+"Norge",
+"Norway"
+],
+"demonyms": [
+"norwegian"
+],
+"capital": "Oslo",
+"region": "Northern Europe",
+"lat": 62,
+"lon": 10,
+"primary_iata": "OSL"
+},
+{
+"code": "NP",
+"name": "Nepal",
+"names": [
+"Federal Democratic Republic of Nepal",
+"Loktāntrik Ganatantra Nepāl",
+"Nepal"
+],
+"demonyms": [
+"nepalese"
+],
+"capital": "Kathmandu",
+"region": "Southern Asia",
+"lat": 28,
+"lon": 84,
+"primary_iata": "KTM"
+},
+{
+"code": "NR",
+"name": "Nauru",
+"names": [
+"Naoero",
+"Nauru",
+"Pleasant Island",
+"Republic of Nauru",
+"Ripublik Naoero"
+],
+"demonyms": [
+"nauruan"
+],
+"capital": "Yaren",
+"region": "Micronesia",
+"lat": -0.5333,
+"lon": 166.9167,
+"primary_iata": "INU"
+},
+{
+"code": "NU",
+"name": "Niue",
+"names": [
+"Niue"
+],
+"demonyms": [
+"niuean"
+],
+"capital": "Alofi",
+"region": "Polynesia",
+"lat": -19.0333,
+"lon": -169.8667,
+"primary_iata": "IUE"
+},
+{
+"code": "NZ",
+"name": "New Zealand",
+"names": [
+"Aotearoa",
+"New Zealand"
+],
+"demonyms": [
+"new zealander"
+],
+"capital": "Wellington",
+"region": "Australia and New Zealand",
+"lat": -41,
+"lon": 174,
+"primary_iata": "AKL"
+},
+{
+"code": "OM",
+"name": "Oman",
+"names": [
+"Oman",
+"Salṭanat ʻUmān",
+"Sultanate of Oman"
+],
+"demonyms": [
+"omani"
+],
+"capital": "Muscat",
+"region": "Western Asia",
+"lat": 21,
+"lon": 57,
+"primary_iata": "MCT"
+},
+{
+"code": "PA",
+"name": "Panama",
+"names": [
+"Panama",
+"Republic of Panama",
+"República de Panamá"
+],
+"demonyms": [
+"panamanian"
+],
+"capital": "Panama City",
+"region": "Central America",
+"lat": 9,
+"lon": -80,
+"primary_iata": "PTY"
+},
+{
+"code": "PE",
+"name": "Peru",
+"names": [
+"Peru",
+"Republic of Peru",
+"República del Perú"
+],
+"demonyms": [
+"peruvian"
+],
+"capital": "Lima",
+"region": "South America",
+"lat": -10,
+"lon": -76,
+"primary_iata": "LIM"
+},
+{
+"code": "PF",
+"name": "French Polynesia",
+"names": [
+"French Polynesia",
+"Polynésie française",
+"Pōrīnetia Farāni"
+],
+"demonyms": [
+"french polynesian"
+],
+"capital": "Papeetē",
+"region": "Polynesia",
+"lat": -15,
+"lon": -140,
+"primary_iata": "PPT"
+},
+{
+"code": "PG",
+"name": "Papua New Guinea",
+"names": [
+"Independen Stet bilong Papua Niugini",
+"Independent State of Papua New Guinea",
+"Papua New Guinea"
+],
+"demonyms": [
+"papua new guinean"
+],
+"capital": "Port Moresby",
+"region": "Melanesia",
+"lat": -6,
+"lon": 147,
+"primary_iata": "POM"
+},
+{
+"code": "PH",
+"name": "Philippines",
+"names": [
+"Philippines",
+"Republic of the Philippines",
+"Repúblika ng Pilipinas"
+],
+"demonyms": [
+"filipino"
+],
+"capital": "Manila",
+"region": "South-Eastern Asia",
+"lat": 13,
+"lon": 122,
+"primary_iata": "MNL"
+},
+{
+"code": "PK",
+"name": "Pakistan",
+"names": [
+"Islamic Republic of Pakistan",
+"Islāmī Jumhūriya'eh Pākistān",
+"Pakistan",
+"Pākistān"
+],
+"demonyms": [
+"pakistani"
+],
+"capital": "Islamabad",
+"region": "Southern Asia",
+"lat": 30,
+"lon": 70,
+"primary_iata": "KHI"
+},
+{
+"code": "PL",
+"name": "Poland",
+"names": [
+"Poland",
+"Republic of Poland",
+"Rzeczpospolita Polska"
+],
+"demonyms": [
+"polish"
+],
+"capital": "Warsaw",
+"region": "Central Europe",
+"lat": 52,
+"lon": 20,
+"primary_iata": "WAW"
+},
+{
+"code": "PM",
+"name": "Saint Pierre and Miquelon",
+"names": [
+"Collectivité territoriale de Saint-Pierre-et-Miquelon",
+"Saint Pierre and Miquelon"
+],
+"demonyms": [
+"saint-pierrais, miquelonnais"
+],
+"capital": "Saint-Pierre",
+"region": "North America",
+"lat": 46.8333,
+"lon": -56.3333,
+"primary_iata": "FSP"
+},
+{
+"code": "PN",
+"name": "Pitcairn Islands",
+"names": [
+"Pitcairn",
+"Pitcairn Group of Islands",
+"Pitcairn Henderson Ducie and Oeno Islands",
+"Pitcairn Islands"
+],
+"demonyms": [
+"pitcairn islander"
+],
+"capital": "Adamstown",
+"region": "Polynesia",
+"lat": -25.0667,
+"lon": -130.1,
+"primary_iata": null
+},
+{
+"code": "PR",
+"name": "Puerto Rico",
+"names": [
+"Commonwealth of Puerto Rico",
+"Estado Libre Asociado de Puerto Rico",
+"Puerto Rico"
+],
+"demonyms": [
+"puerto rican"
+],
+"capital": "San Juan",
+"region": "Caribbean",
+"lat": 18.25,
+"lon": -66.5,
+"primary_iata": "SJU"
+},
+{
+"code": "PS",
+"name": "Palestine",
+"names": [
+"Dawlat Filasṭin",
+"Palestine",
+"Palestine, State of",
+"State of Palestine"
+],
+"demonyms": [
+"palestinian"
+],
+"capital": "Ramallah",
+"region": "Western Asia",
+"lat": 31.9,
+"lon": 35.2,
+"primary_iata": null
+},
+{
+"code": "PT",
+"name": "Portugal",
+"names": [
+"Portugal",
+"Portuguesa",
+"Portuguese Republic",
+"República Portuguesa"
+],
+"demonyms": [
+"portuguese"
+],
+"capital": "Lisbon",
+"region": "Southern Europe",
+"lat": 39.5,
+"lon": -8,
+"primary_iata": "LIS"
+},
+{
+"code": "PW",
+"name": "Palau",
+"names": [
+"Beluu er a Belau",
+"Palau",
+"Republic of Palau"
+],
+"demonyms": [
+"palauan"
+],
+"capital": "Ngerulmud",
+"region": "Micronesia",
+"lat": 7.5,
+"lon": 134.5,
+"primary_iata": "ROR"
+},
+{
+"code": "PY",
+"name": "Paraguay",
+"names": [
+"Paraguay",
+"Republic of Paraguay",
+"República del Paraguay",
+"Tetã Paraguái"
+],
+"demonyms": [
+"paraguayan"
+],
+"capital": "Asunción",
+"region": "South America",
+"lat": -23,
+"lon": -58,
+"primary_iata": "ASU"
+},
+{
+"code": "QA",
+"name": "Qatar",
+"names": [
+"Dawlat Qaṭar",
+"Qatar",
+"State of Qatar"
+],
+"demonyms": [
+"qatari"
+],
+"capital": "Doha",
+"region": "Western Asia",
+"lat": 25.5,
+"lon": 51.25,
+"primary_iata": "DOH"
+},
+{
+"code": "RE",
+"name": "Réunion",
+"names": [
+"Reunion",
+"Réunion",
+"Réunion Island"
+],
+"demonyms": [
+"réunionese"
+],
+"capital": "Saint-Denis",
+"region": "Eastern Africa",
+"lat": -21.15,
+"lon": 55.5,
+"primary_iata": "ZSE"
+},
+{
+"code": "RO",
+"name": "Romania",
+"names": [
+"Romania",
+"România",
+"Roumania",
+"Rumania"
+],
+"demonyms": [
+"romanian"
+],
+"capital": "Bucharest",
+"region": "Southeast Europe",
+"lat": 46,
+"lon": 25,
+"primary_iata": "BBU"
+},
+{
+"code": "RS",
+"name": "Serbia",
+"names": [
+"Republic of Serbia",
+"Republika Srbija",
+"Serbia",
+"Srbija",
+"Република Србија",
+"Србија"
+],
+"demonyms": [
+"serbian"
+],
+"capital": "Belgrade",
+"region": "Southeast Europe",
+"lat": 44,
+"lon": 21,
+"primary_iata": "BEG"
+},
+{
+"code": "RU",
+"name": "Russia",
+"names": [
+"Russia",
+"Russian Federation",
+"Российская Федерация"
+],
+"demonyms": [
+"russian"
+],
+"capital": "Moscow",
+"region": "Eastern Europe",
+"lat": 60,
+"lon": 100,
+"primary_iata": "DME"
+},
+{
+"code": "RW",
+"name": "Rwanda",
+"names": [
+"Republic of Rwanda",
+"Repubulika y'u Rwanda",
+"Rwanda",
+"République du Rwanda"
+],
+"demonyms": [
+"rwandan"
+],
+"capital": "Kigali",
+"region": "Eastern Africa",
+"lat": -2,
+"lon": 30,
+"primary_iata": "KGL"
+},
+{
+"code": "SA",
+"name": "Saudi Arabia",
+"names": [
+"Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah",
+"Kingdom of Saudi Arabia",
+"Saudi",
+"Saudi Arabia"
+],
+"demonyms": [
+"saudi arabian"
+],
+"capital": "Riyadh",
+"region": "Western Asia",
+"lat": 25,
+"lon": 45,
+"primary_iata": "JED"
+},
+{
+"code": "SB",
+"name": "Solomon Islands",
+"names": [
+"Solomon Islands"
+],
+"demonyms": [
+"solomon islander"
+],
+"capital": "Honiara",
+"region": "Melanesia",
+"lat": -8,
+"lon": 159,
+"primary_iata": "HIR"
+},
+{
+"code": "SC",
+"name": "Seychelles",
+"names": [
+"Repiblik Sesel",
+"Republic of Seychelles",
+"République des Seychelles",
+"Seychelles"
+],
+"demonyms": [
+"seychellois"
+],
+"capital": "Victoria",
+"region": "Eastern Africa",
+"lat": -4.5833,
+"lon": 55.6667,
+"primary_iata": "SEZ"
+},
+{
+"code": "SD",
+"name": "Sudan",
+"names": [
+"Jumhūrīyat as-Sūdān",
+"Republic of the Sudan",
+"Sudan"
+],
+"demonyms": [
+"sudanese"
+],
+"capital": "Khartoum",
+"region": "Northern Africa",
+"lat": 15,
+"lon": 30,
+"primary_iata": "KRT"
+},
+{
+"code": "SE",
+"name": "Sweden",
+"names": [
+"Kingdom of Sweden",
+"Konungariket Sverige",
+"Sweden"
+],
+"demonyms": [
+"swedish"
+],
+"capital": "Stockholm",
+"region": "Northern Europe",
+"lat": 62,
+"lon": 15,
+"primary_iata": "ARN"
+},
+{
+"code": "SG",
+"name": "Singapore",
+"names": [
+"Republic of Singapore",
+"Republik Singapura",
+"Singapore",
+"Singapura",
+"新加坡共和国"
+],
+"demonyms": [
+"singaporean"
+],
+"capital": "Singapore",
+"region": "South-Eastern Asia",
+"lat": 1.3667,
+"lon": 103.8,
+"primary_iata": "SIN"
+},
+{
+"code": "SH",
+"name": "Saint Helena, Ascension and Tristan da Cunha",
+"names": [
+"Saint Helena",
+"Saint Helena, Ascension and Tristan da Cunha",
+"St. Helena, Ascension and Tristan da Cunha"
+],
+"demonyms": [
+"saint helenian"
+],
+"capital": "Jamestown",
+"region": "Western Africa",
+"lat": -15.95,
+"lon": -5.72,
+"primary_iata": "HLE"
+},
+{
+"code": "SI",
+"name": "Slovenia",
+"names": [
+"Republic of Slovenia",
+"Republika Slovenija",
+"Slovenia"
+],
+"demonyms": [
+"slovene"
+],
+"capital": "Ljubljana",
+"region": "Central Europe",
+"lat": 46.1167,
+"lon": 14.8167,
+"primary_iata": "LJU"
+},
+{
+"code": "SJ",
+"name": "Svalbard and Jan Mayen",
+"names": [
+"Svalbard and Jan Mayen",
+"Svalbard and Jan Mayen Islands",
+"Svalbard og Jan Mayen"
+],
+"demonyms": [
+"norwegian"
+],
+"capital": "Longyearbyen",
+"region": "Northern Europe",
+"lat": 78,
+"lon": 20,
+"primary_iata": null
+},
+{
+"code": "SK",
+"name": "Slovakia",
+"names": [
+"Slovak Republic",
+"Slovakia",
+"Slovenská republika"
+],
+"demonyms": [
+"slovak"
+],
+"capital": "Bratislava",
+"region": "Central Europe",
+"lat": 48.6667,
+"lon": 19.5,
+"primary_iata": "BTS"
+},
+{
+"code": "SL",
+"name": "Sierra Leone",
+"names": [
+"Republic of Sierra Leone",
+"Sierra Leone"
+],
+"demonyms": [
+"sierra leonean"
+],
+"capital": "Freetown",
+"region": "Western Africa",
+"lat": 8.5,
+"lon": -11.5,
+"primary_iata": "FNA"
+},
+{
+"code": "SM",
+"name": "San Marino",
+"names": [
+"Most Serene Republic of San Marino",
+"Repubblica di San Marino",
+"Republic of San Marino",
+"San Marino"
+],
+"demonyms": [
+"sammarinese"
+],
+"capital": "City of San Marino",
+"region": "Southern Europe",
+"lat": 43.7667,
+"lon": 12.4167,
+"primary_iata": null
+},
+{
+"code": "SN",
+"name": "Senegal",
+"names": [
+"Republic of Senegal",
+"République du Sénégal",
+"Senegal"
+],
+"demonyms": [
+"senegalese"
+],
+"capital": "Dakar",
+"region": "Western Africa",
+"lat": 14,
+"lon": -14,
+"primary_iata": "DSS"
+},
+{
+"code": "SO",
+"name": "Somalia",
+"names": [
+"Federal Republic of Somalia",
+"Jamhuuriyadda Federaalka Soomaaliya",
+"Jumhūriyyat aṣ-Ṣūmāl al-Fiderāliyya",
+"Somalia",
+"aṣ-Ṣūmāl"
+],
+"demonyms": [
+"somali"
+],
+"capital": "Mogadishu",
+"region": "Eastern Africa",
+"lat": 10,
+"lon": 49,
+"primary_iata": "MGQ"
+},
+{
+"code": "SR",
+"name": "Suriname",
+"names": [
+"Republic of Suriname",
+"Republiek Suriname",
+"Sarnam",
+"Sranangron",
+"Suriname"
+],
+"demonyms": [
+"surinamer"
+],
+"capital": "Paramaribo",
+"region": "South America",
+"lat": 4,
+"lon": -56,
+"primary_iata": "PBM"
+},
+{
+"code": "SS",
+"name": "South Sudan",
+"names": [
+"Republic of South Sudan",
+"South Sudan"
+],
+"demonyms": [
+"south sudanese"
+],
+"capital": "Juba",
+"region": "Middle Africa",
+"lat": 7,
+"lon": 30,
+"primary_iata": "JUB"
+},
+{
+"code": "ST",
+"name": "São Tomé and Príncipe",
+"names": [
+"Democratic Republic of São Tomé and Príncipe",
+"República Democrática de São Tomé e Príncipe",
+"Sao Tome and Principe",
+"São Tomé and Príncipe"
+],
+"demonyms": [
+"sao tomean"
+],
+"capital": "São Tomé",
+"region": "Middle Africa",
+"lat": 1,
+"lon": 7,
+"primary_iata": "TMS"
+},
+{
+"code": "SV",
+"name": "El Salvador",
+"names": [
+"El Salvador",
+"Republic of El Salvador",
+"República de El Salvador"
+],
+"demonyms": [
+"salvadoran"
+],
+"capital": "San Salvador",
+"region": "Central America",
+"lat": 13.8333,
+"lon": -88.9167,
+"primary_iata": "SAL"
+},
+{
+"code": "SX",
+"name": "Sint Maarten",
+"names": [
+"Sint Maarten",
+"Sint Maarten (Dutch part)"
+],
+"demonyms": [
+"st. maartener"
+],
+"capital": "Philipsburg",
+"region": "Caribbean",
+"lat": 18.0333,
+"lon": -63.05,
+"primary_iata": "SXM"
+},
+{
+"code": "SY",
+"name": "Syria",
+"names": [
+"Al-Jumhūrīyah Al-ʻArabīyah As-Sūrīyah",
+"Syria",
+"Syrian Arab Republic"
+],
+"demonyms": [
+"syrian"
+],
+"capital": "Damascus",
+"region": "Western Asia",
+"lat": 35,
+"lon": 38,
+"primary_iata": "DAM"
+},
+{
+"code": "SZ",
+"name": "Eswatini",
+"names": [
+"Eswatini",
+"Kingdom of Eswatini",
+"Ngwane",
+"Swatini",
+"Swaziland",
+"Umbuso weSwatini",
+"weSwatini"
+],
+"demonyms": [
+"swazi"
+],
+"capital": "Lobamba",
+"region": "Southern Africa",
+"lat": -26.5,
+"lon": 31.5,
+"primary_iata": "SHO"
+},
+{
+"code": "TC",
+"name": "Turks and Caicos Islands",
+"names": [
+"Turks and Caicos Islands"
+],
+"demonyms": [
+"turks and caicos islander"
+],
+"capital": "Cockburn Town",
+"region": "Caribbean",
+"lat": 21.75,
+"lon": -71.5833,
+"primary_iata": "GDT"
+},
+{
+"code": "TD",
+"name": "Chad",
+"names": [
+"Chad",
+"Republic of Chad",
+"République du Tchad",
+"Tchad"
+],
+"demonyms": [
+"chadian"
+],
+"capital": "N'Djamena",
+"region": "Middle Africa",
+"lat": 15,
+"lon": 19,
+"primary_iata": "NDJ"
+},
+{
+"code": "TF",
+"name": "French Southern and Antarctic Lands",
+"names": [
+"French Southern Territories",
+"French Southern and Antarctic Lands",
+"Territory of the French Southern and Antarctic Lands"
+],
+"demonyms": [
+"french"
+],
+"capital": "Port-aux-Français",
+"region": "Antarctic",
+"lat": -49.25,
+"lon": 69.167,
+"primary_iata": null
+},
+{
+"code": "TG",
+"name": "Togo",
+"names": [
+"République Togolaise",
+"Togo",
+"Togolese",
+"Togolese Republic"
+],
+"demonyms": [
+"togolese"
+],
+"capital": "Lomé",
+"region": "Western Africa",
+"lat": 8,
+"lon": 1.1667,
+"primary_iata": "LFW"
+},
+{
+"code": "TH",
+"name": "Thailand",
+"names": [
+"Kingdom of Thailand",
+"Prathet",
+"Ratcha Anachak Thai",
+"Thai",
+"Thailand",
+"ราชอาณาจักรไทย"
+],
+"demonyms": [
+"thai"
+],
+"capital": "Bangkok",
+"region": "South-Eastern Asia",
+"lat": 15,
+"lon": 100,
+"primary_iata": "BKK"
+},
+{
+"code": "TJ",
+"name": "Tajikistan",
+"names": [
+"Republic of Tajikistan",
+"Tajikistan",
+"Toçikiston",
+"Çumhuriyi Toçikiston",
+"Ҷумҳурии Тоҷикистон"
+],
+"demonyms": [
+"tadzhik"
+],
+"capital": "Dushanbe",
+"region": "Central Asia",
+"lat": 39,
+"lon": 71,
+"primary_iata": "DYU"
+},
+{
+"code": "TK",
+"name": "Tokelau",
+"names": [
+"Tokelau"
+],
+"demonyms": [
+"tokelauan"
+],
+"capital": "Fakaofo",
+"region": "Polynesia",
+"lat": -9,
+"lon": -172,
+"primary_iata": null
+},
+{
+"code": "TL",
+"name": "Timor-Leste",
+"names": [
+"Democratic Republic of Timor-Leste",
+"East Timor",
+"República Democrática de Timor-Leste",
+"Repúblika Demokrátika Timór-Leste",
+"Timor",
+"Timor Lorosae",
+"Timor-Leste",
+"Timór Lorosa'e"
+],
+"demonyms": [
+"east timorese"
+],
+"capital": "Dili",
+"region": "South-Eastern Asia",
+"lat": -8.8333,
+"lon": 125.9167,
+"primary_iata": "DIL"
+},
+{
+"code": "TM",
+"name": "Turkmenistan",
+"names": [
+"Turkmenistan"
+],
+"demonyms": [
+"turkmen"
+],
+"capital": "Ashgabat",
+"region": "Central Asia",
+"lat": 40,
+"lon": 60,
+"primary_iata": "ASB"
+},
+{
+"code": "TN",
+"name": "Tunisia",
+"names": [
+"Republic of Tunisia",
+"Tunisia",
+"Tunisian Republic",
+"al-Jumhūriyyah at-Tūnisiyyah"
+],
+"demonyms": [
+"tunisian"
+],
+"capital": "Tunis",
+"region": "Northern Africa",
+"lat": 34,
+"lon": 9,
+"primary_iata": "TUN"
+},
+{
+"code": "TO",
+"name": "Tonga",
+"names": [
+"Kingdom of Tonga",
+"Tonga"
+],
+"demonyms": [
+"tongan"
+],
+"capital": "Nuku'alofa",
+"region": "Polynesia",
+"lat": -20,
+"lon": -175,
+"primary_iata": "TBU"
+},
+{
+"code": "TR",
+"name": "Türkiye",
+"names": [
+"Republic of Turkey",
+"Republic of Türkiye",
+"Turkiye",
+"Türkiye",
+"Türkiye Cumhuriyeti"
+],
+"demonyms": [
+"turkish"
+],
+"capital": "Ankara",
+"region": "Western Asia",
+"lat": 39,
+"lon": 35,
+"primary_iata": "IST"
+},
+{
+"code": "TT",
+"name": "Trinidad and Tobago",
+"names": [
+"Republic of Trinidad and Tobago",
+"Trinidad and Tobago"
+],
+"demonyms": [
+"trinidadian"
+],
+"capital": "Port of Spain",
+"region": "Caribbean",
+"lat": 11,
+"lon": -61,
+"primary_iata": "POS"
+},
+{
+"code": "TV",
+"name": "Tuvalu",
+"names": [
+"Tuvalu"
+],
+"demonyms": [
+"tuvaluan"
+],
+"capital": "Funafuti",
+"region": "Polynesia",
+"lat": -8,
+"lon": 178,
+"primary_iata": "FUN"
+},
+{
+"code": "TW",
+"name": "Taiwan",
+"names": [
+"Chinese Taipei",
+"Republic of China",
+"Republic of China (Taiwan)",
+"Taiwan",
+"Táiwān",
+"Zhōnghuá Mínguó",
+"中華民國"
+],
+"demonyms": [
+"taiwanese"
+],
+"capital": "Taipei",
+"region": "Eastern Asia",
+"lat": 23.5,
+"lon": 121,
+"primary_iata": "TSA"
+},
+{
+"code": "TZ",
+"name": "Tanzania",
+"names": [
+"Jamhuri ya Muungano wa Tanzania",
+"Tanzania",
+"Tanzania, United Republic of",
+"United Republic of Tanzania"
+],
+"demonyms": [
+"tanzanian"
+],
+"capital": "Dodoma",
+"region": "Eastern Africa",
+"lat": -6,
+"lon": 35,
+"primary_iata": "ZNZ"
+},
+{
+"code": "UA",
+"name": "Ukraine",
+"names": [
+"Ukraine",
+"Ukrayina"
+],
+"demonyms": [
+"ukrainian"
+],
+"capital": "Kyiv",
+"region": "Eastern Europe",
+"lat": 49,
+"lon": 32,
+"primary_iata": null
+},
+{
+"code": "UG",
+"name": "Uganda",
+"names": [
+"Jamhuri ya Uganda",
+"Republic of Uganda",
+"Uganda"
+],
+"demonyms": [
+"ugandan"
+],
+"capital": "Kampala",
+"region": "Eastern Africa",
+"lat": 1,
+"lon": 32,
+"primary_iata": "EBB"
+},
+{
+"code": "UM",
+"name": "United States Minor Outlying Islands",
+"names": [
+"United States Minor Outlying Islands"
+],
+"demonyms": [
+"american islander"
+],
+"capital": null,
+"region": "North America",
+"lat": 19.3,
+"lon": 166.6333,
+"primary_iata": "AWK"
+},
+{
+"code": "US",
+"name": "United States",
+"names": [
+"United States",
+"United States of America"
+],
+"demonyms": [
+"american"
+],
+"capital": "Washington D.C.",
+"region": "North America",
+"lat": 38,
+"lon": -97,
+"primary_iata": "JFK"
+},
+{
+"code": "UY",
+"name": "Uruguay",
+"names": [
+"Oriental Republic of Uruguay",
+"República Oriental del Uruguay",
+"Uruguay"
+],
+"demonyms": [
+"uruguayan"
+],
+"capital": "Montevideo",
+"region": "South America",
+"lat": -33,
+"lon": -56,
+"primary_iata": "MVD"
+},
+{
+"code": "UZ",
+"name": "Uzbekistan",
+"names": [
+"O‘zbekiston Respublikasi",
+"Republic of Uzbekistan",
+"Uzbekistan",
+"Ўзбекистон Республикаси"
+],
+"demonyms": [
+"uzbekistani"
+],
+"capital": "Tashkent",
+"region": "Central Asia",
+"lat": 41,
+"lon": 64,
+"primary_iata": "TAS"
+},
+{
+"code": "VA",
+"name": "Vatican City",
+"names": [
+"Holy See (Vatican City State)",
+"Stato della Città del Vaticano",
+"Vatican",
+"Vatican City",
+"Vatican City State"
+],
+"demonyms": [
+"vatican"
+],
+"capital": "Vatican City",
+"region": "Southern Europe",
+"lat": 41.9,
+"lon": 12.45,
+"primary_iata": null
+},
+{
+"code": "VC",
+"name": "Saint Vincent and the Grenadines",
+"names": [
+"Saint Vincent and the Grenadines"
+],
+"demonyms": [
+"saint vincentian"
+],
+"capital": "Kingstown",
+"region": "Caribbean",
+"lat": 13.25,
+"lon": -61.2,
+"primary_iata": "SVD"
+},
+{
+"code": "VE",
+"name": "Venezuela",
+"names": [
+"Bolivarian Republic of Venezuela",
+"República Bolivariana de Venezuela",
+"Venezuela",
+"Venezuela, Bolivarian Republic of"
+],
+"demonyms": [
+"venezuelan"
+],
+"capital": "Caracas",
+"region": "South America",
+"lat": 8,
+"lon": -66,
+"primary_iata": "BLA"
+},
+{
+"code": "VG",
+"name": "British Virgin Islands",
+"names": [
+"British Virgin Islands",
+"Virgin Islands",
+"Virgin Islands, British"
+],
+"demonyms": [
+"virgin islander"
+],
+"capital": "Road Town",
+"region": "Caribbean",
+"lat": 18.4314,
+"lon": -64.6231,
+"primary_iata": "EIS"
+},
+{
+"code": "VI",
+"name": "United States Virgin Islands",
+"names": [
+"United States Virgin Islands",
+"Virgin Islands of the United States",
+"Virgin Islands, U.S."
+],
+"demonyms": [
+"virgin islander"
+],
+"capital": "Charlotte Amalie",
+"region": "Caribbean",
+"lat": 18.35,
+"lon": -64.9333,
+"primary_iata": "STT"
+},
+{
+"code": "VN",
+"name": "Vietnam",
+"names": [
+"Cộng hòa Xã hội chủ nghĩa Việt Nam",
+"Socialist Republic of Vietnam",
+"Viet Nam",
+"Vietnam"
+],
+"demonyms": [
+"vietnamese"
+],
+"capital": "Hanoi",
+"region": "South-Eastern Asia",
+"lat": 16.1667,
+"lon": 107.8333,
+"primary_iata": "SGN"
+},
+{
+"code": "VU",
+"name": "Vanuatu",
+"names": [
+"Republic of Vanuatu",
+"Ripablik blong Vanuatu",
+"République de Vanuatu",
+"Vanuatu"
+],
+"demonyms": [
+"ni-vanuatu"
+],
+"capital": "Port Vila",
+"region": "Melanesia",
+"lat": -16,
+"lon": 167,
+"primary_iata": "VLI"
+},
+{
+"code": "WF",
+"name": "Wallis and Futuna",
+"names": [
+"Territoire des îles Wallis et Futuna",
+"Territory of the Wallis and Futuna Islands",
+"Wallis and Futuna"
+],
+"demonyms": [
+"wallis and futuna islander"
+],
+"capital": "Mata-Utu",
+"region": "Polynesia",
+"lat": -13.3,
+"lon": -176.2,
+"primary_iata": "WLS"
+},
+{
+"code": "WS",
+"name": "Samoa",
+"names": [
+"Independent State of Samoa",
+"Malo Saʻoloto Tutoʻatasi o Sāmoa",
+"Samoa"
+],
+"demonyms": [
+"samoan"
+],
+"capital": "Apia",
+"region": "Polynesia",
+"lat": -13.5833,
+"lon": -172.3333,
+"primary_iata": "APW"
+},
+{
+"code": "XK",
+"name": "Kosovo",
+"names": [
+"Kosovo",
+"Republic of Kosovo",
+"Република Косово"
+],
+"demonyms": [
+"kosovar"
+],
+"capital": "Pristina",
+"region": "Southeast Europe",
+"lat": 42.6667,
+"lon": 21.1667,
+"primary_iata": "PRN"
+},
+{
+"code": "YE",
+"name": "Yemen",
+"names": [
+"Republic of Yemen",
+"Yemen",
+"Yemeni Republic",
+"al-Jumhūriyyah al-Yamaniyyah"
+],
+"demonyms": [
+"yemeni"
+],
+"capital": "Sana'a",
+"region": "Western Asia",
+"lat": 15,
+"lon": 48,
+"primary_iata": "GXF"
+},
+{
+"code": "YT",
+"name": "Mayotte",
+"names": [
+"Department of Mayotte",
+"Département de Mayotte",
+"Mayotte"
+],
+"demonyms": [
+"mahoran"
+],
+"capital": "Mamoudzou",
+"region": "Eastern Africa",
+"lat": -12.8333,
+"lon": 45.1667,
+"primary_iata": "DZA"
+},
+{
+"code": "ZA",
+"name": "South Africa",
+"names": [
+"Republic of South Africa",
+"South Africa",
+"Suid-Afrika"
+],
+"demonyms": [
+"south african"
+],
+"capital": "Pretoria",
+"region": "Southern Africa",
+"lat": -29,
+"lon": 24,
+"primary_iata": "JNB"
+},
+{
+"code": "ZM",
+"name": "Zambia",
+"names": [
+"Republic of Zambia",
+"Zambia"
+],
+"demonyms": [
+"zambian"
+],
+"capital": "Lusaka",
+"region": "Eastern Africa",
+"lat": -15,
+"lon": 30,
+"primary_iata": "LUN"
+},
+{
+"code": "ZW",
+"name": "Zimbabwe",
+"names": [
+"Republic of Zimbabwe",
+"Zimbabwe"
+],
+"demonyms": [
+"zimbabwean"
+],
+"capital": "Harare",
+"region": "Eastern Africa",
+"lat": -20,
+"lon": 30,
+"primary_iata": "HRE"
+}
+]

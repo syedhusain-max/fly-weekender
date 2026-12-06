@@ -31,9 +31,23 @@ class Phase2WebFlowTest extends TestCase
         $this->assertSame(0, SearchLog::query()->count());
     }
 
+    public function test_named_destinations_keep_the_correct_departure_and_distinguish_missing_data(): void
+    {
+        foreach (['Zimbabwe' => 'ZW', 'New Zealand' => 'NZ', 'Italy' => 'IT', 'China' => 'CN', 'Jeddah' => 'SA', 'Mumbai' => 'IN', 'from Mumbai to Dubai' => 'AE'] as $query => $country) {
+            $response = $this->get('/?'.http_build_query(['q' => $query]));
+            $response->assertOk();
+            $result = $response->viewData('result');
+            $this->assertSame($query === 'from Mumbai to Dubai' ? 'BOM' : 'DXB', $result['intent']->originIata, $query);
+            $this->assertSame($country, $result['target_check']['country_code'], $query);
+            if ($query === 'Zimbabwe') {
+                $response->assertSee('Entry requirements not verified for Zimbabwe')->assertSee('Flight price unavailable for Zimbabwe');
+            }
+        }
+    }
+
     public function test_natural_language_search_renders_editable_chips_and_excludes_visa_required(): void
     {
-        $response = $this->get('/?q=' . urlencode('I am in Dubai with an Indian passport, 3 days off next weekend, budget 1500 AED'));
+        $response = $this->get('/?q='.urlencode('I am in Dubai with an Indian passport, 3 days off next weekend, budget 1500 AED'));
 
         $response->assertOk();
         $response->assertSee('From: DXB');
@@ -54,7 +68,7 @@ class Phase2WebFlowTest extends TestCase
 
     public function test_manual_filter_mode_skips_ai_and_respects_visa_preference(): void
     {
-        $response = $this->get('/?' . http_build_query([
+        $response = $this->get('/?'.http_build_query([
             'mode' => 'manual',
             'origin_iata' => 'DXB',
             'passport_country' => 'IN',

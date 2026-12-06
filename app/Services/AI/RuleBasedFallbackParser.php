@@ -5,6 +5,7 @@ namespace App\Services\AI;
 use App\Contracts\IntentParserInterface;
 use App\Data\SearchIntentDTO;
 use App\Models\Airport;
+use App\Support\WorldGeo;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 
@@ -395,7 +396,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
         if (! preg_match('/^[A-Z]{3}$/', $originCandidate)) {
             $mapped = self::ORIGIN_ALIASES[strtolower($originCandidate)] ?? null;
             $originCandidate = $mapped ?? 'DXB';
-            $notes[] = 'Normalized invalid origin to ' . $originCandidate . '.';
+            $notes[] = 'Normalized invalid origin to '.$originCandidate.'.';
         }
         if (! Airport::query()->where('iata', $originCandidate)->exists()) {
             $originCandidate = 'DXB';
@@ -499,7 +500,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
 
         $clean = strtoupper(trim($rawTarget));
         if (! preg_match('/^[A-Z]{2}$/', $clean)) {
-            $clean = self::TARGET_COUNTRY_ALIASES[strtolower(trim($rawTarget))] ?? '';
+            $clean = self::TARGET_COUNTRY_ALIASES[strtolower(trim($rawTarget))] ?? WorldGeo::countryCodeForName($rawTarget) ?? '';
         }
 
         if ($clean === '' || ! preg_match('/^[A-Z]{2}$/', $clean)) {
@@ -552,22 +553,27 @@ class RuleBasedFallbackParser implements IntentParserInterface
     ): array {
         $originCountry = strtoupper((string) (Airport::query()->where('iata', $originIata)->value('country_code') ?? ''));
 
+        $exactCountry = WorldGeo::countryCodeForName($normalized);
+        if ($exactCountry !== null && $exactCountry !== $originCountry) {
+            return [$exactCountry, null];
+        }
+
         // Strip explicit origin preposition phrases and passport words so only destination mentions remain
         $cleaned = $normalized;
         foreach (array_keys(self::ORIGIN_ALIASES) as $alias) {
             $cleaned = preg_replace(
-                '/\b(?:from|living\s+in|live\s+in|staying\s+in|based\s+in|in|leaving(?:\s+from)?|departing(?:\s+from)?|flying\s+from|out\s+of)\s+(?:the\s+)?' . preg_quote($alias, '/') . '\b/i',
+                '/\b(?:from|living\s+in|live\s+in|staying\s+in|based\s+in|in|leaving(?:\s+from)?|departing(?:\s+from)?|flying\s+from|out\s+of)\s+(?:the\s+)?'.preg_quote($alias, '/').'\b/i',
                 ' ',
                 $cleaned
             ) ?? $cleaned;
-            $cleaned = preg_replace('/^' . preg_quote($alias, '/') . '\s+(?:to|departure|origin)\b/i', ' ', trim($cleaned)) ?? $cleaned;
+            $cleaned = preg_replace('/^'.preg_quote($alias, '/').'\s+(?:to|departure|origin)\b/i', ' ', trim($cleaned)) ?? $cleaned;
         }
         // Strip only the nationality/country word attached to "passport" (keep preceding destination words like "jeddah indian passport")
         foreach ([...array_keys(self::NATIONALITY_PASSPORT_ALIASES), ...array_keys(self::COUNTRY_NOUN_PASSPORT_ALIASES)] as $passportAlias) {
-            $cleaned = preg_replace('/\b' . preg_quote($passportAlias, '/') . '\s+(?:passports?|citizens?|nationals?|holders?)\b/i', ' ', $cleaned) ?? $cleaned;
+            $cleaned = preg_replace('/\b'.preg_quote($passportAlias, '/').'\s+(?:passports?|citizens?|nationals?|holders?)\b/i', ' ', $cleaned) ?? $cleaned;
         }
         foreach (array_keys(self::NATIONALITY_PASSPORT_ALIASES) as $nationality) {
-            $cleaned = preg_replace('/\b' . preg_quote($nationality, '/') . '\b/i', ' ', $cleaned) ?? $cleaned;
+            $cleaned = preg_replace('/\b'.preg_quote($nationality, '/').'\b/i', ' ', $cleaned) ?? $cleaned;
         }
         $cleaned = preg_replace('/\bpassports?\b/i', ' ', $cleaned) ?? $cleaned;
         $cleaned = preg_replace('/\bpassports?\s+[a-z]{2}\b/i', ' ', $cleaned) ?? $cleaned;
@@ -577,7 +583,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
             foreach ($matches[1] as $fragment) {
                 $fragment = trim($fragment);
                 foreach (self::TARGET_COUNTRY_ALIASES as $alias => $iso2) {
-                    if ($iso2 !== $originCountry && preg_match('/^' . preg_quote($alias, '/') . '\b/', $fragment)) {
+                    if ($iso2 !== $originCountry && preg_match('/^'.preg_quote($alias, '/').'\b/', $fragment)) {
                         return [$iso2, self::TARGET_CITY_IATA_ALIASES[$alias] ?? null];
                     }
                 }
@@ -589,9 +595,15 @@ class RuleBasedFallbackParser implements IntentParserInterface
             if ($iso2 === $originCountry) {
                 continue;
             }
-            if (preg_match('/\b' . preg_quote($alias, '/') . '\b/', $cleaned)) {
+            if (preg_match('/\b'.preg_quote($alias, '/').'\b/', $cleaned)) {
                 return [$iso2, self::TARGET_CITY_IATA_ALIASES[$alias] ?? null];
             }
+        }
+
+        // Pass 3: Every other country / city in the world, with typo tolerance ("zimbwabe", "new zealand", "new castle", "auckland")
+        $world = WorldGeo::findDestination($cleaned, $originCountry !== '' ? [$originCountry] : []);
+        if ($world !== null) {
+            return [$world[0], $world[1]];
         }
 
         return [
@@ -614,7 +626,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
             foreach ($matches[1] as $phrase) {
                 $phrase = trim($phrase);
                 foreach (self::ORIGIN_ALIASES as $city => $iata) {
-                    if (preg_match('/^' . preg_quote($city, '/') . '\b/', $phrase)) {
+                    if (preg_match('/^'.preg_quote($city, '/').'\b/', $phrase)) {
                         return $iata;
                     }
                 }
@@ -632,7 +644,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
             foreach ($matches[1] as $phrase) {
                 $phrase = trim($phrase);
                 foreach (self::ORIGIN_ALIASES as $city => $iata) {
-                    if ($phrase === $city || str_ends_with($phrase, ' ' . $city)) {
+                    if ($phrase === $city || str_ends_with($phrase, ' '.$city)) {
                         return $iata;
                     }
                 }
@@ -660,7 +672,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
         // Non-DXB cities without "from"/"in"/"to"/"departure" (e.g. "Mumbai", "Jeddah indian passport", "jeddah 2000 aed")
         // are destinations unless the query begins with "<hub> ... <passport> ... <days/nights>" as an open-ended getaway search.
         foreach (self::ORIGIN_ALIASES as $city => $iata) {
-            if (! preg_match('/\b' . preg_quote($city, '/') . '\b/', $withoutDest)) {
+            if (! preg_match('/\b'.preg_quote($city, '/').'\b/', $withoutDest)) {
                 continue;
             }
 
@@ -668,7 +680,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
                 return 'DXB';
             }
 
-            if (preg_match('/^' . preg_quote($city, '/') . '\b/', $plainStart) && $hasExplicitPassport && $hasExplicitDuration) {
+            if (preg_match('/^'.preg_quote($city, '/').'\b/', $plainStart) && $hasExplicitPassport && $hasExplicitDuration) {
                 return $iata;
             }
         }
@@ -688,7 +700,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
     {
         // Nationality adjectives ("indian", "pakistani", "filipino", "british", "emirati", etc.) always denote passport
         foreach (self::NATIONALITY_PASSPORT_ALIASES as $alias => $iso2) {
-            if (preg_match('/\b' . preg_quote($alias, '/') . '\b/', $normalized)) {
+            if (preg_match('/\b'.preg_quote($alias, '/').'\b/', $normalized)) {
                 return $iso2;
             }
         }
@@ -697,8 +709,8 @@ class RuleBasedFallbackParser implements IntentParserInterface
         foreach (self::COUNTRY_NOUN_PASSPORT_ALIASES as $alias => $iso2) {
             $quoted = preg_quote($alias, '/');
             if (
-                preg_match('/\b' . $quoted . '\s+(?:passports?|citizens?|nationals?|holders?)\b/i', $normalized)
-                || preg_match('/\b(?:passports?|citizens?|nationals?)\s+(?:of\s+|from\s+)?' . $quoted . '\b/i', $normalized)
+                preg_match('/\b'.$quoted.'\s+(?:passports?|citizens?|nationals?|holders?)\b/i', $normalized)
+                || preg_match('/\b(?:passports?|citizens?|nationals?)\s+(?:of\s+|from\s+)?'.$quoted.'\b/i', $normalized)
             ) {
                 return $iso2;
             }
