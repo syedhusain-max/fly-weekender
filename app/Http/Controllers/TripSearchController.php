@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Data\FlightOfferDTO;
 use App\Models\Airport;
 use App\Services\TripSearchOrchestrator;
+use App\Support\WorldGeo;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Http\Request;
@@ -107,6 +108,8 @@ class TripSearchController extends Controller
             $filters = array_merge(
                 $request->only([
                     'origin_iata',
+                    'target_country',
+                    'target_iata',
                     'passport_country',
                     'depart_date',
                     'trip_days',
@@ -198,11 +201,18 @@ class TripSearchController extends Controller
             ? ($originsMeta[$result['intent']->originIata] ?? $originsMeta['DXB'] ?? ['city' => 'Dubai', 'lat' => 25.2532, 'lon' => 55.3657])
             : ($originsMeta['DXB'] ?? ['city' => 'Dubai', 'lat' => 25.2532, 'lon' => 55.3657]);
 
+        $passportOptions = self::PASSPORTS;
+        foreach (WorldGeo::countries() as $country) {
+            $passportOptions[$country['code']] ??= $country['name'].' ('.$country['code'].')';
+        }
+        asort($passportOptions);
+
         return view('travel.index', [
             'result' => $result,
             'signedLinksByIata' => $signedLinksByIata,
             'airports' => $airports,
-            'passports' => self::PASSPORTS,
+            'passports' => $passportOptions,
+            'companionOptions' => self::PASSPORTS,
             'passportFlags' => self::PASSPORT_FLAGS,
             'sampleQueries' => self::SAMPLE_QUERIES,
             'popularLandingRoutes' => self::POPULAR_LANDING_ROUTES,
@@ -242,8 +252,8 @@ class TripSearchController extends Controller
             $weekends[] = [
                 'depart_date' => $dep->toDateString(),
                 'return_date' => $ret->toDateString(),
-                'label' => $dep->format('M j') . '–' . $ret->format('j'),
-                'sublabel' => $dep->format('D') . '–' . $ret->format('D'),
+                'label' => $dep->format('M j').'–'.$ret->format('j'),
+                'sublabel' => $dep->format('D').'–'.$ret->format('D'),
                 'tier' => $meta['tier'],
                 'tag' => $meta['tag'],
                 'price_hint' => $meta['price_hint'],

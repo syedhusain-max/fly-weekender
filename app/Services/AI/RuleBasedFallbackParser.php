@@ -440,6 +440,10 @@ class RuleBasedFallbackParser implements IntentParserInterface
         }
 
         $passportCandidate = strtoupper(trim((string) ($candidate['passport_country'] ?? 'IN')));
+        if ($parserUsed === 'gemini' && preg_match($this->passportPhrasePattern(), $rawQuery, $passportMatch)) {
+            $name = WorldGeo::normalize($passportMatch[1]);
+            $passportCandidate = WorldGeo::countryCodeForName($name) ?? WorldGeo::demonymIndex()[$name];
+        }
         if (! preg_match('/^[A-Z]{2}$/', $passportCandidate)) {
             $lowerPassport = strtolower($passportCandidate);
             $passportCandidate = self::NATIONALITY_PASSPORT_ALIASES[$lowerPassport]
@@ -606,7 +610,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
         }
 
         // Strip explicit origin preposition phrases and passport words so only destination mentions remain
-        $cleaned = $normalized;
+        $cleaned = preg_replace($this->passportPhrasePattern(), ' ', $normalized) ?? $normalized;
         foreach (array_keys(self::ORIGIN_ALIASES) as $alias) {
             $cleaned = preg_replace(
                 '/\b(?:from|living\s+in|live\s+in|staying\s+in|based\s+in|in|leaving(?:\s+from)?|departing(?:\s+from)?|flying\s+from|out\s+of)\s+(?:the\s+)?'.preg_quote($alias, '/').'\b/i',
@@ -743,8 +747,25 @@ class RuleBasedFallbackParser implements IntentParserInterface
         return null;
     }
 
+    private function passportPhrasePattern(): string
+    {
+        static $pattern = null;
+        if ($pattern === null) {
+            $names = array_keys(WorldGeo::countryNameIndex() + WorldGeo::demonymIndex());
+            usort($names, static fn (string $a, string $b): int => strlen($b) <=> strlen($a));
+            $pattern = '/\b('.implode('|', array_map(static fn (string $name): string => preg_quote($name, '/'), $names)).')\s+passports?\b/iu';
+        }
+
+        return $pattern;
+    }
+
     private function extractPassport(string $normalized): ?string
     {
+        if (preg_match($this->passportPhrasePattern(), $normalized, $match)) {
+            $name = WorldGeo::normalize($match[1]);
+
+            return WorldGeo::countryCodeForName($name) ?? WorldGeo::demonymIndex()[$name];
+        }
         // Nationality adjectives ("indian", "pakistani", "filipino", "british", "emirati", etc.) always denote passport
         foreach (self::NATIONALITY_PASSPORT_ALIASES as $alias => $iso2) {
             if (preg_match('/\b'.preg_quote($alias, '/').'\b/', $normalized)) {

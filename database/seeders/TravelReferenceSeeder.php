@@ -413,6 +413,8 @@ class TravelReferenceSeeder extends Seeder
             ['AE', 'SA', 'JED', 'visa_free', 90, 'GCC citizen freedom of movement — enter with valid Emirates ID or passport.', 'https://ksavisa.sa/'],
             ['QA', 'SA', 'JED', 'visa_free', 90, 'GCC citizen freedom of movement.', 'https://ksavisa.sa/'],
             ['KW', 'SA', 'JED', 'visa_free', 90, 'GCC citizen freedom of movement.', 'https://ksavisa.sa/'],
+            ['BH', 'SA', 'JED', 'visa_free', null, 'GCC citizen entry with a valid national ID or passport.', 'https://ksavisa.sa/'],
+            ['OM', 'SA', 'JED', 'visa_free', null, 'GCC citizen entry with a valid national ID or passport.', 'https://ksavisa.sa/'],
             ['GB', 'SA', 'JED', 'evisa', 90, 'Eligible for instant Saudi Tourist eVisa or Visa on Arrival (valid 1 year, multiple entry).', 'https://ksavisa.sa/'],
             ['US', 'SA', 'JED', 'evisa', 90, 'Eligible for instant Saudi Tourist eVisa or Visa on Arrival (valid 1 year, multiple entry).', 'https://ksavisa.sa/'],
             ['CA', 'SA', 'JED', 'evisa', 90, 'Eligible for instant Saudi Tourist eVisa or Visa on Arrival (valid 1 year, multiple entry).', 'https://ksavisa.sa/'],

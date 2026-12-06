@@ -37,6 +37,8 @@
 
     $baseManualParams = [
         'mode' => 'manual',
+        'target_country' => $intent?->targetCountry,
+        'target_iata' => $intent?->targetIata,
         'origin_iata' => $activeOrigin,
         'passport_country' => $activePassport,
         'depart_date' => $activeDepart,
@@ -931,6 +933,8 @@
                     <a
                         href="{{ $buildFilterUrl([
                             'holiday' => '1',
+                            'target_country' => null,
+                            'target_iata' => null,
                             'origin_iata' => $hol['origin_iata'],
                             'depart_date' => $hol['depart_date'],
                             'trip_days' => $hol['trip_days'],
@@ -998,6 +1002,10 @@
             class="fw-bottom-sheet"
         >
             <input type="hidden" name="mode" value="manual">
+            @if ($intent?->targetCountry)
+                <input type="hidden" name="target_country" value="{{ $intent->targetCountry }}">
+                <input type="hidden" name="target_iata" value="{{ $intent->targetIata }}">
+            @endif
 
             <div class="sm:hidden flex justify-center pt-2.5 pb-1">
                 <span class="w-9 h-1 rounded-full bg-paper-3"></span>
@@ -1129,7 +1137,7 @@
                 <div class="space-y-2">
                     <span class="block text-xs font-semibold text-muted">Travel Together (optional companion passports — intersects shared access)</span>
                     <div class="flex flex-wrap gap-1.5">
-                        @foreach (array_keys($passports) as $cCode)
+                        @foreach (array_keys($companionOptions) as $cCode)
                             <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-rule bg-paper cursor-pointer min-h-[36px]">
                                 <input
                                     type="checkbox"

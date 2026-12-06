@@ -206,7 +206,9 @@ class VisaEligibilityService
         }
 
         if ($hasGccResidency) {
-            $this->applyUnlockSet($mergedByIata, self::GCC_RESIDENCY_UNLOCKS, 'gcc_residency', $originUpper, $originCountry);
+            $coveredCountries = $allDbRules->pluck('destination_country')->all();
+            $gccRules = array_filter(self::GCC_RESIDENCY_UNLOCKS, static fn (array $entry): bool => $entry['country'] === 'SA' || in_array($entry['country'], $coveredCountries, true));
+            $this->applyUnlockSet($mergedByIata, $gccRules, 'gcc_residency', $originUpper, $originCountry);
         }
 
         if ($hasUsUkSchengenVisa) {
@@ -370,8 +372,10 @@ class VisaEligibilityService
 
         if ($destIata !== null) {
             $iataUpper = strtoupper($destIata);
-            if ($hasGccResidency && isset(self::GCC_RESIDENCY_UNLOCKS[$iataUpper])) {
-                $unlock = self::GCC_RESIDENCY_UNLOCKS[$iataUpper];
+            $gccUnlock = $target === 'SA' ? self::GCC_RESIDENCY_UNLOCKS['JED']
+                : ($rule !== null ? (self::GCC_RESIDENCY_UNLOCKS[$iataUpper] ?? null) : null);
+            if ($hasGccResidency && $gccUnlock !== null) {
+                $unlock = $gccUnlock;
                 if ($this->statusRank($unlock['status']) > $this->statusRank($status)) {
                     $status = $unlock['status'];
                     $maxStay = $unlock['max_stay'];
@@ -394,8 +398,8 @@ class VisaEligibilityService
                 }
             }
 
-            if (! $hasGccResidency && isset(self::GCC_RESIDENCY_UNLOCKS[$iataUpper])) {
-                $canUnlockWithGcc = $this->statusRank(self::GCC_RESIDENCY_UNLOCKS[$iataUpper]['status']) > $this->statusRank($status);
+            if (! $hasGccResidency && $gccUnlock !== null) {
+                $canUnlockWithGcc = $this->statusRank($gccUnlock['status']) > $this->statusRank($status);
             }
             if (! $hasUsUkSchengenVisa && isset(self::US_UK_SCHENGEN_UNLOCKS[$iataUpper])) {
                 $canUnlockWithVisa = $this->statusRank(self::US_UK_SCHENGEN_UNLOCKS[$iataUpper]['status']) > $this->statusRank($status);

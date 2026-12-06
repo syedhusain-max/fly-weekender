@@ -32,6 +32,21 @@ class Phase2WebFlowTest extends TestCase
         $this->assertSame(0, SearchLog::query()->count());
     }
 
+    public function test_residency_toggle_keeps_the_named_destination_and_worldwide_passport(): void
+    {
+        $page = $this->get('/?q='.urlencode('Jeddah, Brazilian passport, budget 2000 AED, 2 adults, 1 child'))->assertOk();
+        $initial = $page->viewData('result');
+        $this->assertSame('BR', $initial['intent']->passportCountry);
+        $this->assertFalse($initial['target_check']['eligible']);
+        $doc = HTMLDocument::createFromString($page->getContent(), LIBXML_NOERROR);
+        $link = $doc->querySelector('a.fw-chip-amber')->getAttribute('href');
+        $result = $this->get($link)->assertOk()->assertSee('GCC ID Unlock')->viewData('result');
+        $this->assertSame('BR', $result['intent']->passportCountry);
+        $this->assertSame(3, $result['intent']->passengers);
+        $this->assertSame('JED', $result['target_check']['destination_iata']);
+        $this->assertSame('gcc_residency', $result['target_check']['unlocked_by']);
+    }
+
     public function test_selecting_a_holiday_opens_named_results_with_the_current_travelers(): void
     {
         $this->travelTo(now()->setDate(2026, 12, 6));
