@@ -25,6 +25,7 @@ class Phase5LaunchReadinessTest extends TestCase
 
     public function test_travelpayouts_provider_formats_known_airline_codes(): void
     {
+        $this->travelTo('2026-12-07');
         config()->set('travel.travelpayouts.api_token', 'test-token');
 
         Http::fake([
@@ -36,14 +37,18 @@ class Phase5LaunchReadinessTest extends TestCase
                         'price' => 500,
                         'airline' => 'WY',
                         'transfers' => 0,
-                        'duration' => 70,
+                        'duration_to' => 70,
+                        'departure_at' => '2026-12-11T10:00:00+04:00',
+                        'return_at' => '2026-12-14T18:00:00+04:00',
                     ],
                     [
                         'destination' => 'TBS',
                         'price' => 980,
                         'airline' => 'FZ',
                         'transfers' => 0,
-                        'duration' => 210,
+                        'duration_to' => 210,
+                        'departure_at' => '2026-12-11T10:00:00+04:00',
+                        'return_at' => '2026-12-14T18:00:00+04:00',
                     ],
                 ],
             ], 200),
@@ -103,7 +108,7 @@ class Phase5LaunchReadinessTest extends TestCase
             'error_code' => 'gemini_http_error',
         ]);
 
-        $tmpFile = storage_path('framework/testing/eval_export_' . uniqid('', true) . '.json');
+        $tmpFile = storage_path('framework/testing/eval_export_'.uniqid('', true).'.json');
 
         try {
             $this->artisan('travel:export-failures', ['--output' => $tmpFile])
@@ -121,55 +126,89 @@ class Phase5LaunchReadinessTest extends TestCase
 
     public function test_specific_country_question_for_visa_required_australia_shows_direct_answer_and_alternatives(): void
     {
-        $response = $this->get('/?q=' . urlencode('I am in Dubai with an Indian passport, 10 days off, budget 5500 AED can i go to australia?'));
+        $response = $this->get('/?q='.urlencode('I am in Dubai with an Indian passport, 10 days off, budget 5500 AED can i go to australia?'));
 
         $response->assertOk();
         $response->assertSee('Advance Visa Required for Australia (AU)', false);
         $response->assertSee('Visitor Visa (Subclass 600)', false);
         $response->assertSee('https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600', false);
-        $response->assertSee('Visa-Free, VOA &amp; eVisa Alternatives You Can Book Right Now', false);
+        $response->assertSee('Visa-Free, VOA &amp; eVisa Alternatives', false);
         $response->assertSee('Muscat');
         $response->assertSee('Bangkok');
     }
 
     public function test_specific_country_question_for_eligible_thailand_shows_yes_banner(): void
     {
-        $response = $this->get('/?q=' . urlencode('Can I go to Thailand from Dubai with an Indian passport for 5 days under 2500 AED?'));
+        $response = $this->get('/?q='.urlencode('Can I go to Thailand from Dubai with an Indian passport for 5 days under 2500 AED?'));
 
         $response->assertOk();
         $response->assertSee('Yes &mdash; Thailand (TH) is Visa-Free for IN Passports', false);
         $response->assertSee('Bangkok');
     }
 
-    public function test_travelpayouts_provider_falls_back_to_month_search_when_exact_dates_are_sparse(): void
+    public function test_only_exact_date_round_trips_are_priced(): void
     {
+        $this->travelTo('2026-12-07');
+        config()->set('travel.flight_provider', 'auto');
         config()->set('travel.travelpayouts.api_token', 'test-token');
+        $fare = ['airline' => 'WY', 'transfers' => 0, 'return_transfers' => 1, 'departure_at' => '2026-12-11T10:00:00+04:00'];
+        Http::fake(['api.travelpayouts.com/*' => Http::response(['currency' => 'sar', 'data' => [
+            ['destination' => 'MCT', 'price' => 900, 'return_at' => '2026-12-18T10:00:00+04:00', 'link' => '/search/DXB1112MCT18121?t=x'] + $fare,
+            ['destination' => 'BKK', 'price' => 100, 'return_at' => '2026-12-14T10:00:00+04:00'] + $fare,
+            ['destination' => 'TBS', 'price' => 100] + $fare,
+        ]])]);
 
-        Http::fake([
-            'api.travelpayouts.com/*' => Http::sequence()
-                ->push([
-                    'success' => true,
-                    'data' => [
-                        ['destination' => 'MLE', 'price' => 2410, 'airline' => 'FZ', 'transfers' => 1, 'duration' => 800],
-                    ],
-                ], 200)
-                ->push([
-                    'success' => true,
-                    'data' => [
-                        ['destination' => 'MCT', 'price' => 939, 'airline' => 'WY', 'transfers' => 0, 'duration' => 70],
-                        ['destination' => 'BKK', 'price' => 2310, 'airline' => 'WY', 'transfers' => 0, 'duration' => 380],
-                        ['destination' => 'TBS', 'price' => 1290, 'airline' => 'FZ', 'transfers' => 0, 'duration' => 210],
-                    ],
-                ], 200),
-        ]);
+        $response = $this->get('/?q='.urlencode('1 week from Dubai, Indian passport, 2 adults, budget 2000 SAR'))->assertOk();
 
-        $intent = app(RuleBasedFallbackParser::class)->parse('Dubai Indian passport 10 days 5500 AED');
-        $offers = app(TravelpayoutsFlightProvider::class)->search($intent, ['MLE', 'MCT', 'BKK', 'TBS']);
+        $result = $response->viewData('result');
+        $byIata = collect($result['recommendations'])->keyBy('offer.destinationIata');
+        $this->assertSame('MCT', $result['best_pick']['iata']);
+        $this->assertSame(1800.0, $byIata['MCT']->offer->price);
+        $this->assertSame(1, $byIata['MCT']->offer->transfers);
+        $this->assertStringContainsString('/search/DXB1112MCT18122?', $byIata['MCT']->affiliateLinks['flight']);
+        $this->assertNull($byIata['BKK']->offer->price);
+        $this->assertNull($byIata['TBS']->offer->price);
+        Http::assertSentCount(1);
+    }
 
-        $this->assertCount(4, $offers);
-        Http::assertSentCount(2);
-        $this->assertSame('Oman Air (WY)', $offers[0]->airline);
-        $this->assertSame('MCT', $offers[0]->destinationIata);
+    public function test_fares_in_an_unexpected_currency_are_discarded(): void
+    {
+        $this->travelTo('2026-12-07');
+        config()->set('travel.travelpayouts.api_token', 'test-token');
+        Http::fake(['api.travelpayouts.com/*' => Http::response(['currency' => 'rub', 'data' => [
+            ['destination' => 'MCT', 'price' => 900, 'departure_at' => '2026-12-11', 'return_at' => '2026-12-14'],
+        ]])]);
+        $intent = app(RuleBasedFallbackParser::class)->parse('Dubai Indian passport 3 days');
+
+        $this->assertSame([], app(TravelpayoutsFlightProvider::class)->search($intent, ['MCT']));
+    }
+
+    public function test_entry_rules_are_withdrawn_when_they_do_not_cover_the_trip(): void
+    {
+        $this->travelTo('2026-12-07');
+        $iatas = fn (string $query): array => collect($this->get('/?mode=manual&origin_iata=DXB&passport_country=IN&'.$query)->assertOk()
+            ->viewData('result')['recommendations'])->pluck('offer.destinationIata')->all();
+
+        $this->assertContains('KUL', $iatas('depart_date=2026-12-11&trip_days=7'));
+        $this->assertNotContains('KUL', $iatas('depart_date=2026-12-28&trip_days=7'));
+        $this->assertContains('ALA', $iatas('depart_date=2026-12-11&trip_days=14'));
+        $this->assertNotContains('ALA', $iatas('depart_date=2026-12-11&trip_days=15'));
+        $this->get('/?mode=manual&origin_iata=DXB&passport_country=IN&target_country=MY&depart_date=2027-01-15&trip_days=3')
+            ->assertSee('Entry requirements not verified for Malaysia')
+            ->assertSee('only confirmed through 2026-12-31');
+    }
+
+    public function test_residency_based_entry_is_conditional(): void
+    {
+        $result = $this->get('/?mode=manual&origin_iata=DXB&passport_country=IN&trip_days=3&has_gcc_residency=1')
+            ->assertOk()
+            ->assertSee('Depends on the profession on your residence permit')
+            ->viewData('result');
+
+        $rules = collect($result['recommendations'])->keyBy('offer.destinationIata');
+        $this->assertNotEmpty($rules['MCT']->visaRule['conditions']);
+        $this->assertSame('evisa', $rules['BAH']->visaRule['status']);
+        $this->assertSame([], $rules['BKK']->visaRule['conditions']);
     }
 
     public function test_passenger_parser_counts_adults_plus_age_qualified_child_accurately(): void
@@ -189,7 +228,7 @@ class Phase5LaunchReadinessTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Tbilisi');
-        $response->assertSee('GCC ID Unlock');
+        $response->assertSee('Needs GCC residency');
     }
 
     public function test_us_uk_schengen_visa_unlocks_turkey_evisa_for_indian_passport(): void
@@ -198,7 +237,7 @@ class Phase5LaunchReadinessTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Istanbul');
-        $response->assertSee('Visa Unlock');
+        $response->assertSee('Needs US/UK/Schengen visa');
     }
 
     public function test_multi_passport_group_intersection_returns_shared_destinations_only(): void
@@ -207,7 +246,7 @@ class Phase5LaunchReadinessTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Bangkok');
-        $response->assertSee('Group OK:');
+        $response->assertSee('Entry by passport:');
         $response->assertDontSee('Paris');
         $response->assertDontSee('(CDG)');
     }
@@ -237,22 +276,22 @@ class Phase5LaunchReadinessTest extends TestCase
         $this->assertSame('SA', $intent->targetCountry);
         $this->assertSame('JED', $intent->targetIata);
 
-        $lockedResponse = $this->get('/?q=' . urlencode('jeddah with indian passport from dubai, budget 5000 aed'));
+        $lockedResponse = $this->get('/?q='.urlencode('jeddah with indian passport from dubai, budget 5000 aed'));
         $lockedResponse->assertOk();
         $lockedResponse->assertSee('Advance Visa Required for Saudi Arabia (SA)', false);
         $lockedResponse->assertSee('Jeddah');
-        $lockedResponse->assertSee('Unlock Jeddah', false);
+        $lockedResponse->assertSee('Check Jeddah', false);
         $lockedResponse->assertSee('Muscat');
         $lockedResponse->assertSee('Bangkok');
 
-        $unlockedResponse = $this->get('/?q=' . urlencode('jeddah with indian passport from dubai, budget 5000 aed') . '&has_gcc_residency=1');
+        $unlockedResponse = $this->get('/?q='.urlencode('jeddah with indian passport from dubai, budget 5000 aed').'&has_gcc_residency=1');
         $unlockedResponse->assertOk();
-        $unlockedResponse->assertSee('Yes &mdash; Saudi Arabia (SA) is eVisa for IN Passports', false);
-        $unlockedResponse->assertSee('GCC ID Unlock');
+        $unlockedResponse->assertSee('Maybe &mdash; Saudi Arabia (SA) offers eVisa to IN Passports if you meet the conditions', false);
+        $unlockedResponse->assertSee('Needs GCC residency');
         $unlockedResponse->assertSee('Jeddah');
     }
 
-    public function test_resilient_flight_provider_falls_back_to_fixtures_when_travelpayouts_returns_empty_in_auto_mode(): void
+    public function test_destinations_are_listed_without_prices_when_the_fare_partner_fails(): void
     {
         config()->set('travel.flight_provider', 'auto');
         config()->set('travel.travelpayouts.api_token', 'bad-token');
@@ -261,12 +300,16 @@ class Phase5LaunchReadinessTest extends TestCase
             'api.travelpayouts.com/*' => Http::response(['error' => 'Unauthorized'], 401),
         ]);
 
-        $response = $this->get('/?q=' . urlencode('jeddah with a budget of 2000 aed from dubai'));
+        $response = $this->get('/?q='.urlencode('jeddah with a budget of 2000 aed from dubai'));
 
         $response->assertOk();
         $response->assertSee('From: DXB');
         $response->assertSee('Muscat');
-        $response->assertDontSee('0 Eligible Weekend Trips');
+        $response->assertDontSee('0 Possible Trips');
+        $response->assertSee('No recent fare for these dates');
+        $response->assertDontSee('Best Match');
+        $response->assertDontSee('420 AED');
+        $this->getJson('/health')->assertJsonPath('fare_partner', 'http_401');
     }
 
     public function test_conversational_passengers_and_dhs_currency_parsing(): void
@@ -303,18 +346,18 @@ class Phase5LaunchReadinessTest extends TestCase
     public function test_bare_jeddah_and_mumbai_searches_stay_from_dxb_and_rank_target_city_first(): void
     {
         // 1. "Jeddah indian passport" (base passport) keeps From: DXB and surfaces Saudi Arabia banner + 1-tap GCC unlock
-        $jeddahBase = $this->get('/?q=' . urlencode('Jeddah indian passport'));
+        $jeddahBase = $this->get('/?q='.urlencode('Jeddah indian passport'));
         $jeddahBase->assertOk();
         $jeddahBase->assertSee('From: DXB');
         $jeddahBase->assertDontSee('From: JED');
         $jeddahBase->assertSee('Advance Visa Required for Saudi Arabia (SA)', false);
-        $jeddahBase->assertSee('Unlock Jeddah', false);
+        $jeddahBase->assertSee('Check Jeddah', false);
 
         // 2. "Jeddah indian passport" with UAE/GCC Residency ranks Jeddah (JED) #1
-        $jeddahUnlocked = $this->get('/?q=' . urlencode('Jeddah indian passport') . '&has_gcc_residency=1');
+        $jeddahUnlocked = $this->get('/?q='.urlencode('Jeddah indian passport').'&has_gcc_residency=1');
         $jeddahUnlocked->assertOk();
         $jeddahUnlocked->assertSee('From: DXB');
-        $jeddahUnlocked->assertSee('Yes &mdash; Saudi Arabia (SA) is eVisa for IN Passports', false);
+        $jeddahUnlocked->assertSee('Maybe &mdash; Saudi Arabia (SA) offers eVisa to IN Passports if you meet the conditions', false);
         $jeddahUnlocked->assertSee('Jeddah');
         $jeddahUnlocked->assertSee('(JED)');
 

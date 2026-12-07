@@ -28,7 +28,7 @@ class TravelSmokeTestCommand extends Command
             }
 
             if ($missing !== []) {
-                $this->error('Live mode requires credentials in .env: ' . implode(', ', $missing));
+                $this->error('Live mode requires credentials in .env: '.implode(', ', $missing));
                 $this->line('See docs/api-setup.md for free setup instructions.');
 
                 return self::FAILURE;
@@ -54,7 +54,7 @@ class TravelSmokeTestCommand extends Command
                 ['Visa Preference', $intent->visaPreference],
                 ['Direct Only', $intent->directOnly ? 'Yes' : 'No'],
                 ['Passengers', (string) $intent->passengers],
-                ['Parser Used', $intent->parserUsed . ($intent->hadFallback ? ' (fallback)' : '')],
+                ['Parser Used', $intent->parserUsed.($intent->hadFallback ? ' (fallback)' : '')],
                 ['Provider Used', $result['provider_used']],
                 ['Cache Hit', $result['cache_hit'] ? 'Yes' : 'No'],
                 ['Latency', "{$result['latency_ms']} ms"],
@@ -63,7 +63,7 @@ class TravelSmokeTestCommand extends Command
         );
 
         if ($intent->notes !== []) {
-            $this->warn('Notes: ' . implode(' | ', $intent->notes));
+            $this->warn('Notes: '.implode(' | ', $intent->notes));
         }
 
         $recommendations = $result['recommendations'];
@@ -73,7 +73,7 @@ class TravelSmokeTestCommand extends Command
             return $isLive ? self::FAILURE : self::SUCCESS;
         }
 
-        $this->info("=== Matching Visa-Eligible Destinations ({$result['eligible_count']} eligible, " . count($recommendations) . ' offers) ===');
+        $this->info("=== Matching Visa-Eligible Destinations ({$result['eligible_count']} eligible, ".count($recommendations).' offers) ===');
         $rows = [];
         foreach (array_slice($recommendations, 0, 10) as $rec) {
             $offer = $rec->offer;
@@ -82,11 +82,11 @@ class TravelSmokeTestCommand extends Command
                 "{$offer->destinationCity} ({$offer->destinationIata})",
                 $visa['status'],
                 $visa['max_stay_days'] !== null ? "{$visa['max_stay_days']}d" : 'N/A',
-                "{$offer->price} {$offer->currency}",
+                $offer->price === null ? 'No fare' : "{$offer->price} {$offer->currency}",
                 $rec->fitsBudget ? 'YES' : 'OVER',
                 $offer->airline,
-                substr($rec->affiliateLinks['flight'], 0, 48) . '...',
-                substr($rec->affiliateLinks['esim'], 0, 42) . '...',
+                substr($rec->affiliateLinks['flight'], 0, 48).'...',
+                substr($rec->affiliateLinks['esim'], 0, 42).'...',
             ];
         }
 
@@ -104,4 +104,3 @@ class TravelSmokeTestCommand extends Command
         return self::SUCCESS;
     }
 }
-

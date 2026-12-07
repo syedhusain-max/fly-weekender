@@ -151,6 +151,7 @@ class TravelFoundationTest extends TestCase
 
     public function test_travelpayouts_flight_provider_maps_strict_dtos(): void
     {
+        $this->travelTo('2026-12-07');
         config()->set('travel.travelpayouts.api_token', 'test-tp-token');
 
         Http::fake([

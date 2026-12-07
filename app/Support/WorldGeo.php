@@ -147,7 +147,8 @@ class WorldGeo
     public static function demonymIndex(): array
     {
         if (self::$demonymIndex === null) {
-            self::$demonymIndex = [];
+            // Demonyms shared with a territory or smaller state resolve to the passport travelers normally mean.
+            self::$demonymIndex = ['american' => 'US', 'dutch' => 'NL', 'dominican' => 'DO'];
             foreach (self::countries() as $c) {
                 foreach ($c['demonyms'] ?? [] as $d) {
                     $key = self::normalize((string) $d);

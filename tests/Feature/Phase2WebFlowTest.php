@@ -40,7 +40,7 @@ class Phase2WebFlowTest extends TestCase
         $this->assertFalse($initial['target_check']['eligible']);
         $doc = HTMLDocument::createFromString($page->getContent(), LIBXML_NOERROR);
         $link = $doc->querySelector('a.fw-chip-amber')->getAttribute('href');
-        $result = $this->get($link)->assertOk()->assertSee('GCC ID Unlock')->viewData('result');
+        $result = $this->get($link)->assertOk()->assertSee('Needs GCC residency')->viewData('result');
         $this->assertSame('BR', $result['intent']->passportCountry);
         $this->assertSame(3, $result['intent']->passengers);
         $this->assertSame('JED', $result['target_check']['destination_iata']);

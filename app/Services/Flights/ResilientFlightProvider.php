@@ -3,6 +3,7 @@
 namespace App\Services\Flights;
 
 use App\Contracts\FlightProviderInterface;
+use App\Data\FlightOfferDTO;
 use App\Data\SearchIntentDTO;
 use Illuminate\Support\Facades\Log;
 
@@ -23,25 +24,17 @@ class ResilientFlightProvider implements FlightProviderInterface
     public function search(SearchIntentDTO $intent, array $destinationIatas): array
     {
         $offers = $this->primary->search($intent, $destinationIatas);
-        if ($offers !== []) {
-            $this->lastProviderUsed = 'travelpayouts';
+        $this->lastProviderUsed = $offers === [] && $destinationIatas !== [] ? $this->fallback->name() : $this->primary->name();
 
-            return $offers;
+        $pricedIatas = array_map(static fn (FlightOfferDTO $offer): string => $offer->destinationIata, $offers);
+        $unpricedIatas = array_values(array_diff($destinationIatas, $pricedIatas));
+        if ($unpricedIatas !== []) {
+            Log::info('travel.provider.unpriced_destinations', [
+                'origin' => $intent->originIata,
+                'destinations' => count($unpricedIatas),
+            ]);
         }
 
-        if ($destinationIatas === []) {
-            $this->lastProviderUsed = 'travelpayouts';
-
-            return [];
-        }
-
-        Log::info('travel.provider.resilient_fallback', [
-            'origin' => $intent->originIata,
-            'destinations' => count($destinationIatas),
-        ]);
-
-        $this->lastProviderUsed = 'fixture';
-
-        return $this->fallback->search($intent, $destinationIatas);
+        return [...$offers, ...$this->fallback->search($intent, $unpricedIatas)];
     }
 }

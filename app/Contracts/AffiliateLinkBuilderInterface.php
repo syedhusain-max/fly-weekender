@@ -11,6 +11,5 @@ interface AffiliateLinkBuilderInterface
      *
      * @return array{flight: string, hotel: string, esim: string, activity: string}
      */
-    public function buildLinks(FlightOfferDTO $offer, string $subId): array;
+    public function buildLinks(FlightOfferDTO $offer, string $subId, int $passengers = 1): array;
 }
-

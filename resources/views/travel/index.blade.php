@@ -110,7 +110,7 @@
                         </h1>
 
                         <p class="hidden sm:block text-base text-ink-2 leading-relaxed max-w-[60ch]">
-                            Verified visa-free, VOA, and eVisa weekend flights from Dubai, Abu Dhabi, Riyadh, and Doha.
+                            Visa-free, VOA, and eVisa weekend trips from Dubai, Abu Dhabi, Riyadh, and Doha.
                         </p>
 
                         {{-- Concentric Search Composer --}}
@@ -398,14 +398,14 @@
                             'country' => $rec->offer->destinationCountry,
                             'lat' => (float) $m['lat'],
                             'lon' => (float) $m['lon'],
-                            'price_label' => number_format($rec->offer->price, 0) . ' ' . $rec->offer->currency,
-                            'trip_total_label' => number_format($rec->estimatedTripTotal, 0) . ' ' . $rec->offer->currency,
+                            'price_label' => $rec->offer->priceLabel(),
+                            'trip_total_label' => $rec->estimatedTripTotal === null ? '—' : number_format($rec->estimatedTripTotal, 0) . ' ' . $rec->offer->currency,
                             'visa_status' => (string) ($rec->visaRule['status'] ?? 'visa_free'),
-                            'visa_label' => $visaLabels[$rec->visaRule['status'] ?? 'visa_free'] ?? 'Eligible',
-                            'stops_label' => $rec->offer->transfers === 0 ? 'Non-stop' : $rec->offer->transfers . ' stop',
+                            'visa_label' => (empty($rec->visaRule['conditions']) ? '' : 'Conditional: ') . ($visaLabels[$rec->visaRule['status'] ?? 'visa_free'] ?? 'Eligible'),
+                            'stops_label' => $rec->offer->price === null ? 'Stops not checked' : ($rec->offer->transfers === 0 ? 'Non-stop' : $rec->offer->transfers . ' stop'),
                             'duration' => $rec->offer->durationLabel(),
-                            'match_score' => $rec->matchScore,
-                            'is_best' => $idx === 0,
+                            'match_score' => $rec->offer->price === null ? null : $rec->matchScore,
+                            'is_best' => $bestPick !== null && $idx === 0,
                             'flight_url' => $signedLinksByIata[$iata]['flight'] ?? '#',
                         ];
                     }
@@ -430,10 +430,19 @@
                         <a href="#gcc-holidays" @click="$store.ui.setTab('holidays')" class="text-accent underline">Choose another holiday</a>
                     </header>
                 @endif
+                @foreach ($intent->notes as $note)
+                    @if (str_starts_with($note, 'Heads up:'))
+                        <p class="rounded-[10px] bg-warning-tint text-warning px-3 py-2 text-sm font-semibold">{{ $note }}</p>
+                    @endif
+                @endforeach
+                @if ($intent->passengers > \App\Services\Affiliate\TravelpayoutsLinkBuilder::MAX_PASSENGERS)
+                    <p class="rounded-[10px] bg-warning-tint text-warning px-3 py-2 text-sm font-semibold">Heads up: the booking partner searches up to {{ \App\Services\Affiliate\TravelpayoutsLinkBuilder::MAX_PASSENGERS }} travelers at a time. You will need to split your group.</p>
+                @endif
                 {{-- Direct Target Country Answer Banner --}}
                 @if ($targetCheck !== null)
                     @php
                         $tcEligible = (bool) ($targetCheck['eligible'] ?? false);
+                        $tcConditions = (array) ($targetCheck['conditions'] ?? []);
                         $tcName = (string) ($targetCheck['country_name'] ?? $targetCheck['country_code']);
                         $tcCode = (string) ($targetCheck['country_code'] ?? '');
                         $tcStatus = (string) ($targetCheck['status'] ?? 'unknown');
@@ -449,13 +458,15 @@
                             ? route('home', ['q' => $rawQuery, 'origin_iata' => $activeOrigin, 'passport_country' => $activePassport, 'has_gcc_residency' => $activeGccResidency ? 1 : 0, 'has_us_uk_schengen' => 1])
                             : $buildFilterUrl(['has_us_uk_schengen' => 1]);
                     @endphp
-                    <div class="rounded-[16px] border {{ $tcEligible ? 'bg-success-tint border-success/30' : 'bg-danger-tint border-danger/30' }} p-4 sm:p-5 space-y-3">
+                    <div class="rounded-[16px] border {{ $tcEligible && $tcConditions !== [] ? 'bg-warning-tint border-warning/30' : ($tcEligible ? 'bg-success-tint border-success/30' : 'bg-danger-tint border-danger/30') }} p-4 sm:p-5 space-y-3">
                         <div class="flex flex-wrap items-start justify-between gap-3">
                             <div class="space-y-1.5">
                                 @if ($tcEligible)
                                     <h2 class="text-lg sm:text-xl font-bold text-ink tracking-[-0.02em]">
                                         @if ($tcUnlockedBy === 'citizenship')
                                             Yes &mdash; {{ $tcName }} ({{ $tcCode }}) is Citizen Entry for {{ $intent->passportCountry }} Passports
+                                        @elseif ($tcConditions !== [])
+                                            Maybe &mdash; {{ $tcName }} ({{ $tcCode }}) offers {{ $tcStatusLabel }} to {{ $intent->passportCountry }} Passports if you meet the conditions
                                         @else
                                             Yes &mdash; {{ $tcName }} ({{ $tcCode }}) is {{ $tcStatusLabel }} for {{ $intent->passportCountry }} Passports
                                         @endif
@@ -471,11 +482,11 @@
 
                                 @if ($tcUnlockedBy === 'gcc_residency')
                                     <span class="inline-flex items-center rounded-full bg-warning-tint text-warning px-2.5 py-0.5 text-xs font-semibold">
-                                        GCC ID Unlock
+                                        Needs GCC residency
                                     </span>
                                 @elseif ($tcUnlockedBy === 'us_uk_schengen')
                                     <span class="inline-flex items-center rounded-full bg-accent/15 text-accent px-2.5 py-0.5 text-xs font-semibold">
-                                        Visa Unlock
+                                        Needs US/UK/Schengen visa
                                     </span>
                                 @elseif ($tcUnlockedBy === 'citizenship')
                                     <span class="inline-flex items-center rounded-full bg-success-tint text-success px-2.5 py-0.5 text-xs font-semibold">
@@ -487,16 +498,24 @@
                                     <p class="text-sm text-ink-2 max-w-[76ch] leading-relaxed">{{ $targetCheck['notes'] }}</p>
                                 @endif
 
+                                @if ($tcEligible && $tcConditions !== [])
+                                    <ul class="list-disc pl-5 text-sm text-ink-2 max-w-[76ch]">
+                                        @foreach ($tcConditions as $condition)
+                                            <li>{{ $condition }}</li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+
                                 @if (!$tcEligible && ($tcCanUnlockGcc || $tcCanUnlockVisa))
                                     <div class="flex flex-wrap items-center gap-2 pt-1">
                                         @if ($tcCanUnlockGcc)
                                             <a href="{{ $gccUnlockHref }}" class="btn-primary py-2 px-3.5 text-xs">
-                                                I hold UAE / GCC Residency &mdash; Unlock {{ $tcDestCity }}
+                                                I hold UAE / GCC Residency &mdash; Check {{ $tcDestCity }}
                                             </a>
                                         @endif
                                         @if ($tcCanUnlockVisa)
                                             <a href="{{ $visaUnlockHref }}" class="btn-quiet py-2 px-3.5 text-xs">
-                                                I hold US / UK / Schengen Visa &mdash; Unlock {{ $tcDestCity }}
+                                                I hold US / UK / Schengen Visa &mdash; Check {{ $tcDestCity }}
                                             </a>
                                         @endif
                                     </div>
@@ -509,7 +528,7 @@
                                             {{ $targetCheck['source_url'] }}
                                         </a>
                                         @if (!empty($targetCheck['verified_at']))
-                                            &middot; Verified {{ $targetCheck['verified_at'] }}
+                                            &middot; Rule last reviewed {{ $targetCheck['verified_at'] }}
                                         @endif
                                     </p>
                                 @endif
@@ -517,10 +536,14 @@
 
                             @if (isset($targetCheck['offer'], $targetCheck['signed_links']))
                                 <div class="fw-surface-card px-4 py-3 text-right shrink-0">
-                                    <p class="text-xs text-muted">Indicative flight to {{ $targetCheck['destination_city'] ?? $tcName }}</p>
+                                    @if ($targetCheck['offer']->price === null)
+                                        <p class="text-xs text-muted">Flight price unavailable for {{ $tcName }}.</p>
+                                    @else
+                                        <p class="text-xs text-muted">Recent partner fare to {{ $targetCheck['destination_city'] ?? $tcName }}</p>
                                     <p class="text-xl font-bold text-ink tabular-nums mt-0.5">
-                                        {{ number_format($targetCheck['offer']->price, 0) }} {{ $targetCheck['offer']->currency }}
+                                        {{ $targetCheck['offer']->priceLabel() }}
                                     </p>
+                                    @endif
                                     <a href="{{ $targetCheck['signed_links']['flight'] }}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-accent hover:underline">
                                         Check flight
                                     </a>
@@ -532,7 +555,7 @@
 
                         @if (!$tcEligible && !empty($recommendations))
                             <p class="text-xs sm:text-sm font-semibold text-ink pt-2.5 border-t border-rule">
-                                Visa-Free, VOA &amp; eVisa Alternatives You Can Book Right Now
+                                Visa-Free, VOA &amp; eVisa Alternatives
                             </p>
                         @endif
                     </div>
@@ -547,22 +570,25 @@
                                     Best Match &middot; {{ $bestPick['match_score'] }}%
                                 </span>
                                 @if (($bestPick['unlocked_by'] ?? null) === 'gcc_residency')
-                                    <span class="rounded-full bg-warning-tint text-warning px-2.5 py-0.5 text-[11px] font-semibold">GCC ID Unlock</span>
+                                    <span class="rounded-full bg-warning-tint text-warning px-2.5 py-0.5 text-[11px] font-semibold">Needs GCC residency</span>
                                 @elseif (($bestPick['unlocked_by'] ?? null) === 'us_uk_schengen')
-                                    <span class="rounded-full bg-accent/12 text-accent px-2.5 py-0.5 text-[11px] font-semibold">Visa Unlock</span>
+                                    <span class="rounded-full bg-accent/12 text-accent px-2.5 py-0.5 text-[11px] font-semibold">Needs US/UK/Schengen visa</span>
                                 @endif
                             </div>
                             <p class="text-base sm:text-lg font-bold text-ink tracking-[-0.02em]">
                                 {{ $bestPick['city'] }} <span class="mono-code text-xs font-medium text-muted">({{ $bestPick['iata'] }})</span> &mdash; {{ $bestPick['reason'] }}
                             </p>
+                            @if ($bestPick['conditions'] !== [])
+                                <p class="text-xs font-semibold text-warning">Entry has conditions. Check them before booking.</p>
+                            @endif
                             <p class="text-xs text-ink-2 tabular-nums">
-                                Flight <strong class="text-ink">{{ number_format($bestPick['flight_price'], 0) }} {{ $bestPick['currency'] }}</strong>
+                                Recent partner fare <strong class="text-ink">{{ number_format($bestPick['flight_price'], 0) }} {{ $bestPick['currency'] }}</strong>
                                 &middot; Est. {{ $intent->tripDays }}-day trip total:
                                 <strong class="text-ink">{{ number_format($bestPick['trip_total'], 0) }} {{ $bestPick['currency'] }}</strong>
                             </p>
                         </div>
                         <a href="#card-{{ $bestPick['iata'] }}" class="btn-quiet shrink-0 self-start md:self-center">
-                            View deal
+                            View trip
                         </a>
                     </div>
                 @endif
@@ -571,7 +597,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h2 class="text-lg sm:text-xl font-bold text-ink tracking-[-0.02em]">
-                            {{ count($recommendations) }} Eligible Weekend Trips
+                            {{ count($recommendations) }} Possible Trips
                             @if (!empty($intent->companionPassports))
                                 <span class="text-sm font-medium text-accent">
                                     (Shared by {{ implode(' + ', $intent->allPassports()) }})
@@ -579,7 +605,7 @@
                             @endif
                         </h2>
                         <p class="text-xs text-muted tabular-nums mt-0.5">
-                            {{ $result['eligible_count'] }} verified visa-eligible hubs &middot; {{ $result['latency_ms'] }} ms &middot; {{ $result['cache_hit'] ? 'Cached' : 'Live' }} ({{ $result['provider_used'] }})
+                            Fares are recent partner prices for your exact dates. Confirm the final price and entry rules before booking.
                             @if ($intent->hadFallback)
                                 &middot; <span>Graceful Fallback Active: deterministic parser</span>
                             @endif
@@ -612,7 +638,8 @@
                                     $rule = $rec->visaRule;
                                     $status = (string) ($rule['status'] ?? 'visa_free');
                                     $statusLabel = $visaLabels[$status] ?? 'Eligible';
-                                    $badgeClass = match ($status) {
+                                    $conditions = (array) ($rule['conditions'] ?? []);
+                                    $badgeClass = $conditions !== [] ? 'fw-badge-evisa' : match ($status) {
                                         'visa_free' => 'fw-badge-vf',
                                         'visa_on_arrival' => 'fw-badge-voa',
                                         default => 'fw-badge-evisa',
@@ -624,15 +651,13 @@
                                     $unlockedBy = $rule['unlocked_by'] ?? null;
                                     $cardKey = $offer->originIata . '-' . $iata . '-' . $intent->departDate;
                                     $waText = sprintf(
-                                        "Weekend trip from %s: %s (%s) - %s. Flight from %s %s (est. total %s %s for %d days, %s to %s). %s",
+                                        "Trip from %s: %s (%s) - %s%s. Flight: %s (%d days, %s to %s). %s",
                                         $offer->originIata,
                                         $offer->destinationCity,
                                         $iata,
                                         $statusLabel,
-                                        number_format($offer->price, 0),
-                                        $offer->currency,
-                                        number_format($rec->estimatedTripTotal, 0),
-                                        $offer->currency,
+                                        $conditions !== [] ? ' (conditions apply)' : '',
+                                        $offer->priceLabel(),
                                         $intent->tripDays,
                                         $intent->departDate,
                                         $intent->returnDate,
@@ -643,9 +668,9 @@
                                         'iata' => $iata,
                                         'city' => $offer->destinationCity,
                                         'photo' => $photo,
-                                        'visaLabel' => $statusLabel,
+                                        'visaLabel' => ($conditions !== [] ? 'Conditional: ' : '') . $statusLabel,
                                         'dates' => $intent->departDate . ' (' . $intent->tripDays . 'd)',
-                                        'priceLabel' => number_format($offer->price, 0) . ' ' . $offer->currency,
+                                        'priceLabel' => $offer->priceLabel(),
                                         'flightUrl' => $links['flight'] ?? '#',
                                     ];
                                 @endphp
@@ -670,12 +695,12 @@
 
                                         <div class="absolute top-2.5 left-2.5 right-14 flex flex-wrap gap-1.5">
                                             <span class="fw-media-badge {{ $badgeClass }}">
-                                                {{ $statusLabel }}@if(!empty($rule['max_stay_days'])) &middot; {{ $rule['max_stay_days'] }}d @endif
+                                                {{ $conditions !== [] ? 'Conditional: ' : '' }}{{ $statusLabel }}@if(!empty($rule['max_stay_days'])) &middot; {{ $rule['max_stay_days'] }}d @endif
                                             </span>
                                             @if ($unlockedBy === 'gcc_residency')
-                                                <span class="fw-media-badge fw-badge-unlock">GCC ID Unlock</span>
+                                                <span class="fw-media-badge fw-badge-unlock">Needs GCC residency</span>
                                             @elseif ($unlockedBy === 'us_uk_schengen')
-                                                <span class="fw-media-badge fw-badge-unlock">Visa Unlock</span>
+                                                <span class="fw-media-badge fw-badge-unlock">Needs US/UK/Schengen visa</span>
                                             @endif
                                         </div>
 
@@ -700,31 +725,47 @@
                                                     {{ $offer->destinationCity }}
                                                     <span class="mono-code text-xs font-medium text-muted">({{ $iata }})</span>
                                                 </h3>
-                                                <p class="text-xs text-muted mt-0.5 truncate">{{ $offer->destinationCountry }} &middot; {{ $offer->airline }}</p>
+                                                <p class="text-xs text-muted mt-0.5 truncate">{{ $offer->destinationCountry }}{{ $offer->airline !== '' ? ' · ' . $offer->airline : '' }}</p>
                                             </div>
-                                            <span class="rounded-md bg-paper-3 px-2 py-0.5 text-[11px] font-bold text-ink tabular-nums shrink-0">
-                                                {{ $rec->matchScore }}% match
-                                            </span>
+                                            @if ($offer->price !== null)
+                                                <span class="rounded-md bg-paper-3 px-2 py-0.5 text-[11px] font-bold text-ink tabular-nums shrink-0">
+                                                    {{ $rec->matchScore }}% match
+                                                </span>
+                                            @endif
                                         </div>
 
                                         <p class="text-xs text-ink-2 leading-snug">{{ $rec->matchReason }}</p>
+
+                                        @if ($conditions !== [])
+                                            <ul class="rounded-[10px] bg-warning-tint px-3 py-2 pl-6 list-disc text-[11px] text-ink-2 space-y-0.5">
+                                                @foreach ($conditions as $condition)
+                                                    <li>{{ $condition }}</li>
+                                                @endforeach
+                                            </ul>
+                                        @endif
 
                                         {{-- Two-Column Tabular Cost Ledger --}}
                                         <div class="rounded-[10px] bg-paper-3 p-2.5 grid grid-cols-2 gap-3 tabular-nums">
                                             <div>
                                                 <span class="block text-[11px] font-medium text-muted">Flight ({{ $intent->passengers }} pax)</span>
                                                 <p class="text-lg font-bold text-ink mt-0.5 leading-tight">
-                                                    {{ number_format($offer->price, 0) }} <span class="text-xs font-semibold">{{ $offer->currency }}</span>
+                                                    {{ $offer->priceLabel() }}
                                                 </p>
+                                                @if ($offer->price === null)
+                                                    <span class="inline-block mt-0.5 text-[11px] text-muted">No recent fare for these dates</span>
+                                                @elseif ($intent->budgetAmount !== null)
                                                 <span class="inline-block mt-0.5 text-[11px] font-semibold {{ $rec->fitsBudget ? 'text-success' : 'text-warning' }}">
-                                                    {{ $rec->fitsBudget ? 'Within flight budget' : 'Above flight cap' }}
+                                                    {{ $rec->fitsBudget ? 'Within flight budget' : 'Above flight budget' }}
                                                 </span>
+                                                @else
+                                                    <span class="inline-block mt-0.5 text-[11px] text-muted">Recent partner fare</span>
+                                                @endif
                                             </div>
 
                                             <div class="border-l border-rule pl-3">
                                                 <span class="block text-[11px] font-medium text-muted">Est. total trip</span>
                                                 <p class="text-lg font-bold text-accent mt-0.5 leading-tight">
-                                                    {{ number_format($rec->estimatedTripTotal, 0) }} <span class="text-xs font-semibold">{{ $offer->currency }}</span>
+                                                    {{ $rec->estimatedTripTotal === null ? '—' : number_format($rec->estimatedTripTotal, 0) . ' ' . $offer->currency }}
                                                 </p>
                                                 <p class="text-[11px] text-muted mt-0.5 truncate">
                                                     Hotel ~{{ number_format($rec->estimatedHotelTotal, 0) }}
@@ -740,10 +781,10 @@
                                         {{-- Group Intersection Breakdown --}}
                                         @if (!empty($rec->groupVisaBreakdown))
                                             <div class="rounded-[10px] bg-accent/8 px-2.5 py-2 flex flex-wrap items-center gap-1.5 text-[11px]">
-                                                <span class="font-bold text-ink">Group OK:</span>
+                                                <span class="font-bold text-ink">Entry by passport:</span>
                                                 @foreach ($rec->groupVisaBreakdown as $pCode => $pRule)
                                                     <span class="rounded-md bg-paper px-2 py-0.5 font-semibold text-ink mono-code" style="box-shadow: var(--shadow-border);">
-                                                        {{ $pCode }}: {{ $visaLabels[$pRule['status'] ?? ''] ?? 'OK' }}
+                                                        {{ $pCode }}: {{ empty($pRule['conditions']) ? '' : 'Conditional ' }}{{ $visaLabels[$pRule['status'] ?? ''] ?? 'Check' }}
                                                     </span>
                                                 @endforeach
                                             </div>
@@ -777,10 +818,10 @@
                                                     <p class="text-[11px] text-muted">
                                                         Source:
                                                         <a href="{{ $rule['source_url'] }}" target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">
-                                                            Official Immigration Portal
+                                                            Official source
                                                         </a>
                                                         @if (!empty($rule['verified_at']))
-                                                            &middot; Verified {{ $rule['verified_at'] }}
+                                                            &middot; Rule last reviewed {{ $rule['verified_at'] }}
                                                         @endif
                                                     </p>
                                                 @endif
@@ -796,7 +837,7 @@
                                                     rel="noopener noreferrer"
                                                     class="btn-primary flex-1 min-h-[44px] text-xs sm:text-sm"
                                                 >
-                                                    <span>Book Flight</span>
+                                                    <span>{{ $offer->price === null ? 'Check price' : 'View flight' }}</span>
                                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                         <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
                                                     </svg>
@@ -814,10 +855,7 @@
                                                     <span>Share</span>
                                                 </a>
                                             </div>
-                                            <div class="grid grid-cols-3 gap-1.5 text-center">
-                                                <a href="{{ $links['hotel'] }}" target="_blank" rel="noopener noreferrer" class="rounded-[10px] bg-paper-3 hover:bg-paper-2 border border-rule min-h-[38px] inline-flex items-center justify-center text-xs font-semibold text-ink-2 hover:text-ink no-underline">
-                                                    Hotels
-                                                </a>
+                                            <div class="grid grid-cols-2 gap-1.5 text-center">
                                                 <a href="{{ $links['esim'] }}" target="_blank" rel="noopener noreferrer" class="rounded-[10px] bg-paper-3 hover:bg-paper-2 border border-rule min-h-[38px] inline-flex items-center justify-center text-xs font-semibold text-ink-2 hover:text-ink no-underline">
                                                     eSIM
                                                 </a>
@@ -878,15 +916,10 @@
             </section>
         @endif
 
-        {{-- UPCOMING WEEKEND FARE WINDOWS --}}
+        {{-- UPCOMING WEEKENDS --}}
         <section class="app-container py-7 sm:py-9">
             <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
-                <h2 class="text-lg sm:text-xl font-bold text-ink tracking-[-0.02em]">Upcoming weekend fare windows</h2>
-                <div class="flex items-center gap-3 text-xs font-medium text-muted">
-                    <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600"></span> Lowest</span>
-                    <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-600"></span> Fair</span>
-                    <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-600"></span> Peak</span>
-                </div>
+                <h2 class="text-lg sm:text-xl font-bold text-ink tracking-[-0.02em]">Upcoming weekends</h2>
             </div>
 
             <div class="flex gap-3 overflow-x-auto fw-scroll-x pb-2">
@@ -906,12 +939,8 @@
                     >
                         <div class="flex items-center justify-between gap-2">
                             <span class="font-bold text-sm text-ink">{{ $wk['label'] }}</span>
-                            <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md {{ $wk['tier'] === 'cheapest' ? 'bg-success-tint text-success' : ($wk['tier'] === 'peak' ? 'bg-danger-tint text-danger' : 'bg-warning-tint text-warning') }}">
-                                {{ $wk['tag'] }}
-                            </span>
                         </div>
                         <span class="text-xs text-muted">{{ $wk['sublabel'] }} &middot; 3 days</span>
-                        <span class="text-xs font-bold text-ink-2 tabular-nums mt-1">{{ $wk['price_hint'] }}</span>
                     </a>
                 @endforeach
             </div>
@@ -925,7 +954,7 @@
         <section class="app-container py-7 sm:py-9 border-t border-rule">
             <div class="mb-5">
                 <h2 class="text-lg sm:text-xl font-bold text-ink tracking-[-0.02em]">2026&ndash;2027 GCC public holiday escapes</h2>
-                <p class="text-sm text-ink-2 mt-1">Tap any regional break to pull visa-eligible weekend flights for your passport.</p>
+                <p class="text-sm text-ink-2 mt-1">Pick a break to see trips for your passport. Official dates and time off can change, so check before you book.</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
@@ -946,9 +975,6 @@
                                 <span class="mono-code text-[11px] font-semibold px-1.5 py-0.5 rounded bg-paper-3 text-ink-2">{{ $hol['origin_iata'] }}</span>
                                 <span>{{ $hol['country'] }}</span>
                             </span>
-                            <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold {{ $hol['tier'] === 'cheapest' ? 'bg-success-tint text-success' : ($hol['tier'] === 'peak' ? 'bg-danger-tint text-danger' : 'bg-warning-tint text-warning') }}">
-                                {{ $hol['tier_label'] }}
-                            </span>
                         </div>
                         <div>
                             <h3 class="text-base font-bold text-ink">{{ $hol['name'] }}</h3>
@@ -966,7 +992,7 @@
         <section class="app-container py-7 border-t border-rule">
             <div class="mb-4">
                 <h2 class="text-base sm:text-lg font-bold text-ink tracking-[-0.02em]">Popular Middle East &amp; global passport guides</h2>
-                <p class="text-xs sm:text-sm text-ink-2 mt-0.5">Direct visa-verified weekend flight boards by hub and citizenship.</p>
+                <p class="text-xs sm:text-sm text-ink-2 mt-0.5">Weekend trips by departure city and passport.</p>
             </div>
             <div class="flex flex-wrap gap-2">
                 @foreach ($popularLandingRoutes as $routeItem)
@@ -1076,7 +1102,7 @@
                         <div>
                             <label for="budget_currency" class="block text-xs font-semibold text-muted mb-1.5">Currency</label>
                             <select id="budget_currency" name="budget_currency" class="fw-input">
-                                @foreach (['AED', 'USD', 'EUR', 'GBP', 'INR'] as $curr)
+                                @foreach (['AED', 'USD', 'EUR', 'GBP', 'INR', 'SAR', 'QAR', 'KWD', 'BHD', 'OMR'] as $curr)
                                     <option value="{{ $curr }}" @selected($activeCurrency === $curr)>{{ $curr }}</option>
                                 @endforeach
                             </select>

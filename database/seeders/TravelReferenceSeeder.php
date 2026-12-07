@@ -193,7 +193,7 @@ class TravelReferenceSeeder extends Seeder
 
         $rules = [
             // Indian Passport (IN)
-            ['IN', 'TH', 'BKK', 'visa_free', 60, 'Visa-free entry under tourist exemption; confirm return ticket & funds.', 'https://www.thaievisa.go.th/'],
+            ['IN', 'TH', 'BKK', 'visa_free', 30, 'Visa-free entry under tourist exemption; confirm return ticket & funds.', 'https://www.thaievisa.go.th/'],
             ['IN', 'MY', 'KUL', 'visa_free', 30, 'Visa-free entry; complete MDAC online before arrival.', 'https://imigresen-online.imi.gov.my/mdac/main'],
             ['IN', 'MV', 'MLE', 'visa_on_arrival', 30, 'Free 30-day visa on arrival with hotel booking & IMUGA form.', 'https://immigration.gov.mv/'],
             ['IN', 'KZ', 'ALA', 'visa_free', 14, 'Visa-free up to 14 days per stay.', 'https://www.gov.kz/memleket/entities/mfa'],

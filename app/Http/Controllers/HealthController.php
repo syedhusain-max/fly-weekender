@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Airport;
 use App\Models\VisaRule;
 use App\Services\AI\GeminiIntentParser;
+use App\Services\Flights\TravelpayoutsFlightProvider;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 class HealthController extends Controller
@@ -25,6 +27,9 @@ class HealthController extends Controller
                 'visa_rules' => $visaRules,
                 'daily_gemini_calls' => GeminiIntentParser::dailyCallCount(),
                 'daily_gemini_cap' => (int) config('travel.gemini.daily_call_cap', 50),
+                'fare_partner' => trim((string) config('travel.travelpayouts.api_token', '')) === ''
+                    ? 'no_token'
+                    : Cache::get(TravelpayoutsFlightProvider::STATUS_CACHE_KEY, 'not_called_yet'),
                 'timestamp' => now()->toIso8601String(),
             ], $ok ? 200 : 503);
         } catch (\Throwable) {
@@ -36,4 +41,3 @@ class HealthController extends Controller
         }
     }
 }
-
