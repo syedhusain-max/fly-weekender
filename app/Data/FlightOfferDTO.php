@@ -11,7 +11,7 @@ readonly class FlightOfferDTO
         public string $destinationCountry,
         public string $departDate,
         public string $returnDate,
-        public float $price,
+        public ?float $price,
         public string $currency,
         public string $airline,
         public int $transfers,
@@ -22,8 +22,17 @@ readonly class FlightOfferDTO
         public bool $isLive,
     ) {}
 
+    public function priceLabel(): string
+    {
+        return $this->price === null ? 'Check price' : number_format($this->price, 0).' '.$this->currency;
+    }
+
     public function durationLabel(): string
     {
+        if ($this->durationMinutes <= 0) {
+            return '';
+        }
+
         $hours = intdiv($this->durationMinutes, 60);
         $mins = $this->durationMinutes % 60;
 
@@ -70,7 +79,7 @@ readonly class FlightOfferDTO
             destinationCountry: (string) $data['destination_country'],
             departDate: (string) $data['depart_date'],
             returnDate: (string) $data['return_date'],
-            price: (float) $data['price'],
+            price: isset($data['price']) ? (float) $data['price'] : null,
             currency: (string) $data['currency'],
             airline: (string) $data['airline'],
             transfers: (int) $data['transfers'],
@@ -82,4 +91,3 @@ readonly class FlightOfferDTO
         );
     }
 }
-

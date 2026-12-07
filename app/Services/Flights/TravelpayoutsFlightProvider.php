@@ -8,6 +8,8 @@ use App\Data\SearchIntentDTO;
 use App\Models\Airport;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -42,6 +44,8 @@ class TravelpayoutsFlightProvider implements FlightProviderInterface
         'AF' => 'Air France',
     ];
 
+    public const STATUS_CACHE_KEY = 'travel:fare_partner:status';
+
     public function name(): string
     {
         return 'travelpayouts';
@@ -63,56 +67,20 @@ class TravelpayoutsFlightProvider implements FlightProviderInterface
             ->keyBy('iata');
         $fetchedAt = CarbonImmutable::now()->toIso8601String();
 
-        [$exactRows, $exactOk] = $this->fetchRows($baseUrl, $token, $timeout, [
+        // Only exact-date round trips. Month-level and undated lookups return one-way fares for other dates.
+        $rows = $this->fetchRows($baseUrl, $token, $timeout, [
             'origin' => $intent->originIata,
             'departure_at' => $intent->departDate,
             'return_at' => $intent->returnDate,
+            'one_way' => 'false',
             'currency' => strtolower($intent->budgetCurrency),
             'sorting' => 'price',
             'direct' => $intent->directOnly ? 'true' : 'false',
             'unique' => 'true',
-            'limit' => 50,
+            'limit' => 1000,
         ]);
 
-        $offersByDest = $this->mapRowsToOffers($exactRows, $allowed, $airports, $intent, $fetchedAt);
-
-        // Sparse-date fallback: if exact date pair returns < 4 eligible routes, supplement from month-level fares
-        $monthOk = false;
-        if (count($offersByDest) < 4 && count($allowed) > count($offersByDest)) {
-            [$monthRows, $monthOk] = $this->fetchRows($baseUrl, $token, $timeout, [
-                'origin' => $intent->originIata,
-                'departure_at' => substr($intent->departDate, 0, 7),
-                'currency' => strtolower($intent->budgetCurrency),
-                'sorting' => 'price',
-                'direct' => $intent->directOnly ? 'true' : 'false',
-                'unique' => 'true',
-                'limit' => 100,
-            ]);
-
-            foreach ($this->mapRowsToOffers($monthRows, $allowed, $airports, $intent, $fetchedAt) as $dest => $offer) {
-                if (! isset($offersByDest[$dest])) {
-                    $offersByDest[$dest] = $offer;
-                }
-            }
-        }
-
-        // 3rd-tier undated route fare lookup when exact + month returned < 4 results despite API connectivity
-        if (($exactOk || $monthOk) && count($offersByDest) < 4 && count($allowed) > count($offersByDest)) {
-            [$anyRows] = $this->fetchRows($baseUrl, $token, $timeout, [
-                'origin' => $intent->originIata,
-                'currency' => strtolower($intent->budgetCurrency),
-                'sorting' => 'price',
-                'direct' => $intent->directOnly ? 'true' : 'false',
-                'unique' => 'true',
-                'limit' => 100,
-            ]);
-
-            foreach ($this->mapRowsToOffers($anyRows, $allowed, $airports, $intent, $fetchedAt) as $dest => $offer) {
-                if (! isset($offersByDest[$dest])) {
-                    $offersByDest[$dest] = $offer;
-                }
-            }
-        }
+        $offersByDest = $this->mapRowsToOffers($rows, $allowed, $airports, $intent, $fetchedAt);
 
         $offers = array_values($offersByDest);
         usort($offers, fn (FlightOfferDTO $a, FlightOfferDTO $b): int => $a->price <=> $b->price);
@@ -122,7 +90,7 @@ class TravelpayoutsFlightProvider implements FlightProviderInterface
 
     /**
      * @param  array<string, mixed>  $queryParams
-     * @return array{0: array<int, array<string, mixed>>, 1: bool}
+     * @return array<int, array<string, mixed>>
      */
     private function fetchRows(string $baseUrl, string $token, int $timeout, array $queryParams): array
     {
@@ -136,38 +104,42 @@ class TravelpayoutsFlightProvider implements FlightProviderInterface
                 ])
                 ->get("{$baseUrl}/aviasales/v3/prices_for_dates", $queryParams);
 
+            Cache::put(self::STATUS_CACHE_KEY, $response->successful() ? 'ok' : 'http_'.$response->status(), now()->addDay());
+
             if (! $response->successful()) {
                 Log::warning('travel.provider.failed', [
                     'provider' => $this->name(),
                     'status' => $response->status(),
                 ]);
 
-                return [[], false];
+                return [];
             }
 
-            $rows = data_get($response->json(), 'data', []);
+            $rows = $response->json('data', []);
+            $currency = $response->json('currency', $queryParams['currency']);
 
-            return [is_array($rows) ? $rows : [], true];
+            return is_array($rows) && $currency === $queryParams['currency'] ? $rows : [];
         } catch (\Throwable $e) {
+            Cache::put(self::STATUS_CACHE_KEY, 'connection_error', now()->addDay());
             Log::warning('travel.provider.failed', [
                 'provider' => $this->name(),
                 'error' => $e->getMessage(),
             ]);
 
-            return [[], false];
+            return [];
         }
     }
 
     /**
      * @param  array<int, mixed>  $rows
      * @param  array<string, int>  $allowed
-     * @param  \Illuminate\Support\Collection<string, Airport>  $airports
+     * @param  Collection<string, Airport>  $airports
      * @return array<string, FlightOfferDTO>
      */
     private function mapRowsToOffers(
         array $rows,
         array $allowed,
-        \Illuminate\Support\Collection $airports,
+        Collection $airports,
         SearchIntentDTO $intent,
         string $fetchedAt,
     ): array {
@@ -178,12 +150,22 @@ class TravelpayoutsFlightProvider implements FlightProviderInterface
                 continue;
             }
 
+            // "destination" is a city code (LON, PAR) where a city has several airports
             $dest = strtoupper((string) ($row['destination'] ?? ''));
+            if (! isset($allowed[$dest])) {
+                $dest = strtoupper((string) ($row['destination_airport'] ?? ''));
+            }
             if ($dest === '' || ! isset($allowed[$dest]) || ! isset($airports[$dest])) {
                 continue;
             }
 
-            $transfers = (int) ($row['transfers'] ?? 0);
+            $departDate = substr((string) ($row['departure_at'] ?? ''), 0, 10);
+            $returnDate = substr((string) ($row['return_at'] ?? ''), 0, 10);
+            if ($departDate !== $intent->departDate || $returnDate !== $intent->returnDate) {
+                continue;
+            }
+
+            $transfers = max((int) ($row['transfers'] ?? 0), (int) ($row['return_transfers'] ?? 0));
             if ($intent->directOnly && $transfers > 0) {
                 continue;
             }
@@ -201,24 +183,21 @@ class TravelpayoutsFlightProvider implements FlightProviderInterface
             $airport = $airports[$dest];
             $rawLink = isset($row['link']) && is_string($row['link']) ? $row['link'] : null;
             $providerLink = $rawLink !== null && $rawLink !== ''
-                ? (str_starts_with($rawLink, 'http') ? $rawLink : 'https://www.aviasales.com' . $rawLink)
+                ? (str_starts_with($rawLink, 'http') ? $rawLink : 'https://www.aviasales.com'.$rawLink)
                 : null;
-
-            $departRaw = ! empty($row['departure_at']) ? (string) $row['departure_at'] : $intent->departDate;
-            $returnRaw = ! empty($row['return_at']) ? (string) $row['return_at'] : $intent->returnDate;
 
             $offersByDest[$dest] = new FlightOfferDTO(
                 originIata: $intent->originIata,
                 destinationIata: $dest,
                 destinationCity: $airport->city,
                 destinationCountry: $airport->country_name,
-                departDate: substr($departRaw, 0, 10),
-                returnDate: substr($returnRaw, 0, 10),
+                departDate: $departDate,
+                returnDate: $returnDate,
                 price: $totalPrice,
                 currency: strtoupper($intent->budgetCurrency),
                 airline: $this->formatAirline((string) ($row['airline'] ?? '')),
                 transfers: $transfers,
-                durationMinutes: max(60, (int) ($row['duration'] ?? 180)),
+                durationMinutes: (int) ($row['duration_to'] ?? 0),
                 providerLink: $providerLink,
                 provider: $this->name(),
                 fetchedAt: $fetchedAt,
@@ -254,4 +233,3 @@ class TravelpayoutsFlightProvider implements FlightProviderInterface
         return $name !== null ? "{$name} ({$normalized})" : $normalized;
     }
 }
-

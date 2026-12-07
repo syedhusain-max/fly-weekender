@@ -13,11 +13,11 @@ readonly class TripRecommendationDTO
     public function __construct(
         public FlightOfferDTO $offer,
         public array $visaRule,
-        public bool $fitsBudget,
+        public ?bool $fitsBudget,
         public array $affiliateLinks,
         public float $estimatedHotelTotal = 0.0,
         public float $estimatedVisaFee = 0.0,
-        public float $estimatedTripTotal = 0.0,
+        public ?float $estimatedTripTotal = null,
         public int $matchScore = 88,
         public string $matchReason = '',
         public array $destinationMeta = [],

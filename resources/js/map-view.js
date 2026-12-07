@@ -125,14 +125,14 @@ export function initFlightMap() {
             `<div class="fw-map-popup">
                 <div class="fw-map-popup-head">
                     <span><strong>${dest.city}</strong> <span class="mono-code">(${dest.iata})</span></span>
-                    <span class="fw-map-popup-score">${dest.match_score}% match</span>
+                    <span class="fw-map-popup-score">${dest.match_score === null ? '' : `${dest.match_score}% match`}</span>
                 </div>
-                <div class="fw-map-popup-meta">${dest.visa_label} &middot; ${dest.stops_label} &middot; ${dest.duration}</div>
+                <div class="fw-map-popup-meta">${dest.visa_label} &middot; ${dest.stops_label}${dest.duration ? ` &middot; ${dest.duration}` : ''}</div>
                 <div class="fw-map-popup-prices">
                     <div><span>Flight</span><strong>${dest.price_label}</strong></div>
                     <div><span>Est. trip</span><strong>${dest.trip_total_label}</strong></div>
                 </div>
-                <a href="${dest.flight_url}" target="_blank" rel="noopener noreferrer" class="fw-map-popup-cta">View flight deal</a>
+                <a href="${dest.flight_url}" target="_blank" rel="noopener noreferrer" class="fw-map-popup-cta">View flight</a>
             </div>`,
             { closeButton: true, maxWidth: 260 }
         );

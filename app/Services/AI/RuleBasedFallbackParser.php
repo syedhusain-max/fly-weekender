@@ -85,7 +85,13 @@ class RuleBasedFallbackParser implements IntentParserInterface
 
     private const ALLOWED_VIBES = ['beach', 'mountains', 'city', 'family', 'halal'];
 
-    private const ALLOWED_CURRENCIES = ['AED', 'USD', 'INR', 'GBP', 'EUR'];
+    private const ALLOWED_CURRENCIES = ['AED', 'USD', 'INR', 'GBP', 'EUR', 'SAR', 'QAR', 'KWD', 'BHD', 'OMR'];
+
+    private const CURRENCY_PATTERN = 'aed|usd|inr|gbp|eur|sar|qar|kwd|bhd|omr|dhs?|dirhams?|(?:saudi\s+|qatari\s+|omani\s+)?ri[ya]{1,2}ls?';
+
+    private const UNSUPPORTED_CURRENCY_PATTERN = 'pkr|php|egp|jod|lbp|bdt|npr|lkr|cad|aud|nzd|sgd|myr|thb|zar|ngn|jpy|cny|chf';
+
+    private const MONTH_PATTERN = 'jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?';
 
     private const ALLOWED_VISA_PREFS = ['any_eligible', 'visa_free', 'visa_on_arrival', 'evisa'];
 
@@ -371,9 +377,9 @@ class RuleBasedFallbackParser implements IntentParserInterface
             $notes[] = "Passport defaulted to {$passportCountry}.";
         }
 
-        $tripDays = $this->extractTripDays($normalized, (int) ($defaults['trip_days'] ?? 3));
-        $departDate = $this->extractDepartDate($rawQuery, $normalized);
-        [$budgetAmount, $budgetCurrency] = $this->extractBudget($query, $defaults);
+        $tripDays = $this->extractTripDays($normalized) ?? (int) ($defaults['trip_days'] ?? 3);
+        $departDate = $this->extractDepartDate($normalized);
+        [$budgetAmount, $budgetCurrency] = $this->extractBudget($query, $defaults, $originIata);
         $visaPreference = $this->extractVisaPreference($normalized, (string) ($defaults['visa_preference'] ?? 'any_eligible'));
         $directOnly = (bool) preg_match('/\b(non[\s-]?stop|nonstop|direct)\b/i', $rawQuery);
         $passengers = $this->extractPassengers($normalized, (int) ($defaults['passengers'] ?? 1));
@@ -440,10 +446,6 @@ class RuleBasedFallbackParser implements IntentParserInterface
         }
 
         $passportCandidate = strtoupper(trim((string) ($candidate['passport_country'] ?? 'IN')));
-        if ($parserUsed === 'gemini' && preg_match($this->passportPhrasePattern(), $rawQuery, $passportMatch)) {
-            $name = WorldGeo::normalize($passportMatch[1]);
-            $passportCandidate = WorldGeo::countryCodeForName($name) ?? WorldGeo::demonymIndex()[$name];
-        }
         if (! preg_match('/^[A-Z]{2}$/', $passportCandidate)) {
             $lowerPassport = strtolower($passportCandidate);
             $passportCandidate = self::NATIONALITY_PASSPORT_ALIASES[$lowerPassport]
@@ -451,7 +453,14 @@ class RuleBasedFallbackParser implements IntentParserInterface
                 ?? 'IN';
         }
 
-        $tripDays = max(1, min(30, (int) ($candidate['trip_days'] ?? 3)));
+        $requestedDays = (int) ($candidate['trip_days'] ?? 3);
+        $tripDays = max(1, min(30, $requestedDays));
+        if ($requestedDays > 30) {
+            $notes[] = 'Heads up: trips are limited to 30 days, so the return date was shortened.';
+        }
+        if ($parserUsed !== 'manual' && ($unsupported = $this->unsupportedCurrency($rawQuery)) !== null) {
+            $notes[] = "Heads up: budgets in {$unsupported} are not supported, so no budget was applied.";
+        }
 
         $today = CarbonImmutable::today();
         $defaultDepart = $today->next(CarbonInterface::FRIDAY);
@@ -610,7 +619,8 @@ class RuleBasedFallbackParser implements IntentParserInterface
         }
 
         // Strip explicit origin preposition phrases and passport words so only destination mentions remain
-        $cleaned = preg_replace($this->passportPhrasePattern(), ' ', $normalized) ?? $normalized;
+        $cleaned = $this->withoutResidencyAndCurrency($normalized);
+        $cleaned = preg_replace([$this->passportPhrasePattern(), '/\b(?:passports?|citizens?|nationals?)\s+of\s+(?:the\s+)?[a-z]+/'], ' ', $cleaned) ?? $cleaned;
         foreach (array_keys(self::ORIGIN_ALIASES) as $alias) {
             $cleaned = preg_replace(
                 '/\b(?:from|living\s+in|live\s+in|staying\s+in|based\s+in|in|leaving(?:\s+from)?|departing(?:\s+from)?|flying\s+from|out\s+of)\s+(?:the\s+)?'.preg_quote($alias, '/').'\b/i',
@@ -681,7 +691,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
                         return $iata;
                     }
                 }
-                if (preg_match('/^([a-z]{3})\b/', $phrase, $codeMatch)) {
+                if (preg_match('/^(?!(?:'.self::MONTH_PATTERN.'|sun|mon|tue|wed|thu|fri|sat|now|one|two|six|ten)\b)([a-z]{3})\b/', $phrase, $codeMatch)) {
                     $codeUpper = strtoupper($codeMatch[1]);
                     if (Airport::query()->where('iata', $codeUpper)->exists()) {
                         return $codeUpper;
@@ -716,8 +726,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
 
         $plainStart = strtolower(trim(strip_tags($rawQuery)));
         $hasExplicitPassport = $this->extractPassport($normalized) !== null;
-        $hasExplicitDuration = (bool) preg_match('/\b\d{1,3}\s*(?:days?|nights?)\b/', $normalized)
-            || str_contains($normalized, 'long weekend');
+        $hasExplicitDuration = $this->extractTripDays($normalized) !== null;
 
         // Priority 3: Bare city name scan
         // Non-DXB cities without "from"/"in"/"to"/"departure" (e.g. "Mumbai", "Jeddah indian passport", "jeddah 2000 aed")
@@ -753,7 +762,7 @@ class RuleBasedFallbackParser implements IntentParserInterface
         if ($pattern === null) {
             $names = array_keys(WorldGeo::countryNameIndex() + WorldGeo::demonymIndex());
             usort($names, static fn (string $a, string $b): int => strlen($b) <=> strlen($a));
-            $pattern = '/\b('.implode('|', array_map(static fn (string $name): string => preg_quote($name, '/'), $names)).')\s+passports?\b/iu';
+            $pattern = '/\b('.implode('|', array_map(static fn (string $name): string => preg_quote($name, '/'), $names)).')\s+(?:passports?|citizens?|nationals?)\b/iu';
         }
 
         return $pattern;
@@ -766,6 +775,16 @@ class RuleBasedFallbackParser implements IntentParserInterface
 
             return WorldGeo::countryCodeForName($name) ?? WorldGeo::demonymIndex()[$name];
         }
+        if (preg_match('/\b(?:passports?|citizens?|nationals?)\s+of\s+(?:the\s+)?([a-z]+(?:\s+[a-z]+)?)/', $normalized, $match)) {
+            $code = WorldGeo::countryCodeForName($match[1]) ?? WorldGeo::countryCodeForName(explode(' ', $match[1])[0]);
+            if ($code !== null) {
+                return $code;
+            }
+        }
+
+        // "Saudi resident", "saudi riyals" and "american visa" say nothing about the passport held
+        $normalized = preg_replace('/\b[a-z]+\s+visas?\b/', ' ', $this->withoutResidencyAndCurrency($normalized)) ?? $normalized;
+
         // Nationality adjectives ("indian", "pakistani", "filipino", "british", "emirati", etc.) always denote passport
         foreach (self::NATIONALITY_PASSPORT_ALIASES as $alias => $iso2) {
             if (preg_match('/\b'.preg_quote($alias, '/').'\b/', $normalized)) {
@@ -791,27 +810,85 @@ class RuleBasedFallbackParser implements IntentParserInterface
         return null;
     }
 
-    private function extractTripDays(string $normalized, int $default): int
+    /**
+     * Filters the traveler stated outright. These override AI output, which can misread them.
+     *
+     * @param  array<string, mixed>  $defaults
+     * @return array<string, mixed>
+     */
+    public function explicitFilters(string $rawQuery, array $defaults = []): array
     {
-        if (preg_match('/\b(\d{1,3})\s*(?:days?|nights?)\b/', $normalized, $match)) {
-            return max(1, min(30, (int) $match[1]));
+        $normalized = strtolower(trim($rawQuery));
+        [$departDate] = $this->extractExplicitDates($normalized);
+        $filters = array_filter([
+            'passport_country' => $this->extractPassport($normalized),
+            'trip_days' => $this->extractTripDays($normalized),
+            'depart_date' => $departDate,
+        ], static fn (mixed $value): bool => $value !== null);
+
+        unset($defaults['budget_amount']);
+        $originIata = $this->extractOriginIata($rawQuery, $normalized) ?? (string) ($defaults['origin_iata'] ?? 'DXB');
+        [$amount, $currency] = $this->extractBudget($rawQuery, $defaults, $originIata);
+        if ($amount !== null || $this->unsupportedCurrency($rawQuery) !== null) {
+            $filters['budget_amount'] = $amount;
+            $filters['budget_currency'] = $currency;
         }
 
-        if (str_contains($normalized, 'long weekend')) {
-            return 4;
-        }
-
-        return $default;
+        return $filters;
     }
 
-    private function extractDepartDate(string $rawQuery, string $normalized): string
+    private function extractTripDays(string $normalized): ?int
     {
-        if (preg_match('/\b(\d{4}-\d{2}-\d{2})\b/', $rawQuery, $match)) {
-            return $match[1];
+        [$departDate, $returnDate] = $this->extractExplicitDates($normalized);
+        if ($departDate !== null && $returnDate !== null) {
+            return max(1, (int) CarbonImmutable::parse($departDate)->diffInDays(CarbonImmutable::parse($returnDate)));
+        }
+
+        $words = ['a' => 1, 'one' => 1, 'two' => 2, 'three' => 3, 'four' => 4, 'five' => 5, 'six' => 6, 'seven' => 7, 'eight' => 8, 'nine' => 9, 'ten' => 10];
+        // "in 2 weeks" and "a week from now" say when the trip starts, not how long it lasts
+        $pattern = '/(?<!\bin )(?<!\bwithin )(?<!\bafter )(?<!\btwice )(?<!\bonce )\b(\d{1,3}|'.implode('|', array_keys($words)).')[\s-]*(days?|nights?|weeks?|months?)\b(?!\s+(?:from\s+(?:now|today)|later|ago|notice)\b)/';
+        if (preg_match($pattern, $normalized, $match)) {
+            $count = $words[$match[1]] ?? (int) $match[1];
+
+            return match ($match[2][0]) {
+                'w' => $count * 7,
+                'm' => $count * 30,
+                default => $count,
+            };
+        }
+
+        if (str_contains($normalized, 'fortnight')) {
+            return 14;
+        }
+
+        return str_contains($normalized, 'long weekend') ? 4 : null;
+    }
+
+    private function extractDepartDate(string $normalized): string
+    {
+        [$departDate] = $this->extractExplicitDates($normalized);
+        if ($departDate !== null) {
+            return $departDate;
         }
 
         $today = CarbonImmutable::today();
         $nextFriday = $today->next(CarbonInterface::FRIDAY);
+
+        if (preg_match('/\b(?:in|during|next)\s+('.self::MONTH_PATTERN.')\b/', $normalized, $match)) {
+            $monthStart = CarbonImmutable::parse('first day of '.substr($match[1], 0, 3).' '.$today->year);
+            if ($monthStart->endOfMonth()->lt($nextFriday)) {
+                $monthStart = $monthStart->addYear();
+            }
+
+            return $monthStart->max($today)->subDay()->next(CarbonInterface::FRIDAY)->toDateString();
+        }
+
+        if (preg_match('/\bin\s+(a|\d{1,2}|one|two|three|four)\s+weeks?\b|\b(a|\d{1,2}|one|two|three|four)\s+weeks?\s+from\s+(?:now|today)\b/', $normalized, $match)) {
+            $count = $match[1] !== '' ? $match[1] : $match[2];
+            $weeks = ['a' => 1, 'one' => 1, 'two' => 2, 'three' => 3, 'four' => 4][$count] ?? (int) $count;
+
+            return $today->addWeeks($weeks)->subDay()->next(CarbonInterface::FRIDAY)->toDateString();
+        }
 
         if (str_contains($normalized, 'next weekend') && $today->dayOfWeekIso <= 4) {
             return $nextFriday->addWeek()->toDateString();
@@ -821,10 +898,64 @@ class RuleBasedFallbackParser implements IntentParserInterface
     }
 
     /**
+     * Read calendar dates such as "2026-12-11", "Dec 11", "11 Dec to 18 Dec" and "Dec 11-18".
+     *
+     * @return array{0: ?string, 1: ?string}
+     */
+    private function extractExplicitDates(string $normalized): array
+    {
+        $month = '(?:'.self::MONTH_PATTERN.')\.?';
+        $day = '\d{1,2}(?:st|nd|rd|th)?(?![\d:]|[.,]\d|\s*(?:k|adults?|people|persons?|pax|passengers?|travell?ers?|kids?|child(?:ren)?|days?|nights?|weeks?|of\s+us|aed|usd|inr|gbp|eur|sar|qar|kwd|bhd|omr|dhs?|dirhams?|riyals?)\b)';
+        $year = '(?:,?\s*20\d{2})?\b';
+        $separator = '\s*(?:,\s*)?(?:-|–|—|to|until|till|through|returning(?:\s+on)?|return(?:\s+on)?|back(?:\s+on)?)\s*';
+        $date = '(?:20\d{2}-\d{2}-\d{2}|\b'.$month.'\s*'.$day.$year.'|\b'.$day.'\s*(?:of\s+)?'.$month.$year.')';
+
+        $departRaw = null;
+        $returnRaw = null;
+        if (preg_match('/('.$date.')'.$separator.'('.$date.')/u', $normalized, $match)) {
+            [, $departRaw, $returnRaw] = $match;
+        } elseif (preg_match('/\b('.$month.')\s*('.$day.')'.$separator.'('.$day.')('.$year.')/u', $normalized, $match)) {
+            $departRaw = "{$match[1]} {$match[2]} {$match[4]}";
+            $returnRaw = "{$match[1]} {$match[3]} {$match[4]}";
+        } elseif (preg_match('/\b(\d{1,2}(?:st|nd|rd|th)?)'.$separator.'(\d{1,2}(?:st|nd|rd|th)?)\s*('.$month.$year.')/u', $normalized, $match)) {
+            $departRaw = "{$match[1]} {$match[3]}";
+            $returnRaw = "{$match[2]} {$match[3]}";
+        } elseif (preg_match('/'.$date.'/u', $normalized, $match)) {
+            $departRaw = $match[0];
+        }
+
+        $today = CarbonImmutable::today();
+        $depart = $departRaw === null ? null : $this->resolveCalendarDate($departRaw, $today);
+        $return = $returnRaw === null || $depart === null ? null : $this->resolveCalendarDate($returnRaw, $depart);
+
+        return [$depart?->toDateString(), $return !== null && $return->gt($depart) ? $return->toDateString() : null];
+    }
+
+    private function resolveCalendarDate(string $raw, CarbonImmutable $notBefore): ?CarbonImmutable
+    {
+        if (preg_match('/^(20\d{2})-(\d{2})-(\d{2})$/', trim($raw), $iso)) {
+            return checkdate((int) $iso[2], (int) $iso[3], (int) $iso[1]) ? CarbonImmutable::create((int) $iso[1], (int) $iso[2], (int) $iso[3]) : null;
+        }
+
+        if (! preg_match('/[a-z]{3,}/', preg_replace('/\d+(?:st|nd|rd|th)/', ' ', $raw) ?? $raw, $monthMatch)
+            || ! preg_match('/(?<!\d)(\d{1,2})(?!\d)/', $raw, $dayMatch)) {
+            return null;
+        }
+        $month = (int) (strpos('janfebmaraprmayjunjulaugsepoctnovdec', substr($monthMatch[0], 0, 3)) / 3) + 1;
+        $hasYear = preg_match('/20\d{2}/', $raw, $yearMatch) === 1;
+        $year = $hasYear ? (int) $yearMatch[0] : $notBefore->year;
+        if (! $hasYear && sprintf('%02d%02d', $month, $dayMatch[1]) < $notBefore->format('md')) {
+            $year++;
+        }
+
+        return checkdate($month, (int) $dayMatch[1], $year) ? CarbonImmutable::create($year, $month, (int) $dayMatch[1]) : null;
+    }
+
+    /**
      * @param  array<string, mixed>  $defaults
      * @return array{0: ?float, 1: string}
      */
-    private function extractBudget(string $rawQuery, array $defaults): array
+    private function extractBudget(string $rawQuery, array $defaults, string $originIata): array
     {
         $defaultCurrency = strtoupper((string) ($defaults['budget_currency'] ?? config('travel.default_currency', 'AED')));
         $symbolMap = [
@@ -837,6 +968,25 @@ class RuleBasedFallbackParser implements IntentParserInterface
             'DIRHAMS' => 'AED',
             'DIRHAM' => 'AED',
         ];
+        $resolveCurrency = static function (string $raw) use ($symbolMap, $originIata): string {
+            $code = strtoupper(trim($raw));
+            if (! preg_match('/RI[YA]{1,2}LS?$/', $code)) {
+                return $symbolMap[$code] ?? $code;
+            }
+
+            return match (true) {
+                str_starts_with($code, 'SAUDI') => 'SAR',
+                str_starts_with($code, 'QATARI') => 'QAR',
+                str_starts_with($code, 'OMANI') => 'OMR',
+                $originIata === 'DOH' => 'QAR',
+                in_array($originIata, ['MCT', 'SLL'], true) => 'OMR',
+                default => 'SAR',
+            };
+        };
+
+        if ($this->unsupportedCurrency($rawQuery) !== null) {
+            return [null, $defaultCurrency];
+        }
 
         // Reject explicit negative amounts like "-500 AED" or "$-500"
         $sanitized = preg_replace('/(?:^|(?<=[\s$₹£€]))-\s*\d[\d,]*(?:\.\d+)?k?\b/iu', ' ', $rawQuery) ?? $rawQuery;
@@ -851,26 +1001,23 @@ class RuleBasedFallbackParser implements IntentParserInterface
         };
 
         // Pattern 1: "1500 AED", "1.5k AED", "2500 dhs", "2000 dirhams", "300 USD", "500$"
-        if (preg_match('/(?<!-)\b(\d[\d,]*(?:\.\d+)?)(k)?\s*(?:(aed|usd|inr|gbp|eur|dhs?|dirhams?)\b|(\$|₹|£|€))/iu', $sanitized, $match)) {
+        if (preg_match('/(?<!-)\b(\d[\d,]*(?:\.\d+)?)(k)?\s*(?:('.self::CURRENCY_PATTERN.')\b|(\$|₹|£|€))/iu', $sanitized, $match)) {
             $amount = $parseScaledNumber($match[1], $match[2] ?? null);
-            $rawCur = strtoupper(($match[3] ?? '') !== '' ? $match[3] : ($match[4] ?? ''));
-            $currency = $symbolMap[$rawCur] ?? $rawCur;
+            $currency = $resolveCurrency(($match[3] ?? '') !== '' ? $match[3] : ($match[4] ?? ''));
 
             return [$amount > 0 ? $amount : null, $currency];
         }
 
         // Pattern 2: "$300", "AED 1500", "under $300", "around 2000", "budget of 1.5k"
-        if (preg_match('/(?:under|below|max|around|approx(?:imately)?|budget(?:\s+of)?)\s*(aed|usd|inr|gbp|eur|dhs?|dirhams?|\$|₹|£|€)?\s*(?<!-)(\d[\d,]*(?:\.\d+)?)(k)?\b/iu', $sanitized, $match)) {
-            $rawCur = strtoupper(trim($match[1]));
-            $currency = $rawCur !== '' ? ($symbolMap[$rawCur] ?? $rawCur) : $defaultCurrency;
+        if (preg_match('/(?:under|below|max|around|approx(?:imately)?|budget(?:\s+of)?)\s*('.self::CURRENCY_PATTERN.'|\$|₹|£|€)?\s*(?<!-)(\d[\d,]*(?:\.\d+)?)(k)?\b/iu', $sanitized, $match)) {
+            $currency = trim($match[1]) !== '' ? $resolveCurrency($match[1]) : $defaultCurrency;
             $amount = $parseScaledNumber($match[2], $match[3] ?? null);
 
             return [$amount > 0 ? $amount : null, $currency];
         }
 
-        if (preg_match('/(\$|₹|£|€|aed|usd|inr|gbp|eur|dhs?|dirhams?)\s*(?<!-)(\d[\d,]*(?:\.\d+)?)(k)?\b/iu', $sanitized, $match)) {
-            $rawCur = strtoupper($match[1]);
-            $currency = $symbolMap[$rawCur] ?? $rawCur;
+        if (preg_match('/(\$|₹|£|€|\b(?:'.self::CURRENCY_PATTERN.'))\s*(?<!-)(\d[\d,]*(?:\.\d+)?)(k)?\b/iu', $sanitized, $match)) {
+            $currency = $resolveCurrency($match[1]);
             $amount = $parseScaledNumber($match[2], $match[3] ?? null);
 
             return [$amount > 0 ? $amount : null, $currency];
@@ -881,6 +1028,15 @@ class RuleBasedFallbackParser implements IntentParserInterface
             : null;
 
         return [$fallbackBudget, $defaultCurrency];
+    }
+
+    private function unsupportedCurrency(string $rawQuery): ?string
+    {
+        $codes = self::UNSUPPORTED_CURRENCY_PATTERN;
+
+        return preg_match('/\d\s*k?\s*('.$codes.')\b|\b('.$codes.')\s*\d/i', $rawQuery, $match)
+            ? strtoupper($match[1] !== '' ? $match[1] : $match[2])
+            : null;
     }
 
     private function extractVisaPreference(string $normalized, string $default): string
@@ -958,12 +1114,43 @@ class RuleBasedFallbackParser implements IntentParserInterface
 
     private function extractGccResidency(string $normalized): bool
     {
-        return (bool) preg_match('/\b(uae\s+residen\w*|gcc\s+residen\w*|emirates\s+id|iqama|qatar\s+id|qid|golden\s+visa|dubai\s+residen\w*)\b/i', $normalized);
+        return $this->claimsDocument($normalized, $this->residencyEvidencePattern());
     }
 
     private function extractUsUkSchengen(string $normalized): bool
     {
-        return (bool) preg_match('/\b(us\s+visa|usa\s+visa|b1\/b2|uk\s+visa|schengen\s+visa|valid\s+schengen|have\s+schengen)\b/i', $normalized);
+        return $this->claimsDocument($normalized, '(?:(?:us|u\.s\.|usa|american|uk|british|schengen)\s+(?:(?:tourist|visitor|residence)\s+)?visas?|b1\/b2|(?:valid|have)\s+schengen)');
+    }
+
+    private function residencyEvidencePattern(): string
+    {
+        $region = '(?:uae|u\.a\.e\.?|gcc|united arab emirates|emirates|dubai|abu dhabi|sharjah|saudi(?:\s+arabia)?|ksa|qatari?|bahraini?|kuwaiti?|omani?)';
+        $permit = 'residen(?:ts?|cy|ce)(?:\s+(?:permit|visa))?';
+
+        return '(?:'.$region.'[\s-]+'.$permit
+            .'|residents?\s+(?:of|in)\s+(?:the\s+)?'.$region
+            .'|(?:live|living|based|work|working)\s+in\s+(?:the\s+)?'.$region.'\s+(?:on|with|and\s+have)\s+(?:an?\s+|my\s+)?(?:valid\s+)?residen(?:t|cy|ce)\s+(?:permit|visa)'
+            .'|emirates\s+id|iqama|qatar\s+id|qid|golden\s+visa)';
+    }
+
+    /** Whether the traveler says they hold a document, as opposed to lacking it or having let it lapse. */
+    private function claimsDocument(string $normalized, string $evidence): bool
+    {
+        $negation = '(?:not|no|non|never|without|expired|cancell?ed|need|(?:don|doesn|isn|aren|wasn)(?:\'|’)?t)';
+        $filler = '(?:(?:a|an|the|my|any|been|have|hold|valid|active|current|currently|longer|yet)\s+){0,5}';
+        $isNegated = preg_match('/\b'.$negation.'[\s-]+'.$filler.$evidence.'\b/i', $normalized);
+        $isLapsed = preg_match('/\b'.$evidence.'\s+(?:(?:has|have|is|was|been|already)\s+){0,3}(?:expired|cancell?ed)\b/i', $normalized);
+
+        return ! $isNegated && ! $isLapsed && preg_match('/\b'.$evidence.'\b/i', $normalized);
+    }
+
+    private function withoutResidencyAndCurrency(string $normalized): string
+    {
+        return preg_replace(
+            ['/\b'.$this->residencyEvidencePattern().'\b/i', '/\b(?:saudi|qatari|omani|kuwaiti|bahraini)\s+(?:ri[ya]{1,2}ls?|dinars?)\b/i'],
+            ' ',
+            $normalized
+        ) ?? $normalized;
     }
 
     private function extractVibe(string $normalized, ?string $default): ?string

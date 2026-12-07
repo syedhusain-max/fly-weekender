@@ -8,20 +8,26 @@ use Carbon\CarbonImmutable;
 
 class TravelpayoutsLinkBuilder implements AffiliateLinkBuilderInterface
 {
-    public function buildLinks(FlightOfferDTO $offer, string $subId): array
+    /** Most travelers a single partner search accepts. */
+    public const MAX_PASSENGERS = 9;
+
+    public function buildLinks(FlightOfferDTO $offer, string $subId, int $passengers = 1): array
     {
         $marker = trim((string) config('travel.travelpayouts.marker', 'dev-marker'), " \t\n\r\0\x0B\"'") ?: 'dev-marker';
 
         $departCompact = CarbonImmutable::parse($offer->departDate)->format('dm');
         $returnCompact = CarbonImmutable::parse($offer->returnDate)->format('dm');
 
-        $flightBase = $offer->providerLink
-            ?: sprintf(
-                'https://www.aviasales.com/search/%s%s%s%s1',
+        // Partner links are for one traveler, so a group always gets a fresh search for its size
+        $flightBase = $passengers === 1 && $offer->providerLink
+            ? $offer->providerLink
+            : sprintf(
+                'https://www.aviasales.com/search/%s%s%s%s%d',
                 $offer->originIata,
                 $departCompact,
                 $offer->destinationIata,
-                $returnCompact
+                $returnCompact,
+                max(1, min(self::MAX_PASSENGERS, $passengers))
             );
 
         $flightUrl = $this->appendQueryParams($flightBase, [
@@ -65,7 +71,6 @@ class TravelpayoutsLinkBuilder implements AffiliateLinkBuilderInterface
     {
         $separator = str_contains($baseUrl, '?') ? '&' : '?';
 
-        return $baseUrl . $separator . http_build_query($params);
+        return $baseUrl.$separator.http_build_query($params);
     }
 }
-

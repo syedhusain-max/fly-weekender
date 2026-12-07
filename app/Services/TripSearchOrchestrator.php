@@ -15,14 +15,6 @@ use Illuminate\Support\Facades\Cache;
 
 class TripSearchOrchestrator
 {
-    private const FX_FROM_AED = [
-        'AED' => 1.0,
-        'USD' => 0.272,
-        'EUR' => 0.252,
-        'GBP' => 0.214,
-        'INR' => 22.9,
-    ];
-
     public function __construct(
         private readonly IntentParserInterface $intentParser,
         private readonly RuleBasedFallbackParser $normalizer,
@@ -105,6 +97,7 @@ class TripSearchOrchestrator
             visaPreference: $intent->visaPreference,
             hasGccResidency: $intent->hasGccResidency,
             hasUsUkSchengenVisa: $intent->hasUsUkSchengenVisa,
+            trip: $intent,
         );
 
         $eligibleIatas = $visaData['eligible_iatas'];
@@ -119,6 +112,7 @@ class TripSearchOrchestrator
                 targetCountry: $targetCountry,
                 hasGccResidency: $intent->hasGccResidency,
                 hasUsUkSchengenVisa: $intent->hasUsUkSchengenVisa,
+                trip: $intent,
                 preferredIata: $intent->targetIata,
             );
 
@@ -143,6 +137,7 @@ class TripSearchOrchestrator
                         targetCountry: $targetCountry,
                         hasGccResidency: $intent->hasGccResidency,
                         hasUsUkSchengenVisa: $intent->hasUsUkSchengenVisa,
+                        trip: $intent,
                         preferredIata: $candidateTargetIata,
                     );
                     if (! ($memberCheck['eligible'] ?? false) || ! $this->visaEligibility->isVisaStatusAllowedByPreference((string) $memberCheck['status'], $intent->visaPreference)) {
@@ -156,6 +151,7 @@ class TripSearchOrchestrator
                         'source_url' => $memberCheck['source_url'],
                         'verified_at' => $memberCheck['verified_at'],
                         'unlocked_by' => $memberCheck['unlocked_by'],
+                        'conditions' => $memberCheck['conditions'],
                     ];
                 }
 
@@ -168,6 +164,7 @@ class TripSearchOrchestrator
                         'source_url' => $targetCheck['source_url'],
                         'verified_at' => $targetCheck['verified_at'],
                         'unlocked_by' => $targetCheck['unlocked_by'],
+                        'conditions' => $targetCheck['conditions'],
                     ];
                     if (count($targetGroupBreakdown) > 1) {
                         $groupBreakdownByIata[$candidateTargetIata] = $targetGroupBreakdown;
@@ -201,10 +198,10 @@ class TripSearchOrchestrator
             $cachedRows,
         );
 
-        $subIdBase = substr(md5($intent->originIata . '|' . $intent->passportCountry . '|' . $intent->departDate), 0, 10);
+        $subIdBase = substr(md5($intent->originIata.'|'.$intent->passportCountry.'|'.$intent->departDate), 0, 10);
         $destinationsMeta = (array) config('destinations.destinations', []);
-        $fx = self::FX_FROM_AED[$intent->budgetCurrency] ?? 1.0;
-        $nights = max(1, $intent->tripDays - 1);
+        $fx = (float) config('travel.fx_from_aed.'.$intent->budgetCurrency, 1.0);
+        $nights = $intent->tripDays;
         $rooms = (int) ceil($intent->passengers / 2);
 
         $recommendations = [];
@@ -220,9 +217,9 @@ class TripSearchOrchestrator
 
             $estimatedHotelTotal = round($hotelPerNightAed * $fx * $nights * $rooms, 0);
             $estimatedVisaFee = round($visaFeeAed * $fx * $intent->passengers, 0);
-            $estimatedTripTotal = round($offer->price + $estimatedHotelTotal + $estimatedVisaFee, 0);
+            $estimatedTripTotal = $offer->price === null ? null : round($offer->price + $estimatedHotelTotal + $estimatedVisaFee, 0);
 
-            $fitsBudget = $intent->budgetAmount === null || $offer->price <= $intent->budgetAmount;
+            $fitsBudget = $this->fitsBudget($intent, $offer);
             $subId = "v1_{$subIdBase}_{$offer->destinationIata}";
 
             [$matchScore, $matchReason] = $this->scoreRecommendation($intent, $offer, $rule, $meta, $fitsBudget);
@@ -231,7 +228,7 @@ class TripSearchOrchestrator
                 offer: $offer,
                 visaRule: $rule,
                 fitsBudget: $fitsBudget,
-                affiliateLinks: $this->linkBuilder->buildLinks($offer, $subId),
+                affiliateLinks: $this->linkBuilder->buildLinks($offer, $subId, $intent->passengers),
                 estimatedHotelTotal: $estimatedHotelTotal,
                 estimatedVisaFee: $estimatedVisaFee,
                 estimatedTripTotal: $estimatedTripTotal,
@@ -263,7 +260,14 @@ class TripSearchOrchestrator
             }
 
             if ($a->fitsBudget !== $b->fitsBudget) {
-                return $a->fitsBudget ? -1 : 1;
+                // In budget, then fares still to check, then over budget
+                $rank = static fn (?bool $fits): int => match ($fits) {
+                    true => 0,
+                    null => 1,
+                    false => 2,
+                };
+
+                return $rank($a->fitsBudget) <=> $rank($b->fitsBudget);
             }
 
             return $a->offer->price <=> $b->offer->price;
@@ -299,13 +303,13 @@ class TripSearchOrchestrator
 
             if ($targetOffer !== null) {
                 $targetCheck['offer'] = $targetOffer;
-                $targetCheck['fits_budget'] = $intent->budgetAmount === null || $targetOffer->price <= $intent->budgetAmount;
-                $targetCheck['affiliate_links'] = $this->linkBuilder->buildLinks($targetOffer, "v1_{$subIdBase}_{$targetIata}");
+                $targetCheck['fits_budget'] = $this->fitsBudget($intent, $targetOffer);
+                $targetCheck['affiliate_links'] = $this->linkBuilder->buildLinks($targetOffer, "v1_{$subIdBase}_{$targetIata}", $intent->passengers);
             }
         }
 
         $bestPick = null;
-        if ($recommendations !== []) {
+        if (($recommendations[0]->fitsBudget ?? null) === true) {
             $top = $recommendations[0];
             $bestPick = [
                 'city' => $top->offer->destinationCity,
@@ -319,6 +323,7 @@ class TripSearchOrchestrator
                 'currency' => $top->offer->currency,
                 'visa_status' => (string) ($top->visaRule['status'] ?? 'visa_free'),
                 'unlocked_by' => $top->visaRule['unlocked_by'] ?? null,
+                'conditions' => $top->visaRule['conditions'] ?? [],
             ];
         }
 
@@ -367,7 +372,7 @@ class TripSearchOrchestrator
         FlightOfferDTO $offer,
         array $rule,
         array $meta,
-        bool $fitsBudget,
+        ?bool $fitsBudget,
     ): array {
         $score = 76;
         $reasons = [];
@@ -380,22 +385,30 @@ class TripSearchOrchestrator
             $reasons[] = 'Visa on Arrival';
         } else {
             $score += 3;
-            $reasons[] = 'Fast eVisa';
+            $reasons[] = 'eVisa';
         }
 
         if (($rule['unlocked_by'] ?? null) === 'gcc_residency') {
-            $reasons[0] = 'Unlocked by UAE/GCC ID';
+            $reasons[0] = 'Depends on your UAE/GCC residency';
         } elseif (($rule['unlocked_by'] ?? null) === 'us_uk_schengen') {
-            $reasons[0] = 'Unlocked by US/UK/Schengen visa';
+            $reasons[0] = 'Depends on your US/UK/Schengen visa';
         } elseif (($rule['unlocked_by'] ?? null) === 'citizenship') {
             $reasons[0] = 'Citizen entry (no visa needed)';
         }
 
+        if (($rule['unlocked_by'] ?? null) === null && ($rule['conditions'] ?? []) !== []) {
+            $reasons[0] = 'Entry has conditions';
+        }
+
+        if ($offer->price === null) {
+            return [72, $reasons[0].' · Fare not checked yet'];
+        }
+
         if ($offer->transfers === 0) {
             $score += 6;
-            $reasons[] = 'Non-stop ' . $offer->durationLabel();
+            $reasons[] = trim('Non-stop '.$offer->durationLabel());
         } else {
-            $reasons[] = $offer->transfers . ' stop · ' . $offer->durationLabel();
+            $reasons[] = rtrim($offer->transfers.' stop · '.$offer->durationLabel(), ' ·');
         }
 
         if ($fitsBudget) {
@@ -411,15 +424,25 @@ class TripSearchOrchestrator
             }
         } else {
             $score -= 4;
-            $reasons[] = 'Slightly above flight cap';
+            $reasons[] = 'Above flight budget';
         }
 
         if ($intent->vibe !== null && in_array($intent->vibe, (array) ($meta['vibes'] ?? []), true)) {
             $score += 2;
-            $reasons[] = ucfirst($intent->vibe) . ' match';
+            $reasons[] = ucfirst($intent->vibe).' match';
         }
 
         return [max(72, min(99, $score)), implode(' · ', array_slice($reasons, 0, 3))];
+    }
+
+    /** Null when there is no fare to compare against the budget. */
+    private function fitsBudget(SearchIntentDTO $intent, FlightOfferDTO $offer): ?bool
+    {
+        if ($offer->price === null) {
+            return null;
+        }
+
+        return $intent->budgetAmount === null || $offer->price <= $intent->budgetAmount;
     }
 
     private function resolveErrorCode(SearchIntentDTO $intent, int $resultsCount): ?string
@@ -450,7 +473,7 @@ class TripSearchOrchestrator
         $sortedIatas = $eligibleIatas;
         sort($sortedIatas);
 
-        return 'travel:offers:v2:' . md5(json_encode([
+        return 'travel:offers:v3:'.md5(json_encode([
             'provider' => $this->flightProvider->name(),
             'origin' => $intent->originIata,
             'depart' => $intent->departDate,
@@ -462,4 +485,3 @@ class TripSearchOrchestrator
         ], JSON_THROW_ON_ERROR));
     }
 }
-

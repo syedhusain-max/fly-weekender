@@ -43,8 +43,12 @@ return [
     */
     'cache_ttl_seconds' => (int) env('TRAVEL_CACHE_TTL_SECONDS', 900),
     'default_currency' => env('TRAVEL_DEFAULT_CURRENCY', 'AED'),
+    // Approximate rates, used only for hotel and visa estimates. Fares come priced from the partner.
+    'fx_from_aed' => [
+        'AED' => 1.0, 'USD' => 0.2723, 'EUR' => 0.252, 'GBP' => 0.214, 'INR' => 22.9,
+        'SAR' => 1.021, 'QAR' => 0.991, 'KWD' => 0.084, 'BHD' => 0.1024, 'OMR' => 0.1048,
+    ],
     'rate_limit_per_minute' => (int) env('TRAVEL_RATE_LIMIT_PER_MINUTE', 30),
     'max_query_length' => 500,
     'telemetry_token' => env('TELEMETRY_ACCESS_TOKEN', ''),
 ];
-

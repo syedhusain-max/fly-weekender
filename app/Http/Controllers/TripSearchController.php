@@ -160,7 +160,7 @@ class TripSearchController extends Controller
         ], $rawQuery);
 
         $seoTitle = "Visa-Free Weekend Trips from {$airport->city} ({$originIata}) for {$passportName} Passport Holders — Fly-Weekender";
-        $seoDescription = "Explore verified visa-free, visa-on-arrival, and eVisa weekend flight deals from {$airport->city} ({$originIata}) for {$passportName} passport holders.";
+        $seoDescription = "Explore visa-free, visa-on-arrival, and eVisa weekend trips from {$airport->city} ({$originIata}) for {$passportName} passport holders.";
 
         return $this->renderSearchView($result, '', $seoTitle, $seoDescription);
     }
@@ -228,35 +228,22 @@ class TripSearchController extends Controller
     }
 
     /**
-     * Build Kayak-style color-coded upcoming 6 weekends strip.
+     * Build the strip of the next 6 weekends.
      *
-     * @return array<int, array{depart_date: string, return_date: string, label: string, sublabel: string, tier: string, price_hint: string}>
+     * @return array<int, array{depart_date: string, return_date: string, label: string, sublabel: string}>
      */
     private function buildWeekendCalendar(): array
     {
         $friday = CarbonImmutable::today()->next(CarbonInterface::FRIDAY);
-        $tiers = [
-            ['tier' => 'cheapest', 'price_hint' => 'from 490 AED', 'tag' => 'Low'],
-            ['tier' => 'mid', 'price_hint' => 'from 680 AED', 'tag' => 'Fair'],
-            ['tier' => 'cheapest', 'price_hint' => 'from 520 AED', 'tag' => 'Low'],
-            ['tier' => 'peak', 'price_hint' => 'from 980 AED', 'tag' => 'Peak'],
-            ['tier' => 'cheapest', 'price_hint' => 'from 460 AED', 'tag' => 'Lowest'],
-            ['tier' => 'mid', 'price_hint' => 'from 640 AED', 'tag' => 'Fair'],
-        ];
-
         $weekends = [];
         for ($i = 0; $i < 6; $i++) {
             $dep = $friday->addWeeks($i);
             $ret = $dep->addDays(3);
-            $meta = $tiers[$i];
             $weekends[] = [
                 'depart_date' => $dep->toDateString(),
                 'return_date' => $ret->toDateString(),
                 'label' => $dep->format('M j').'–'.$ret->format('j'),
                 'sublabel' => $dep->format('D').'–'.$ret->format('D'),
-                'tier' => $meta['tier'],
-                'tag' => $meta['tag'],
-                'price_hint' => $meta['price_hint'],
             ];
         }
 
