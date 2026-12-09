@@ -35,12 +35,13 @@ class TravelpayoutsLinkBuilder implements AffiliateLinkBuilderInterface
             'sub_id' => $subId,
         ]);
 
-        $hotelUrl = $this->appendQueryParams('https://search.hotellook.com/', [
-            'destination' => $offer->destinationCity,
-            'checkIn' => $offer->departDate,
-            'checkOut' => $offer->returnDate,
-            'marker' => $marker,
-            'sub_id' => $subId,
+        // Plain search link: there is no hotel partner, so it carries no affiliate marker
+        $hotelUrl = $this->appendQueryParams('https://www.booking.com/searchresults.html', [
+            'ss' => $offer->destinationCity.', '.$offer->destinationCountry,
+            'checkin' => $offer->departDate,
+            'checkout' => $offer->returnDate,
+            'group_adults' => (string) max(1, $passengers),
+            'no_rooms' => (string) max(1, (int) ceil($passengers / 2)),
         ]);
 
         $esimUrl = $this->appendQueryParams('https://www.airalo.com/', [

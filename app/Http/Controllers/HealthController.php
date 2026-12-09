@@ -27,6 +27,9 @@ class HealthController extends Controller
                 'visa_rules' => $visaRules,
                 'daily_gemini_calls' => GeminiIntentParser::dailyCallCount(),
                 'daily_gemini_cap' => (int) config('travel.gemini.daily_call_cap', 50),
+                'gemini_status' => trim((string) config('travel.gemini.api_key', '')) === ''
+                    ? 'no_key'
+                    : Cache::get(GeminiIntentParser::STATUS_CACHE_KEY, 'not_called_yet'),
                 'fare_partner' => trim((string) config('travel.travelpayouts.api_token', '')) === ''
                     ? 'no_token'
                     : Cache::get(TravelpayoutsFlightProvider::STATUS_CACHE_KEY, 'not_called_yet'),

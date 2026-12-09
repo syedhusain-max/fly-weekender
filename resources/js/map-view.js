@@ -130,7 +130,6 @@ export function initFlightMap() {
                 <div class="fw-map-popup-meta">${dest.visa_label} &middot; ${dest.stops_label}${dest.duration ? ` &middot; ${dest.duration}` : ''}</div>
                 <div class="fw-map-popup-prices">
                     <div><span>Flight</span><strong>${dest.price_label}</strong></div>
-                    <div><span>Est. trip</span><strong>${dest.trip_total_label}</strong></div>
                 </div>
                 <a href="${dest.flight_url}" target="_blank" rel="noopener noreferrer" class="fw-map-popup-cta">View flight</a>
             </div>`,

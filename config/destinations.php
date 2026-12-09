@@ -24,8 +24,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #b45309 0%, #7c2d12 100%)',
             'vibes' => ['mountains', 'city', 'family'],
-            'hotel_per_night_aed' => 240,
-            'visa_fee_aed' => 75,
             'tagline' => 'Cobblestone old town, sulfur baths & Kazbegi peaks',
             'checklist' => [
                 'Passport valid 6+ months from return date',
@@ -43,8 +41,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1599743777555-e362a2feab39?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #0f766e 0%, #134e4a 100%)',
             'vibes' => ['beach', 'mountains', 'family', 'halal'],
-            'hotel_per_night_aed' => 290,
-            'visa_fee_aed' => 50,
             'tagline' => 'Turquoise wadis, Mutrah Corniche & desert cliffs',
             'checklist' => [
                 'Passport valid 6+ months',
@@ -62,8 +58,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #c2410c 0%, #7c2d12 100%)',
             'vibes' => ['city', 'beach', 'family'],
-            'hotel_per_night_aed' => 210,
-            'visa_fee_aed' => 0,
             'tagline' => 'Night markets, riverside temples & rooftop skybars',
             'checklist' => [
                 'Passport valid 6+ months with 2 blank pages',
@@ -81,8 +75,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
             'vibes' => ['beach', 'family', 'halal'],
-            'hotel_per_night_aed' => 460,
-            'visa_fee_aed' => 0,
             'tagline' => 'Crystal lagoons, house reefs & barefoot island escapes',
             'checklist' => [
                 'Complete IMUGA Traveller Declaration within 96h of arrival',
@@ -100,8 +92,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1595608216441-abc4557df27d?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
             'vibes' => ['city', 'mountains', 'family', 'halal'],
-            'hotel_per_night_aed' => 250,
-            'visa_fee_aed' => 95,
             'tagline' => 'Flame Towers, Caspian boulevard & Shahdag snow peaks',
             'checklist' => [
                 'Apply for ASAN eVisa (3 working days) or bring GCC residency card',
@@ -119,8 +109,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1688280506107-8fa36172ae4f?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #be123c 0%, #881337 100%)',
             'vibes' => ['mountains', 'city', 'family'],
-            'hotel_per_night_aed' => 220,
-            'visa_fee_aed' => 45,
             'tagline' => 'Mount Ararat views, pink-stone plazas & alpine lakes',
             'checklist' => [
                 'Passport valid 6+ months',
@@ -138,8 +126,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1589537368054-6a9c11ba1eac?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #0369a1 0%, #0f172a 100%)',
             'vibes' => ['mountains', 'family', 'halal'],
-            'hotel_per_night_aed' => 235,
-            'visa_fee_aed' => 0,
             'tagline' => 'Shymbulak gondola, Big Almaty Lake & cozy cafés',
             'checklist' => [
                 'Passport valid 6+ months',
@@ -157,8 +143,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1589534345827-e619f9b2dd2b?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #15803d 0%, #14532d 100%)',
             'vibes' => ['beach', 'mountains', 'family'],
-            'hotel_per_night_aed' => 210,
-            'visa_fee_aed' => 75,
             'tagline' => 'Golden southern beaches, tea hills & coastal trains',
             'checklist' => [
                 'Online ETA / eVisa confirmation prior to boarding',
@@ -176,8 +160,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%)',
             'vibes' => ['city', 'family', 'halal'],
-            'hotel_per_night_aed' => 225,
-            'visa_fee_aed' => 0,
             'tagline' => 'Petronas skyline, halal street food & highland retreats',
             'checklist' => [
                 'Submit Malaysia Digital Arrival Card (MDAC) within 3 days before arrival',
@@ -195,8 +177,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #059669 0%, #065f46 100%)',
             'vibes' => ['beach', 'mountains', 'family'],
-            'hotel_per_night_aed' => 260,
-            'visa_fee_aed' => 120,
             'tagline' => 'Ubud rice terraces, cliffside beaches & boutique villas',
             'checklist' => [
                 'Passport valid 6+ months',
@@ -214,8 +194,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1580834341580-8c17a3a630ca?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #c2410c 0%, #7c2d12 100%)',
             'vibes' => ['city', 'mountains', 'family', 'halal'],
-            'hotel_per_night_aed' => 260,
-            'visa_fee_aed' => 145,
             'tagline' => 'Petra rose city, Dead Sea float & Wadi Rum stars',
             'checklist' => [
                 'Consider Jordan Pass (waives visa fee for 3+ nights & covers Petra)',
@@ -233,8 +211,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1578895101408-1a36b834405b?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%)',
             'vibes' => ['city', 'beach', 'family', 'halal'],
-            'hotel_per_night_aed' => 310,
-            'visa_fee_aed' => 50,
             'tagline' => '1-hour island hop, souq heritage & waterfront dining',
             'checklist' => [
                 'Passport valid 6+ months',
@@ -251,8 +227,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #d97706 0%, #78350f 100%)',
             'vibes' => ['city', 'family', 'halal'],
-            'hotel_per_night_aed' => 230,
-            'visa_fee_aed' => 95,
             'tagline' => 'Giza pyramids, Grand Egyptian Museum & Nile cruises',
             'checklist' => [
                 'Passport valid 6+ months',
@@ -269,8 +243,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #b91c1c 0%, #450a0a 100%)',
             'vibes' => ['city', 'family', 'halal'],
-            'hotel_per_night_aed' => 280,
-            'visa_fee_aed' => 160,
             'tagline' => 'Bosphorus ferries, historic bazaars & world-class dining',
             'checklist' => [
                 'Passport valid 6+ months',
@@ -287,8 +259,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1659506687141-0b77461bf976?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #0284c7 0%, #1e3a8a 100%)',
             'vibes' => ['city', 'mountains', 'halal'],
-            'hotel_per_night_aed' => 210,
-            'visa_fee_aed' => 75,
             'tagline' => 'Silk Road turquoise domes, Samarkand rail & Chimgan peaks',
             'checklist' => [
                 'Passport valid 3+ months beyond entry',
@@ -305,8 +275,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #ea580c 0%, #9a3412 100%)',
             'vibes' => ['city', 'beach'],
-            'hotel_per_night_aed' => 195,
-            'visa_fee_aed' => 95,
             'tagline' => 'Artisan coffee culture, Mekong cruises & vibrant markets',
             'checklist' => [
                 'Apply for Vietnam eVisa (3–5 working days ahead)',
@@ -323,8 +291,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #4f46e5 0%, #1e1b4b 100%)',
             'vibes' => ['city', 'family', 'halal'],
-            'hotel_per_night_aed' => 450,
-            'visa_fee_aed' => 0,
             'tagline' => 'Gardens by the Bay, Sentosa & hawker culinary icons',
             'checklist' => [
                 'Submit SG Arrival Card online within 3 days before arrival',
@@ -341,8 +307,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1600255821058-c4f89958d700?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #0d9488 0%, #134e4a 100%)',
             'vibes' => ['beach', 'mountains', 'city'],
-            'hotel_per_night_aed' => 230,
-            'visa_fee_aed' => 0,
             'tagline' => 'Adriatic Riviera coves, colorful cafés & Balkan mountains',
             'checklist' => [
                 'Passport valid 3+ months beyond departure',
@@ -359,8 +323,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #475569 0%, #1e293b 100%)',
             'vibes' => ['city'],
-            'hotel_per_night_aed' => 245,
-            'visa_fee_aed' => 0,
             'tagline' => 'Danube riverfront fortresses, café boulevards & arts',
             'checklist' => [
                 'Passport valid 3+ months beyond stay',
@@ -377,8 +339,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%)',
             'vibes' => ['beach', 'family'],
-            'hotel_per_night_aed' => 320,
-            'visa_fee_aed' => 0,
             'tagline' => 'Mediterranean blue-flag beaches & sunlit coastal villages',
             'checklist' => [
                 'Passport valid 3+ months beyond return date',
@@ -395,8 +355,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%)',
             'vibes' => ['city', 'family'],
-            'hotel_per_night_aed' => 580,
-            'visa_fee_aed' => 50,
             'tagline' => 'West End theatre, museums & iconic neighborhoods',
             'checklist' => [
                 'UK ETA approved online prior to boarding (if applicable)',
@@ -413,8 +371,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #334155 0%, #0f172a 100%)',
             'vibes' => ['city', 'family'],
-            'hotel_per_night_aed' => 560,
-            'visa_fee_aed' => 0,
             'tagline' => 'Seine boulevards, patisseries & iconic galleries',
             'checklist' => [
                 'Passport valid 3+ months beyond Schengen departure',
@@ -431,8 +387,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #9a3412 0%, #431407 100%)',
             'vibes' => ['city', 'family'],
-            'hotel_per_night_aed' => 360,
-            'visa_fee_aed' => 0,
             'tagline' => 'Charles Bridge sunrises & fairytale Gothic spires',
             'checklist' => [
                 'Passport valid 3+ months beyond Schengen departure',
@@ -448,8 +402,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1515488764276-beab7607c1e6?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #0369a1 0%, #1e3a8a 100%)',
             'vibes' => ['mountains', 'city', 'family'],
-            'hotel_per_night_aed' => 680,
-            'visa_fee_aed' => 0,
             'tagline' => 'Alpine trains, crystal lakes & chocolate ateliers',
             'checklist' => [
                 'Passport valid 3+ months beyond Schengen departure',
@@ -465,8 +417,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #b45309 0%, #78350f 100%)',
             'vibes' => ['city', 'family'],
-            'hotel_per_night_aed' => 470,
-            'visa_fee_aed' => 0,
             'tagline' => 'Ancient piazzas, espresso bars & timeless art',
             'checklist' => [
                 'Passport valid 3+ months beyond Schengen departure',
@@ -482,8 +432,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #c2410c 0%, #7c2d12 100%)',
             'vibes' => ['beach', 'city', 'family'],
-            'hotel_per_night_aed' => 450,
-            'visa_fee_aed' => 0,
             'tagline' => 'Gaudi landmarks, Mediterranean coastline & tapas',
             'checklist' => [
                 'Passport valid 3+ months beyond Schengen departure',
@@ -499,8 +447,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #be123c 0%, #4c0519 100%)',
             'vibes' => ['city', 'family'],
-            'hotel_per_night_aed' => 480,
-            'visa_fee_aed' => 0,
             'tagline' => 'Neon avenues, tranquil shrines & Michelin ramen',
             'checklist' => [
                 'Complete Visit Japan Web QR before landing',
@@ -517,8 +463,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #0284c7 0%, #0f172a 100%)',
             'vibes' => ['beach', 'city', 'family'],
-            'hotel_per_night_aed' => 520,
-            'visa_fee_aed' => 60,
             'tagline' => 'Harbour ferries, Bondi cliffs & coastal walks',
             'checklist' => [
                 'Australian ETA / eVisitor or Subclass 600 visa approved',
@@ -535,8 +479,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1514395462725-fb4566210144?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #4338ca 0%, #1e1b4b 100%)',
             'vibes' => ['city', 'family'],
-            'hotel_per_night_aed' => 490,
-            'visa_fee_aed' => 60,
             'tagline' => 'Laneway espresso, Great Ocean Road & arts',
             'checklist' => [
                 'Australian ETA / eVisitor or Subclass 600 visa approved',
@@ -552,8 +494,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%)',
             'vibes' => ['city'],
-            'hotel_per_night_aed' => 690,
-            'visa_fee_aed' => 80,
             'tagline' => 'Skyline views, Broadway & iconic boroughs',
             'checklist' => [
                 'Approved ESTA or valid US B1/B2 visa',
@@ -569,8 +509,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1621680696874-edd80ce57b72?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #0f766e 0%, #064e3b 100%)',
             'vibes' => ['city', 'beach', 'family', 'halal'],
-            'hotel_per_night_aed' => 340,
-            'visa_fee_aed' => 395,
             'tagline' => 'Al-Balad coral heritage, Red Sea corniche & Umrah gateway',
             'checklist' => [
                 'Passport valid 6+ months',
@@ -588,8 +526,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1699855803432-17f4ab468b2d?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #b45309 0%, #451a03 100%)',
             'vibes' => ['city', 'family', 'halal'],
-            'hotel_per_night_aed' => 380,
-            'visa_fee_aed' => 395,
             'tagline' => 'Diriyah mud-brick citadel, Boulevard World & desert cliffs',
             'checklist' => [
                 'Passport valid 6+ months',
@@ -606,8 +542,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1700919816978-82de9d9474f4?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #881337 0%, #4c0519 100%)',
             'vibes' => ['city', 'beach', 'family', 'halal'],
-            'hotel_per_night_aed' => 360,
-            'visa_fee_aed' => 100,
             'tagline' => 'Souq Waqif, Museum of Islamic Art & Lusail waterfront',
             'checklist' => [
                 'Passport valid 6+ months',
@@ -624,8 +558,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #0369a1 0%, #0f172a 100%)',
             'vibes' => ['city', 'beach', 'family', 'halal'],
-            'hotel_per_night_aed' => 420,
-            'visa_fee_aed' => 250,
             'tagline' => 'Downtown skyline, beach clubs, creek abras & desert dunes',
             'checklist' => [
                 'Passport valid 6+ months',
@@ -642,8 +574,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #c2410c 0%, #431407 100%)',
             'vibes' => ['city', 'beach', 'family'],
-            'hotel_per_night_aed' => 250,
-            'visa_fee_aed' => 95,
             'tagline' => 'Gateway of India, Marine Drive seafront & Colaba cafés',
             'checklist' => [
                 'Valid Indian passport / OCI card, or approved India e-Tourist Visa (indianvisaonline.gov.in)',
@@ -660,8 +590,6 @@ return [
             'photo' => 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=80',
             'gradient' => 'linear-gradient(135deg, #b45309 0%, #451a03 100%)',
             'vibes' => ['city', 'family'],
-            'hotel_per_night_aed' => 230,
-            'visa_fee_aed' => 95,
             'tagline' => 'India Gate boulevards, Mughal monuments & Old Delhi food walks',
             'checklist' => [
                 'Valid Indian passport / OCI card, or approved India e-Tourist Visa (indianvisaonline.gov.in)',

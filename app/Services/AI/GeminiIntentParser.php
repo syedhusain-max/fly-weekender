@@ -22,6 +22,11 @@ class GeminiIntentParser implements IntentParserInterface
         return 'travel:gemini:daily_calls:'.CarbonImmutable::today()->toDateString();
     }
 
+    /** Outcome of the last Gemini call, reported by /health. */
+    public const STATUS_CACHE_KEY = 'travel:gemini:status';
+
+    private const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+
     public static function dailyCallCount(): int
     {
         return (int) Cache::get(self::dailyCapCacheKey(), 0);
@@ -66,8 +71,8 @@ class GeminiIntentParser implements IntentParserInterface
             return $this->fallbackWithReason($boundedQuery, $defaults, 'Daily Gemini free-tier cap reached; used deterministic fallback.');
         }
 
-        $primaryModel = trim((string) config('travel.gemini.model', 'gemini-3.5-flash-lite'), " \t\n\r\0\x0B\"'") ?: 'gemini-3.5-flash-lite';
-        $timeout = max(1, (int) config('travel.gemini.timeout', 8));
+        $primaryModel = trim((string) config('travel.gemini.model', self::DEFAULT_MODEL), " \t\n\r\0\x0B\"'") ?: self::DEFAULT_MODEL;
+        $timeout = max(1, (int) config('travel.gemini.timeout', 3));
         $maxTokens = max(256, (int) config('travel.gemini.max_output_tokens', 1024));
         $defaultOrigin = strtoupper(trim((string) ($defaults['origin_iata'] ?? 'DXB'))) ?: 'DXB';
         $defaultPassport = strtoupper(trim((string) ($defaults['passport_country'] ?? 'IN'))) ?: 'IN';
@@ -150,22 +155,25 @@ class GeminiIntentParser implements IntentParserInterface
             $response = $this->postGenerateContent($apiKey, $primaryModel, $timeout, $requestBody);
 
             // If a misconfigured/retired model name triggers HTTP 400/404, retry once with the known-good default model
-            $retryModel = $primaryModel !== 'gemini-3.5-flash-lite' ? 'gemini-3.5-flash-lite' : 'gemini-2.5-flash';
-            if (in_array($response->status(), [400, 404], true)) {
+            if ($primaryModel !== self::DEFAULT_MODEL && in_array($response->status(), [400, 404], true)) {
                 Log::warning('travel.gemini.model_retry', [
                     'primary_model' => $primaryModel,
-                    'retry_model' => $retryModel,
+                    'retry_model' => self::DEFAULT_MODEL,
                     'status' => $response->status(),
                 ]);
                 $retryBody = $requestBody;
                 unset($retryBody['generationConfig']['thinkingConfig']);
-                if (str_starts_with($retryModel, 'gemini-2.5')) {
-                    $retryBody['generationConfig']['thinkingConfig'] = ['thinkingBudget' => 0];
-                }
-                $response = $this->postGenerateContent($apiKey, $retryModel, $timeout, $retryBody);
+                $response = $this->postGenerateContent($apiKey, self::DEFAULT_MODEL, $timeout, $retryBody);
             }
 
+            $this->recordStatus($this->responseStatus($response));
+
             if (! $response->successful()) {
+                Log::warning('travel.gemini.failed', [
+                    'status' => $response->status(),
+                    'error' => mb_substr((string) $response->json('error.message', ''), 0, 500),
+                ]);
+
                 return $this->fallbackWithReason(
                     $boundedQuery,
                     $defaults,
@@ -176,11 +184,15 @@ class GeminiIntentParser implements IntentParserInterface
             $payload = $response->json();
             $text = data_get($payload, 'candidates.0.content.parts.0.text');
             if (! is_string($text) || trim($text) === '') {
+                $this->recordStatus('empty_response');
+
                 return $this->fallbackWithReason($boundedQuery, $defaults, 'Empty Gemini response; used deterministic fallback.');
             }
 
             $decoded = json_decode($text, true);
             if (! is_array($decoded)) {
+                $this->recordStatus('invalid_json');
+
                 return $this->fallbackWithReason($boundedQuery, $defaults, 'Invalid JSON from Gemini; used deterministic fallback.');
             }
 
@@ -226,8 +238,32 @@ class GeminiIntentParser implements IntentParserInterface
 
             return $dto;
         } catch (\Throwable $e) {
+            $this->recordStatus($e instanceof ConnectionException ? 'timeout_or_connection_error' : 'error');
+            Log::warning('travel.gemini.failed', ['error' => mb_substr($e->getMessage(), 0, 500)]);
+
             return $this->fallbackWithReason($boundedQuery, $defaults, 'Gemini timeout/error; used deterministic fallback.');
         }
+    }
+
+    private function recordStatus(string $status): void
+    {
+        Cache::put(self::STATUS_CACHE_KEY, $status, now()->addDay());
+    }
+
+    /**
+     * Google's error code only (e.g. "http_400 API_KEY_INVALID"). Its message can name the account, and /health is public.
+     */
+    private function responseStatus(Response $response): string
+    {
+        if ($response->successful()) {
+            return 'ok';
+        }
+
+        $reason = collect((array) $response->json('error.details', []))->pluck('reason')->filter()->first()
+            ?? $response->json('error.status');
+
+        return 'http_'.$response->status()
+            .(is_string($reason) && preg_match('/^[A-Z_]{1,60}$/', $reason) === 1 ? ' '.$reason : '');
     }
 
     /**

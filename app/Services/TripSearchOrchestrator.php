@@ -200,9 +200,6 @@ class TripSearchOrchestrator
 
         $subIdBase = substr(md5($intent->originIata.'|'.$intent->passportCountry.'|'.$intent->departDate), 0, 10);
         $destinationsMeta = (array) config('destinations.destinations', []);
-        $fx = (float) config('travel.fx_from_aed.'.$intent->budgetCurrency, 1.0);
-        $nights = $intent->tripDays;
-        $rooms = (int) ceil($intent->passengers / 2);
 
         $recommendations = [];
         foreach ($offers as $offer) {
@@ -212,13 +209,6 @@ class TripSearchOrchestrator
             }
 
             $meta = (array) ($destinationsMeta[$offer->destinationIata] ?? []);
-            $hotelPerNightAed = (float) ($meta['hotel_per_night_aed'] ?? 260);
-            $visaFeeAed = $rule['status'] === 'visa_free' ? 0.0 : (float) ($meta['visa_fee_aed'] ?? 75);
-
-            $estimatedHotelTotal = round($hotelPerNightAed * $fx * $nights * $rooms, 0);
-            $estimatedVisaFee = round($visaFeeAed * $fx * $intent->passengers, 0);
-            $estimatedTripTotal = $offer->price === null ? null : round($offer->price + $estimatedHotelTotal + $estimatedVisaFee, 0);
-
             $fitsBudget = $this->fitsBudget($intent, $offer);
             $subId = "v1_{$subIdBase}_{$offer->destinationIata}";
 
@@ -229,9 +219,6 @@ class TripSearchOrchestrator
                 visaRule: $rule,
                 fitsBudget: $fitsBudget,
                 affiliateLinks: $this->linkBuilder->buildLinks($offer, $subId, $intent->passengers),
-                estimatedHotelTotal: $estimatedHotelTotal,
-                estimatedVisaFee: $estimatedVisaFee,
-                estimatedTripTotal: $estimatedTripTotal,
                 matchScore: $matchScore,
                 matchReason: $matchReason,
                 destinationMeta: $meta,
@@ -319,7 +306,6 @@ class TripSearchOrchestrator
                 'match_score' => $top->matchScore,
                 'reason' => $top->matchReason,
                 'flight_price' => $top->offer->price,
-                'trip_total' => $top->estimatedTripTotal,
                 'currency' => $top->offer->currency,
                 'visa_status' => (string) ($top->visaRule['status'] ?? 'visa_free'),
                 'unlocked_by' => $top->visaRule['unlocked_by'] ?? null,
