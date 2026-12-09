@@ -80,7 +80,7 @@ class TripSearchController extends Controller
 
     private const PARTNER_MAP = [
         'flight' => 'aviasales',
-        'hotel' => 'hotellook',
+        'hotel' => 'booking',
         'esim' => 'airalo',
         'activity' => 'viator',
     ];
@@ -185,9 +185,6 @@ class TripSearchController extends Controller
             );
         }
 
-        $isLiveMode = trim((string) config('travel.gemini.api_key', '')) !== ''
-            && trim((string) config('travel.travelpayouts.api_token', '')) !== '';
-
         $allDestinations = (array) config('destinations.destinations', []);
         $featuredShowcase = [];
         foreach (['MCT', 'TBS', 'MLE', 'BKK'] as $code) {
@@ -220,7 +217,6 @@ class TripSearchController extends Controller
             'weekendCalendar' => $this->buildWeekendCalendar(),
             'featuredShowcase' => $featuredShowcase,
             'activeOriginMeta' => $activeOriginMeta,
-            'isLiveMode' => $isLiveMode,
             'rawQuery' => $rawQuery,
             'seoTitle' => $seoTitle,
             'seoDescription' => $seoDescription,

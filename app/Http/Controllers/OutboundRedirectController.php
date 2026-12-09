@@ -13,7 +13,7 @@ class OutboundRedirectController extends Controller
     private const ALLOWED_HOSTS = [
         'aviasales.com',
         'www.aviasales.com',
-        'search.hotellook.com',
+        'www.booking.com',
         'www.airalo.com',
         'www.viator.com',
     ];
@@ -61,4 +61,3 @@ class OutboundRedirectController extends Controller
         return redirect()->away($targetUrl);
     }
 }
-

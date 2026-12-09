@@ -17,7 +17,7 @@
         <section class="py-7 border-b border-rule space-y-2.5">
             <h2 class="text-lg font-semibold text-ink">Affiliate Disclosure</h2>
             <p class="text-base text-ink-2 leading-relaxed">
-                Fly-Weekender participates in travel affiliate programs (including Travelpayouts, Aviasales, Hotellook, Airalo, and Viator). When you click an outbound deal link and complete a booking, we may earn a commission at no extra cost to you. Outbound links are generated deterministically with partner tracking IDs.
+                Fly-Weekender participates in travel affiliate programs (including Travelpayouts, Aviasales, Airalo, and Viator). When you click an outbound deal link and complete a booking, we may earn a commission at no extra cost to you. Outbound links are generated deterministically with partner tracking IDs.
             </p>
         </section>
 

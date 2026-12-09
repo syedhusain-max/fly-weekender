@@ -399,7 +399,6 @@
                             'lat' => (float) $m['lat'],
                             'lon' => (float) $m['lon'],
                             'price_label' => $rec->offer->priceLabel(),
-                            'trip_total_label' => $rec->estimatedTripTotal === null ? '—' : number_format($rec->estimatedTripTotal, 0) . ' ' . $rec->offer->currency,
                             'visa_status' => (string) ($rec->visaRule['status'] ?? 'visa_free'),
                             'visa_label' => (empty($rec->visaRule['conditions']) ? '' : 'Conditional: ') . ($visaLabels[$rec->visaRule['status'] ?? 'visa_free'] ?? 'Eligible'),
                             'stops_label' => $rec->offer->price === null ? 'Stops not checked' : ($rec->offer->transfers === 0 ? 'Non-stop' : $rec->offer->transfers . ' stop'),
@@ -539,7 +538,7 @@
                                     @if ($targetCheck['offer']->price === null)
                                         <p class="text-xs text-muted">Flight price unavailable for {{ $tcName }}.</p>
                                     @else
-                                        <p class="text-xs text-muted">Recent partner fare to {{ $targetCheck['destination_city'] ?? $tcName }}</p>
+                                        <p class="text-xs text-muted">Recently found fare to {{ $targetCheck['destination_city'] ?? $tcName }}, confirm before booking</p>
                                     <p class="text-xl font-bold text-ink tabular-nums mt-0.5">
                                         {{ $targetCheck['offer']->priceLabel() }}
                                     </p>
@@ -582,9 +581,8 @@
                                 <p class="text-xs font-semibold text-warning">Entry has conditions. Check them before booking.</p>
                             @endif
                             <p class="text-xs text-ink-2 tabular-nums">
-                                Recent partner fare <strong class="text-ink">{{ number_format($bestPick['flight_price'], 0) }} {{ $bestPick['currency'] }}</strong>
-                                &middot; Est. {{ $intent->tripDays }}-day trip total:
-                                <strong class="text-ink">{{ number_format($bestPick['trip_total'], 0) }} {{ $bestPick['currency'] }}</strong>
+                                Recently found fare <strong class="text-ink">{{ number_format($bestPick['flight_price'], 0) }} {{ $bestPick['currency'] }}</strong>
+                                &middot; Confirm before booking
                             </p>
                         </div>
                         <a href="#card-{{ $bestPick['iata'] }}" class="btn-quiet shrink-0 self-start md:self-center">
@@ -605,10 +603,7 @@
                             @endif
                         </h2>
                         <p class="text-xs text-muted tabular-nums mt-0.5">
-                            Fares are recent partner prices for your exact dates. Confirm the final price and entry rules before booking.
-                            @if ($intent->hadFallback)
-                                &middot; <span>Graceful Fallback Active: deterministic parser</span>
-                            @endif
+                            Fares were recently found for your exact dates, not checked live. Confirm the final price and entry rules before booking.
                         </p>
                     </div>
                 </div>
@@ -744,8 +739,8 @@
                                             </ul>
                                         @endif
 
-                                        {{-- Two-Column Tabular Cost Ledger --}}
-                                        <div class="rounded-[10px] bg-paper-3 p-2.5 grid grid-cols-2 gap-3 tabular-nums">
+                                        {{-- Flight Fare --}}
+                                        <div class="rounded-[10px] bg-paper-3 p-2.5 tabular-nums">
                                             <div>
                                                 <span class="block text-[11px] font-medium text-muted">Flight ({{ $intent->passengers }} pax)</span>
                                                 <p class="text-lg font-bold text-ink mt-0.5 leading-tight">
@@ -753,29 +748,16 @@
                                                 </p>
                                                 @if ($offer->price === null)
                                                     <span class="inline-block mt-0.5 text-[11px] text-muted">No recent fare for these dates</span>
-                                                @elseif ($intent->budgetAmount !== null)
-                                                <span class="inline-block mt-0.5 text-[11px] font-semibold {{ $rec->fitsBudget ? 'text-success' : 'text-warning' }}">
-                                                    {{ $rec->fitsBudget ? 'Within flight budget' : 'Above flight budget' }}
-                                                </span>
                                                 @else
-                                                    <span class="inline-block mt-0.5 text-[11px] text-muted">Recent partner fare</span>
+                                                    @if ($intent->budgetAmount !== null)
+                                                        <span class="block mt-0.5 text-[11px] font-semibold {{ $rec->fitsBudget ? 'text-success' : 'text-warning' }}">
+                                                            {{ $rec->fitsBudget ? 'Within flight budget' : 'Above flight budget' }}
+                                                        </span>
+                                                    @endif
+                                                    <span class="block mt-0.5 text-[11px] text-muted">Recently found fare, confirm before booking</span>
                                                 @endif
                                             </div>
 
-                                            <div class="border-l border-rule pl-3">
-                                                <span class="block text-[11px] font-medium text-muted">Est. total trip</span>
-                                                <p class="text-lg font-bold text-accent mt-0.5 leading-tight">
-                                                    {{ $rec->estimatedTripTotal === null ? '—' : number_format($rec->estimatedTripTotal, 0) . ' ' . $offer->currency }}
-                                                </p>
-                                                <p class="text-[11px] text-muted mt-0.5 truncate">
-                                                    Hotel ~{{ number_format($rec->estimatedHotelTotal, 0) }}
-                                                    @if ($rec->estimatedVisaFee > 0)
-                                                        &middot; Visa ~{{ number_format($rec->estimatedVisaFee, 0) }}
-                                                    @else
-                                                        &middot; Free visa
-                                                    @endif
-                                                </p>
-                                            </div>
                                         </div>
 
                                         {{-- Group Intersection Breakdown --}}
@@ -855,7 +837,10 @@
                                                     <span>Share</span>
                                                 </a>
                                             </div>
-                                            <div class="grid grid-cols-2 gap-1.5 text-center">
+                                            <div class="grid grid-cols-3 gap-1.5 text-center">
+                                                <a href="{{ $links['hotel'] }}" target="_blank" rel="noopener noreferrer" class="rounded-[10px] bg-paper-3 hover:bg-paper-2 border border-rule min-h-[38px] inline-flex items-center justify-center text-xs font-semibold text-ink-2 hover:text-ink no-underline">
+                                                    Check hotels
+                                                </a>
                                                 <a href="{{ $links['esim'] }}" target="_blank" rel="noopener noreferrer" class="rounded-[10px] bg-paper-3 hover:bg-paper-2 border border-rule min-h-[38px] inline-flex items-center justify-center text-xs font-semibold text-ink-2 hover:text-ink no-underline">
                                                     eSIM
                                                 </a>

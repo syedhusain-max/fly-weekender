@@ -232,6 +232,10 @@ class TravelFoundationTest extends TestCase
         $links = $builder->buildLinks($offer, 'v1_abc_TBS');
 
         $this->assertSame(['flight', 'hotel', 'esim', 'activity'], array_keys($links));
+        $this->assertStringStartsWith('https://www.booking.com/', $links['hotel']);
+        $this->assertStringNotContainsString('marker=', $links['hotel']);
+        unset($links['hotel']);
+
         foreach ($links as $url) {
             $this->assertStringContainsString('marker=999888', $url);
             $this->assertStringContainsString('sub_id=v1_abc_TBS', $url);

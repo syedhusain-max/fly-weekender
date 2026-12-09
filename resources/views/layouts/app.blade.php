@@ -48,13 +48,6 @@
     @endif
 </head>
 <body class="min-h-screen bg-paper text-ink antialiased flex flex-col" x-data>
-    @php
-        $liveMode = $isLiveMode ?? (
-            trim((string) config('travel.gemini.api_key', '')) !== ''
-            && trim((string) config('travel.travelpayouts.api_token', '')) !== ''
-        );
-    @endphp
-
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn-primary text-xs">
         Skip to content
     </a>
@@ -115,11 +108,6 @@
                         <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
                     </svg>
                 </button>
-
-                <span role="status" class="hidden xl:inline-flex items-center gap-1.5 rounded-full bg-paper-2 px-3 py-1.5 text-xs font-medium text-ink-2 whitespace-nowrap" style="box-shadow: var(--shadow-border);">
-                    <span class="w-1.5 h-1.5 rounded-full {{ $liveMode ? 'bg-success' : 'bg-warning' }}"></span>
-                    {{ $liveMode ? 'Live API Mode' : 'Dev Fixture Mode' }}
-                </span>
             </div>
         </div>
     </header>

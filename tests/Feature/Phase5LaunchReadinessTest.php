@@ -309,6 +309,10 @@ class Phase5LaunchReadinessTest extends TestCase
         $response->assertSee('No recent fare for these dates');
         $response->assertDontSee('Best Match');
         $response->assertDontSee('420 AED');
+        $response->assertDontSee('Hotel ~');
+        $response->assertDontSee('Visa ~');
+        $response->assertDontSee('Est. total trip');
+        $response->assertSee('Check hotels');
         $this->getJson('/health')->assertJsonPath('fare_partner', 'http_401');
     }
 
