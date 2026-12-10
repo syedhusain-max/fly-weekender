@@ -150,25 +150,44 @@ class Phase5LaunchReadinessTest extends TestCase
     {
         $this->travelTo('2026-12-07');
         config()->set('travel.flight_provider', 'auto');
-        config()->set('travel.travelpayouts.api_token', 'test-token');
-        $fare = ['airline' => 'WY', 'transfers' => 0, 'return_transfers' => 1, 'departure_at' => '2026-12-11T10:00:00+04:00'];
-        Http::fake(['api.travelpayouts.com/*' => Http::response(['currency' => 'sar', 'data' => [
-            ['destination' => 'MCT', 'price' => 900, 'return_at' => '2026-12-18T10:00:00+04:00', 'link' => '/search/DXB1112MCT18121?t=x'] + $fare,
-            ['destination' => 'BKK', 'price' => 100, 'return_at' => '2026-12-14T10:00:00+04:00'] + $fare,
-            ['destination' => 'TBS', 'price' => 100] + $fare,
-        ]])]);
+        config()->set('travel.duffel.access_token', 'duffel_test_token');
+        config()->set('travel.duffel.max_destinations_per_search', 2);
+
+        Http::fake([
+            'api.duffel.com/air/offer_requests*' => function (\Illuminate\Http\Client\Request $request) {
+                $dest = data_get($request->data(), 'data.slices.0.destination');
+                if ($dest === 'ALA') {
+                    return Http::response([
+                        'data' => [
+                            'offers' => [
+                                [
+                                    'total_amount' => '1800.00',
+                                    'total_currency' => 'SAR',
+                                    'owner' => ['name' => 'Air Astana', 'iata_code' => 'KC'],
+                                    'slices' => [
+                                        ['duration' => 'PT4H20M', 'segments' => [['id' => 's1'], ['id' => 's2']]],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ], 201);
+                }
+
+                return Http::response(['data' => ['offers' => []]], 201);
+            },
+        ]);
 
         $response = $this->get('/?q='.urlencode('1 week from Dubai, Indian passport, 2 adults, budget 2000 SAR'))->assertOk();
 
         $result = $response->viewData('result');
         $byIata = collect($result['recommendations'])->keyBy('offer.destinationIata');
-        $this->assertSame('MCT', $result['best_pick']['iata']);
-        $this->assertSame(1800.0, $byIata['MCT']->offer->price);
-        $this->assertSame(1, $byIata['MCT']->offer->transfers);
-        $this->assertStringContainsString('/search/DXB1112MCT18122?', $byIata['MCT']->affiliateLinks['flight']);
-        $this->assertNull($byIata['BKK']->offer->price);
+        $this->assertSame('ALA', $result['best_pick']['iata']);
+        $this->assertSame(1800.0, $byIata['ALA']->offer->price);
+        $this->assertSame('duffel', $byIata['ALA']->offer->provider);
+        $this->assertTrue($byIata['ALA']->offer->isLive);
+        $this->assertSame(1, $byIata['ALA']->offer->transfers);
+        $this->assertStringContainsString('/search/DXB1112ALA18122?', $byIata['ALA']->affiliateLinks['flight']);
         $this->assertNull($byIata['TBS']->offer->price);
-        Http::assertSentCount(1);
     }
 
     public function test_fares_in_an_unexpected_currency_are_discarded(): void
@@ -294,10 +313,10 @@ class Phase5LaunchReadinessTest extends TestCase
     public function test_destinations_are_listed_without_prices_when_the_fare_partner_fails(): void
     {
         config()->set('travel.flight_provider', 'auto');
-        config()->set('travel.travelpayouts.api_token', 'bad-token');
+        config()->set('travel.duffel.access_token', 'duffel_test_bad');
 
         Http::fake([
-            'api.travelpayouts.com/*' => Http::response(['error' => 'Unauthorized'], 401),
+            'api.duffel.com/*' => Http::response(['errors' => [['message' => 'Unauthorized']]], 401),
         ]);
 
         $response = $this->get('/?q='.urlencode('jeddah with a budget of 2000 aed from dubai'));
@@ -306,14 +325,14 @@ class Phase5LaunchReadinessTest extends TestCase
         $response->assertSee('From: DXB');
         $response->assertSee('Muscat');
         $response->assertDontSee('0 Possible Trips');
-        $response->assertSee('No recent fare for these dates');
+        $response->assertSee('No live price');
         $response->assertDontSee('Best Match');
         $response->assertDontSee('420 AED');
         $response->assertDontSee('Hotel ~');
         $response->assertDontSee('Visa ~');
         $response->assertDontSee('Est. total trip');
         $response->assertSee('Check hotels');
-        $this->getJson('/health')->assertJsonPath('fare_partner', 'http_401');
+        $this->getJson('/health')->assertJsonPath('fare_status.duffel.last_http_status', 401);
     }
 
     public function test_conversational_passengers_and_dhs_currency_parsing(): void

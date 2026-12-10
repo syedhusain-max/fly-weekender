@@ -3,6 +3,12 @@ services:
     name: fly-weekender
     runtime: docker
     plan: free
+    # Ready to upgrade to always-on ($7.25/mo: Starter $7 + 1 GB disk $0.25):
+    # plan: starter
+    # disk:
+    #   name: fly-weekender-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
     healthCheckPath: /health
     envVars:
       - key: APP_NAME
@@ -29,10 +35,20 @@ services:
         sync: false
       - key: GEMINI_MODEL
         value: gemini-3.5-flash-lite
+      - key: GEMINI_RETRY_MODEL
+        value: gemini-3.1-flash-lite
+      - key: GEMINI_TIMEOUT_SECONDS
+        value: "8"
       - key: GEMINI_DAILY_CALL_CAP
         value: "50"
       - key: GEMINI_CACHE_PARSES
         value: "true"
+      - key: DUFFEL_ACCESS_TOKEN
+        sync: false
+      - key: DUFFEL_MAX_DESTINATIONS_PER_SEARCH
+        value: "6"
+      - key: TRAVEL_FARE_CACHE_TTL_SECONDS
+        value: "900"
       - key: TRAVELPAYOUTS_API_TOKEN
         sync: false
       - key: TRAVELPAYOUTS_MARKER

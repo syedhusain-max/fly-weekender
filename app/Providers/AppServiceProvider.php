@@ -8,9 +8,8 @@ use App\Contracts\IntentParserInterface;
 use App\Services\Affiliate\TravelpayoutsLinkBuilder;
 use App\Services\AI\GeminiIntentParser;
 use App\Services\AI\RuleBasedFallbackParser;
-use App\Services\Flights\FixtureFlightProvider;
-use App\Services\Flights\ResilientFlightProvider;
-use App\Services\Flights\TravelpayoutsFlightProvider;
+use App\Services\Flights\DuffelFlightProvider;
+use App\Services\Flights\UnpricedDestinationProvider;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -37,17 +36,13 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->bind(FlightProviderInterface::class, function ($app) {
             $mode = (string) config('travel.flight_provider', 'auto');
-            $hasToken = trim((string) config('travel.travelpayouts.api_token', ''), " \t\n\r\0\x0B\"'") !== '';
+            $hasDuffel = DuffelFlightProvider::accessToken() !== '';
 
-            if ($mode === 'travelpayouts') {
-                return $app->make(TravelpayoutsFlightProvider::class);
+            if ($mode === 'duffel' || ($mode === 'auto' && $hasDuffel)) {
+                return $app->make(DuffelFlightProvider::class);
             }
 
-            if ($mode === 'auto' && $hasToken) {
-                return $app->make(ResilientFlightProvider::class);
-            }
-
-            return $app->make(FixtureFlightProvider::class);
+            return $app->make(UnpricedDestinationProvider::class);
         });
 
         $this->app->bind(AffiliateLinkBuilderInterface::class, TravelpayoutsLinkBuilder::class);

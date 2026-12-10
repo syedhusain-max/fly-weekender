@@ -592,6 +592,47 @@
       "target_country": "SA",
       "target_iata": "JED"
     }
+  },
+  {
+    "id": "HING-001",
+    "category": "hinglish_messy",
+    "query": "dubai se thailand 3 days under 1500 aed indian passport",
+    "expected": {
+      "origin_iata": "DXB",
+      "passport_country": "IN",
+      "trip_days": 3,
+      "budget_amount": 1500,
+      "budget_currency": "AED",
+      "target_country": "TH"
+    }
+  },
+  {
+    "id": "HING-002",
+    "category": "hinglish_messy",
+    "query": "family of 4 from dubai indian passport 4 days budget 5k aed beach",
+    "expected": {
+      "origin_iata": "DXB",
+      "passport_country": "IN",
+      "trip_days": 4,
+      "passengers": 4,
+      "budget_amount": 5000,
+      "budget_currency": "AED",
+      "vibe": "beach"
+    }
+  },
+  {
+    "id": "HING-003",
+    "category": "hinglish_messy",
+    "query": "dxb to baku 2 adults and 2yrs child paki passport uae residency 2500 dhs",
+    "expected": {
+      "origin_iata": "DXB",
+      "passport_country": "PK",
+      "passengers": 3,
+      "has_gcc_residency": true,
+      "budget_amount": 2500,
+      "budget_currency": "AED",
+      "target_country": "AZ"
+    }
   }
 ]
 

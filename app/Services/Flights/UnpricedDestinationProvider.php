@@ -9,13 +9,14 @@ use App\Models\Airport;
 use Carbon\CarbonImmutable;
 
 /**
- * Lists destinations without a fare, so travelers can check the price with the booking partner.
+ * Returns honest unpriced destination records when no live fare is available.
+ * Never fabricates or estimates flight prices.
  */
-class FixtureFlightProvider implements FlightProviderInterface
+class UnpricedDestinationProvider implements FlightProviderInterface
 {
     public function name(): string
     {
-        return 'fixture';
+        return 'none';
     }
 
     public function search(SearchIntentDTO $intent, array $destinationIatas): array

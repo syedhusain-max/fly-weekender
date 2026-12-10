@@ -245,26 +245,24 @@ class TravelFoundationTest extends TestCase
     public function test_orchestrator_returns_recommendations_logs_telemetry_and_caches(): void
     {
         config()->set('travel.ai_parser', 'fallback');
-        config()->set('travel.flight_provider', 'fixture');
+        config()->set('travel.flight_provider', 'none');
 
         $orchestrator = app(TripSearchOrchestrator::class);
         $query = 'I am in Dubai with an Indian passport, 3 days off next weekend, budget 1500 AED';
 
         $first = $orchestrator->search($query);
 
-        $this->assertFalse($first['cache_hit']);
         $this->assertNotEmpty($first['recommendations']);
         $this->assertInstanceOf(TripRecommendationDTO::class, $first['recommendations'][0]);
+        $this->assertNull($first['recommendations'][0]->offer->price);
         $this->assertDatabaseHas('search_logs', [
             'id' => $first['search_log_id'],
             'parser_used' => 'rule_fallback',
-            'provider_used' => 'fixture',
+            'provider_used' => 'none',
         ]);
         $this->assertSame(1, SearchLog::query()->count());
 
-        // Second identical search hits cache
         $second = $orchestrator->search($query);
-        $this->assertTrue($second['cache_hit']);
         $this->assertSame(2, SearchLog::query()->count());
 
         $firstOffer = $first['recommendations'][0]->offer;

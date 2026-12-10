@@ -2,6 +2,8 @@
 
 namespace App\Data;
 
+use Carbon\CarbonImmutable;
+
 readonly class FlightOfferDTO
 {
     public function __construct(
@@ -20,11 +22,29 @@ readonly class FlightOfferDTO
         public string $provider,
         public string $fetchedAt,
         public bool $isLive,
+        public ?string $departAt = null,
+        public ?string $returnAt = null,
+        public int $durationBackMinutes = 0,
     ) {}
 
     public function priceLabel(): string
     {
-        return $this->price === null ? 'Check price' : number_format($this->price, 0).' '.$this->currency;
+        return $this->price === null ? 'No live price' : number_format($this->price, 0).' '.$this->currency;
+    }
+
+    public function checkedAgoLabel(): string
+    {
+        if ($this->fetchedAt === '') {
+            return 'Checked recently';
+        }
+
+        try {
+            $mins = max(0, (int) floor(CarbonImmutable::parse($this->fetchedAt)->diffInSeconds(CarbonImmutable::now()) / 60));
+
+            return $mins < 1 ? 'Checked just now' : "Price checked {$mins} min ago";
+        } catch (\Throwable) {
+            return 'Checked recently';
+        }
     }
 
     public function durationLabel(): string
@@ -41,6 +61,38 @@ readonly class FlightOfferDTO
         }
 
         return $mins > 0 ? "{$hours}h {$mins}m" : "{$hours}h";
+    }
+
+    /**
+     * Outbound landing time, in the offset the provider reported for departure.
+     */
+    public function outboundArrivalAt(): ?CarbonImmutable
+    {
+        $departure = $this->parseTimestamp($this->departAt);
+
+        if ($departure === null || $this->durationMinutes <= 0) {
+            return null;
+        }
+
+        return $departure->addMinutes($this->durationMinutes);
+    }
+
+    public function returnDepartureAt(): ?CarbonImmutable
+    {
+        return $this->parseTimestamp($this->returnAt);
+    }
+
+    private function parseTimestamp(?string $value): ?CarbonImmutable
+    {
+        if ($value === null || $value === '') {
+            return null;
+        }
+
+        try {
+            return CarbonImmutable::parse($value);
+        } catch (\Throwable) {
+            return null;
+        }
     }
 
     /**
@@ -64,6 +116,9 @@ readonly class FlightOfferDTO
             'provider' => $this->provider,
             'fetched_at' => $this->fetchedAt,
             'is_live' => $this->isLive,
+            'depart_at' => $this->departAt,
+            'return_at' => $this->returnAt,
+            'duration_back_minutes' => $this->durationBackMinutes,
         ];
     }
 
@@ -88,6 +143,9 @@ readonly class FlightOfferDTO
             provider: (string) $data['provider'],
             fetchedAt: (string) $data['fetched_at'],
             isLive: (bool) $data['is_live'],
+            departAt: isset($data['depart_at']) ? (string) $data['depart_at'] : null,
+            returnAt: isset($data['return_at']) ? (string) $data['return_at'] : null,
+            durationBackMinutes: (int) ($data['duration_back_minutes'] ?? 0),
         );
     }
 }

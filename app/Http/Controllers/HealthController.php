@@ -5,9 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Airport;
 use App\Models\VisaRule;
 use App\Services\AI\GeminiIntentParser;
-use App\Services\Flights\TravelpayoutsFlightProvider;
+use App\Services\Flights\DuffelFlightProvider;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 class HealthController extends Controller
@@ -19,6 +18,7 @@ class HealthController extends Controller
             $airports = Airport::query()->count();
             $visaRules = VisaRule::query()->count();
             $ok = $airports > 0 && $visaRules > 0;
+            $marker = trim((string) config('travel.travelpayouts.marker', ''), " \t\n\r\0\x0B\"'");
 
             return response()->json([
                 'status' => $ok ? 'ok' : 'degraded',
@@ -27,12 +27,13 @@ class HealthController extends Controller
                 'visa_rules' => $visaRules,
                 'daily_gemini_calls' => GeminiIntentParser::dailyCallCount(),
                 'daily_gemini_cap' => (int) config('travel.gemini.daily_call_cap', 50),
-                'gemini_status' => trim((string) config('travel.gemini.api_key', '')) === ''
-                    ? 'no_key'
-                    : Cache::get(GeminiIntentParser::STATUS_CACHE_KEY, 'not_called_yet'),
-                'fare_partner' => trim((string) config('travel.travelpayouts.api_token', '')) === ''
-                    ? 'no_token'
-                    : Cache::get(TravelpayoutsFlightProvider::STATUS_CACHE_KEY, 'not_called_yet'),
+                'gemini_status' => GeminiIntentParser::healthStatus(),
+                'fare_status' => [
+                    'duffel' => DuffelFlightProvider::healthStatus(),
+                    'travelpayouts_links' => [
+                        'marker_configured' => $marker !== '' && $marker !== 'dev-marker',
+                    ],
+                ],
                 'timestamp' => now()->toIso8601String(),
             ], $ok ? 200 : 503);
         } catch (\Throwable) {

@@ -71,10 +71,12 @@
 <div
     x-data="{
         query: @js($rawQuery),
+        isSearching: false,
         hasGccResidency: @js($activeGccResidency),
         hasUsUkSchengen: @js($activeUsUkSchengen),
         companions: @js($activeCompanions),
         mobileView: 'list',
+        searching: false,
         toggleCompanion(code) {
             if (this.companions.includes(code)) {
                 this.companions = this.companions.filter(c => c !== code);
@@ -85,7 +87,7 @@
         useSample(text) {
             this.query = text;
             this.$nextTick(() => {
-                if (this.$refs.nlForm) this.$refs.nlForm.submit();
+                if (this.$refs.nlForm) this.$refs.nlForm.requestSubmit();
             });
         },
         setMobileView(v) {
@@ -95,7 +97,22 @@
             }
         }
     }"
+    @submit="searching = true"
+    @pageshow.window="if ($event.persisted) searching = false"
 >
+    <div
+        x-show="searching"
+        x-cloak
+        x-effect="document.documentElement.classList.toggle('overflow-hidden', searching)"
+        role="status"
+        aria-live="polite"
+        class="fixed inset-0 z-[100] flex items-center justify-center bg-paper/92 backdrop-blur-sm"
+    >
+        <template x-if="searching">
+            <x-skipvisa-loader />
+        </template>
+    </div>
+
     {{-- ===================================================================== --}}
     {{-- EXPLORE TAB VIEW (LANDING SEARCH + RESULTS SPLIT EXPLORER)            --}}
     {{-- ===================================================================== --}}
@@ -114,7 +131,7 @@
                         </p>
 
                         {{-- Concentric Search Composer --}}
-                        <form x-ref="nlForm" method="GET" action="{{ route('home') }}" class="fw-composer">
+                        <form x-ref="nlForm" method="GET" action="{{ route('home') }}" @submit="isSearching = true" class="fw-composer">
                             <input type="hidden" name="origin_iata" value="{{ $activeOrigin }}">
                             <input type="hidden" name="passport_country" value="{{ $activePassport }}">
                             <input type="hidden" name="has_gcc_residency" :value="hasGccResidency ? 1 : 0">
@@ -173,18 +190,23 @@
                                         data-spotlight-input
                                         autocomplete="off"
                                         x-model="query"
-                                        @keydown.enter.prevent="if (!$event.shiftKey && query.trim()) $refs.nlForm.submit()"
+                                        @keydown.enter.prevent="if (!$event.shiftKey && query.trim()) $refs.nlForm.requestSubmit()"
                                         placeholder="Dubai with Indian passport, 3 days off, budget 1500 AED…"
                                         aria-label="Describe your weekend trip"
                                         class="w-full resize-none bg-transparent text-base text-ink placeholder:text-muted focus:outline-none leading-snug"
                                     ></textarea>
                                 </div>
-                                <button type="submit" class="btn-primary shrink-0 w-full sm:w-auto min-h-[46px]">
-                                    <span>Find Trips</span>
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <button type="submit" :disabled="isSearching" class="btn-primary shrink-0 w-full sm:w-auto min-h-[46px] disabled:opacity-75">
+                                    <span x-show="!isSearching">Find Trips</span>
+                                    <span x-show="isSearching" x-cloak>Checking live fares…</span>
+                                    <svg x-show="!isSearching" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
                                     </svg>
                                 </button>
+                            </div>
+                            <div x-show="isSearching" x-cloak class="px-2.5 pt-2 pb-1 text-xs text-ink-2 flex items-center gap-2">
+                                <span class="inline-block w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                                <span>Parsing with Gemini &rarr; Checking visa rules &rarr; Fetching live Duffel fares…</span>
                             </div>
                         </form>
 
@@ -223,7 +245,7 @@
                         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                             @foreach ($featuredShowcase as $iata => $spot)
                                 <a
-                                    href="{{ route('home', ['mode' => 'manual', 'origin_iata' => 'DXB', 'passport_country' => $activePassport, 'trip_days' => 3, 'has_gcc_residency' => 1]) }}"
+                                    href="{{ route('home', array_filter(['mode' => 'manual', 'origin_iata' => 'DXB', 'passport_country' => $activePassport, 'trip_days' => 3, 'has_gcc_residency' => 1, 'target_iata' => $iata, 'target_country' => $spot['country_code'] ?? null], fn ($value) => $value !== null)) }}"
                                     class="fw-photo-card group no-underline"
                                 >
                                     <div class="fw-card-media" style="background: {{ $spot['gradient'] }};">
@@ -505,6 +527,12 @@
                                     </ul>
                                 @endif
 
+                                @if (! $tcEligible)
+                                    <button type="button" @click="$store.ui.openFilters()" class="btn-quiet py-2 px-3.5 text-xs">
+                                        Change filters
+                                    </button>
+                                @endif
+
                                 @if (!$tcEligible && ($tcCanUnlockGcc || $tcCanUnlockVisa))
                                     <div class="flex flex-wrap items-center gap-2 pt-1">
                                         @if ($tcCanUnlockGcc)
@@ -581,8 +609,8 @@
                                 <p class="text-xs font-semibold text-warning">Entry has conditions. Check them before booking.</p>
                             @endif
                             <p class="text-xs text-ink-2 tabular-nums">
-                                Recently found fare <strong class="text-ink">{{ number_format($bestPick['flight_price'], 0) }} {{ $bestPick['currency'] }}</strong>
-                                &middot; Confirm before booking
+                                Live fare <strong class="text-ink">{{ number_format($bestPick['flight_price'], 0) }} {{ $bestPick['currency'] }}</strong>
+                                &middot; Duffel &middot; {{ $bestPick['checked_ago'] ?? 'Checked recently' }}
                             </p>
                         </div>
                         <a href="#card-{{ $bestPick['iata'] }}" class="btn-quiet shrink-0 self-start md:self-center">
@@ -602,8 +630,11 @@
                                 </span>
                             @endif
                         </h2>
+                        <p class="text-xs text-ink-2 mt-0.5">
+                            These are the cities a {{ $intent->passportCountry }} passport can enter from {{ $intent->originIata }}@if ($intent->hasGccResidency) with GCC residency @endif @if ($intent->hasUsUkSchengenVisa) and a US/UK/Schengen visa @endif for these dates, based on current entry rules.
+                        </p>
                         <p class="text-xs text-muted tabular-nums mt-0.5">
-                            Fares were recently found for your exact dates, not checked live. Confirm the final price and entry rules before booking.
+                            Live fares checked via Duffel for up to 6 top visa-eligible routes per search (cached 15 min). Confirm final price and entry rules before booking.
                         </p>
                     </div>
                 </div>
@@ -739,25 +770,45 @@
                                             </ul>
                                         @endif
 
-                                        {{-- Flight Fare --}}
-                                        <div class="rounded-[10px] bg-paper-3 p-2.5 tabular-nums">
+                                        {{-- Flight Fare (Live Duffel Only — Never Estimated) --}}
+                                        <div class="rounded-[10px] bg-paper-3 p-2.5 tabular-nums space-y-1">
                                             <div>
                                                 <span class="block text-[11px] font-medium text-muted">Flight ({{ $intent->passengers }} pax)</span>
                                                 <p class="text-lg font-bold text-ink mt-0.5 leading-tight">
                                                     {{ $offer->priceLabel() }}
                                                 </p>
                                                 @if ($offer->price === null)
-                                                    <span class="inline-block mt-0.5 text-[11px] text-muted">No recent fare for these dates</span>
+                                                    <span class="inline-block mt-0.5 text-[11px] text-muted">Check live fare with airline or booking partner</span>
                                                 @else
-                                                    @if ($intent->budgetAmount !== null)
+                                                    @if ($intent->budgetAmount !== null && $rec->fitsBudget !== null)
                                                         <span class="block mt-0.5 text-[11px] font-semibold {{ $rec->fitsBudget ? 'text-success' : 'text-warning' }}">
                                                             {{ $rec->fitsBudget ? 'Within flight budget' : 'Above flight budget' }}
                                                         </span>
                                                     @endif
-                                                    <span class="block mt-0.5 text-[11px] text-muted">Recently found fare, confirm before booking</span>
+                                                    <span class="block mt-0.5 text-[11px] text-muted">Live &middot; Duffel &middot; {{ $offer->checkedAgoLabel() }}</span>
                                                 @endif
                                             </div>
-
+                                            @php
+                                                $hasOfficialFee = isset($rule['official_fee_amount'], $rule['official_fee_currency'], $rule['fee_source_url'], $rule['fee_verified_at'])
+                                                    && $rule['official_fee_amount'] !== null
+                                                    && $rule['official_fee_currency'] !== ''
+                                                    && $rule['fee_source_url'] !== ''
+                                                    && $rule['fee_verified_at'] !== '';
+                                            @endphp
+                                            <div class="pt-1.5 border-t border-rule text-[11px] text-ink-2">
+                                                @if (($rule['status'] ?? '') === 'visa_free')
+                                                    <span>Visa fee: None (visa-free entry)</span>
+                                                @elseif ($hasOfficialFee)
+                                                    <span>
+                                                        Visa fee: <strong class="text-ink">{{ number_format((float) $rule['official_fee_amount'], 0) }} {{ $rule['official_fee_currency'] }}</strong>
+                                                        &middot; <a href="{{ $rule['fee_source_url'] }}" target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">Official source</a> (verified {{ $rule['fee_verified_at'] }})
+                                                    </span>
+                                                @elseif (!empty($rule['source_url']))
+                                                    <span>Visa fee: <a href="{{ $rule['source_url'] }}" target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">check the official site</a></span>
+                                                @else
+                                                    <span>Fee: check the official site</span>
+                                                @endif
+                                            </div>
                                         </div>
 
                                         {{-- Group Intersection Breakdown --}}

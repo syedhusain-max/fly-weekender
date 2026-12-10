@@ -17,6 +17,10 @@ class VisaRule extends Model
         'destination_iata',
         'status',
         'max_stay_days',
+        'official_fee_amount',
+        'official_fee_currency',
+        'fee_source_url',
+        'fee_verified_at',
         'notes',
         'source_url',
         'verified_at',
@@ -26,7 +30,9 @@ class VisaRule extends Model
     {
         return [
             'max_stay_days' => 'integer',
+            'official_fee_amount' => 'float',
             'verified_at' => 'date',
+            'fee_verified_at' => 'date',
         ];
     }
 }

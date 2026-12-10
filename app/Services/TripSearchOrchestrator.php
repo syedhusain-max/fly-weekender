@@ -8,6 +8,7 @@ use App\Contracts\IntentParserInterface;
 use App\Data\FlightOfferDTO;
 use App\Data\SearchIntentDTO;
 use App\Data\TripRecommendationDTO;
+use App\Models\Airport;
 use App\Models\SearchLog;
 use App\Services\AI\RuleBasedFallbackParser;
 use App\Services\Visa\VisaEligibilityService;
@@ -173,33 +174,52 @@ class TripSearchOrchestrator
             }
         }
 
+        $destinationsMeta = (array) config('destinations.destinations', []);
+        $targetIata = $targetCheck['destination_iata'] ?? null;
+        $requestedVibe = $intent->vibe;
+
+        // Prioritize visa-eligible destinations before live Duffel pricing (target slot #1, then vibe -> visa ease -> short-haul distance)
+        $prioritizedIatas = $this->prioritizeDestinationsForPricing(
+            originIata: $intent->originIata,
+            eligibleIatas: $eligibleIatas,
+            rulesByIata: $rulesByIata,
+            destinationsMeta: $destinationsMeta,
+            targetIata: is_string($targetIata) && $targetIata !== '' ? strtoupper($targetIata) : null,
+            requestedVibe: $requestedVibe,
+        );
+
         $cacheHit = false;
-        $ttl = max(60, (int) config('travel.cache_ttl_seconds', 900));
-        $cacheKey = $this->buildCacheKey($intent, $eligibleIatas);
+        $rawOffers = $this->flightProvider->search($intent, $prioritizedIatas);
 
-        /** @var mixed $cachedValue */
-        $cachedValue = Cache::get($cacheKey);
-        if (is_array($cachedValue) && $cachedValue !== []) {
-            $cacheHit = true;
-            $cachedRows = $cachedValue;
-        } else {
-            $cachedRows = array_map(
-                static fn (FlightOfferDTO $offer): array => $offer->toArray(),
-                $this->flightProvider->search($intent, $eligibleIatas),
-            );
-            if ($cachedRows !== []) {
-                Cache::put($cacheKey, $cachedRows, $ttl);
-            }
-        }
-
-        /** @var array<int, FlightOfferDTO> $offers */
+        // Hard live-data invariant: never display a price unless provider === 'duffel' and isLive === true
         $offers = array_map(
-            static fn (array $row): FlightOfferDTO => FlightOfferDTO::fromArray($row),
-            $cachedRows,
+            static function (FlightOfferDTO $offer): FlightOfferDTO {
+                if ($offer->price !== null && ($offer->provider !== 'duffel' || ! $offer->isLive)) {
+                    return new FlightOfferDTO(
+                        originIata: $offer->originIata,
+                        destinationIata: $offer->destinationIata,
+                        destinationCity: $offer->destinationCity,
+                        destinationCountry: $offer->destinationCountry,
+                        departDate: $offer->departDate,
+                        returnDate: $offer->returnDate,
+                        price: null,
+                        currency: $offer->currency,
+                        airline: '',
+                        transfers: 0,
+                        durationMinutes: 0,
+                        providerLink: null,
+                        provider: 'none',
+                        fetchedAt: $offer->fetchedAt,
+                        isLive: false,
+                    );
+                }
+
+                return $offer;
+            },
+            $rawOffers,
         );
 
         $subIdBase = substr(md5($intent->originIata.'|'.$intent->passportCountry.'|'.$intent->departDate), 0, 10);
-        $destinationsMeta = (array) config('destinations.destinations', []);
 
         $recommendations = [];
         foreach ($offers as $offer) {
@@ -225,9 +245,6 @@ class TripSearchOrchestrator
                 groupVisaBreakdown: $groupBreakdownByIata[$offer->destinationIata] ?? [],
             );
         }
-
-        $targetIata = $targetCheck['destination_iata'] ?? null;
-        $requestedVibe = $intent->vibe;
 
         usort($recommendations, function (TripRecommendationDTO $a, TripRecommendationDTO $b) use ($targetIata, $requestedVibe): int {
             if ($targetIata !== null) {
@@ -270,21 +287,29 @@ class TripSearchOrchestrator
             }
 
             if ($targetOffer === null) {
-                $targetKey = $this->buildCacheKey($intent, [$targetIata]);
-                $cachedTarget = Cache::get($targetKey);
-                if (is_array($cachedTarget) && $cachedTarget !== []) {
-                    $targetRows = $cachedTarget;
-                } else {
-                    $targetRows = array_map(
-                        static fn (FlightOfferDTO $o): array => $o->toArray(),
-                        $this->flightProvider->search($intent, [$targetIata]),
-                    );
-                    if ($targetRows !== []) {
-                        Cache::put($targetKey, $targetRows, $ttl);
+                $targetMatches = $this->flightProvider->search($intent, [$targetIata]);
+                if ($targetMatches !== []) {
+                    $candidate = $targetMatches[0];
+                    if ($candidate->price !== null && ($candidate->provider !== 'duffel' || ! $candidate->isLive)) {
+                        $candidate = new FlightOfferDTO(
+                            originIata: $candidate->originIata,
+                            destinationIata: $candidate->destinationIata,
+                            destinationCity: $candidate->destinationCity,
+                            destinationCountry: $candidate->destinationCountry,
+                            departDate: $candidate->departDate,
+                            returnDate: $candidate->returnDate,
+                            price: null,
+                            currency: $candidate->currency,
+                            airline: '',
+                            transfers: 0,
+                            durationMinutes: 0,
+                            providerLink: null,
+                            provider: 'none',
+                            fetchedAt: $candidate->fetchedAt,
+                            isLive: false,
+                        );
                     }
-                }
-                if ($targetRows !== []) {
-                    $targetOffer = FlightOfferDTO::fromArray($targetRows[0]);
+                    $targetOffer = $candidate;
                 }
             }
 
@@ -307,6 +332,8 @@ class TripSearchOrchestrator
                 'reason' => $top->matchReason,
                 'flight_price' => $top->offer->price,
                 'currency' => $top->offer->currency,
+                'provider' => $top->offer->provider,
+                'checked_ago' => $top->offer->checkedAgoLabel(),
                 'visa_status' => (string) ($top->visaRule['status'] ?? 'visa_free'),
                 'unlocked_by' => $top->visaRule['unlocked_by'] ?? null,
                 'conditions' => $top->visaRule['conditions'] ?? [],
@@ -344,6 +371,90 @@ class TripSearchOrchestrator
             'target_check' => $targetCheck,
             'best_pick' => $bestPick,
         ];
+    }
+
+    /**
+     * Rank eligible destinations before live Duffel pricing so the top 6 slots go to the best candidates.
+     *
+     * @param  array<int, string>  $eligibleIatas
+     * @param  array<string, array<string, mixed>>  $rulesByIata
+     * @param  array<string, array<string, mixed>>  $destinationsMeta
+     * @return array<int, string>
+     */
+    private function prioritizeDestinationsForPricing(
+        string $originIata,
+        array $eligibleIatas,
+        array $rulesByIata,
+        array $destinationsMeta,
+        ?string $targetIata,
+        ?string $requestedVibe,
+    ): array {
+        if ($eligibleIatas === []) {
+            return [];
+        }
+
+        $originAirport = Airport::query()->where('iata', strtoupper($originIata))->first();
+        $originLat = $originAirport?->lat;
+        $originLon = $originAirport?->lon;
+
+        $destAirports = Airport::query()
+            ->whereIn('iata', $eligibleIatas)
+            ->get()
+            ->keyBy('iata');
+
+        $visaRank = static fn (string $status): int => match ($status) {
+            'visa_free' => 0,
+            'visa_on_arrival' => 1,
+            'evisa' => 2,
+            default => 3,
+        };
+
+        $distanceKm = static function (?float $lat1, ?float $lon1, ?float $lat2, ?float $lon2): float {
+            if ($lat1 === null || $lon1 === null || $lat2 === null || $lon2 === null) {
+                return 99999.0;
+            }
+            $rad = M_PI / 180.0;
+            $dLat = ($lat2 - $lat1) * $rad;
+            $dLon = ($lon2 - $lon1) * $rad;
+            $a = sin($dLat / 2) ** 2 + cos($lat1 * $rad) * cos($lat2 * $rad) * sin($dLon / 2) ** 2;
+
+            return 12742.0 * asin(min(1.0, sqrt($a)));
+        };
+
+        $sorted = array_values(array_unique(array_map('strtoupper', $eligibleIatas)));
+
+        usort($sorted, function (string $a, string $b) use ($targetIata, $requestedVibe, $destinationsMeta, $rulesByIata, $visaRank, $destAirports, $originLat, $originLon, $distanceKm): int {
+            if ($targetIata !== null) {
+                $aTarget = $a === $targetIata;
+                $bTarget = $b === $targetIata;
+                if ($aTarget !== $bTarget) {
+                    return $aTarget ? -1 : 1;
+                }
+            }
+
+            if ($requestedVibe !== null) {
+                $aVibe = in_array($requestedVibe, (array) ($destinationsMeta[$a]['vibes'] ?? []), true);
+                $bVibe = in_array($requestedVibe, (array) ($destinationsMeta[$b]['vibes'] ?? []), true);
+                if ($aVibe !== $bVibe) {
+                    return $aVibe ? -1 : 1;
+                }
+            }
+
+            $aVisa = $visaRank((string) ($rulesByIata[$a]['status'] ?? ''));
+            $bVisa = $visaRank((string) ($rulesByIata[$b]['status'] ?? ''));
+            if ($aVisa !== $bVisa) {
+                return $aVisa <=> $bVisa;
+            }
+
+            $aAp = $destAirports[$a] ?? null;
+            $bAp = $destAirports[$b] ?? null;
+            $aDist = $distanceKm($originLat, $originLon, $aAp?->lat, $aAp?->lon);
+            $bDist = $distanceKm($originLat, $originLon, $bAp?->lat, $bAp?->lon);
+
+            return $aDist <=> $bDist;
+        });
+
+        return $sorted;
     }
 
     /**
@@ -437,6 +548,7 @@ class TripSearchOrchestrator
             $notes = strtolower(implode(' ', $intent->notes));
 
             return match (true) {
+                str_contains($notes, 'quota paused') => 'gemini_quota_paused',
                 str_contains($notes, 'daily gemini') => 'gemini_daily_cap',
                 str_contains($notes, 'http ') => 'gemini_http_error',
                 str_contains($notes, 'key missing') => 'gemini_key_missing',

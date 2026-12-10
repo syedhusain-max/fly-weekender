@@ -25,21 +25,69 @@ class GeminiIntentParser implements IntentParserInterface
     /** Outcome of the last Gemini call, reported by /health. */
     public const STATUS_CACHE_KEY = 'travel:gemini:status';
 
+    /** Structured telemetry of the last Gemini call (HTTP status, model used, error). */
+    public const DETAILS_CACHE_KEY = 'travel:gemini:status_details';
+
+    /** Holds the unix timestamp at which the quota circuit breaker closes again. */
+    public const QUOTA_BREAKER_CACHE_KEY = 'travel:gemini:quota_paused_until';
+
+    public const QUOTA_PAUSED_NOTE = 'Gemini quota paused; used deterministic fallback.';
+
+    private const DEFAULT_QUOTA_PAUSE_SECONDS = 60;
+
     private const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+
+    private const DEFAULT_RETRY_MODEL = 'gemini-3.1-flash-lite';
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function healthStatus(): array
+    {
+        $hasKey = trim((string) config('travel.gemini.api_key', ''), " \t\n\r\0\x0B\"'") !== '';
+        $details = Cache::get(self::DETAILS_CACHE_KEY);
+
+        if (! $hasKey) {
+            return [
+                'status' => 'no_key',
+                'last_http_status' => null,
+                'model_used' => null,
+                'last_checked_at' => null,
+                'last_error' => null,
+            ];
+        }
+
+        return [
+            'status' => (string) Cache::get(self::STATUS_CACHE_KEY, 'not_called_yet'),
+            'last_http_status' => is_array($details) ? ($details['last_http_status'] ?? null) : null,
+            'model_used' => is_array($details) ? ($details['model_used'] ?? null) : null,
+            'last_checked_at' => is_array($details) ? ($details['last_checked_at'] ?? null) : null,
+            'last_error' => is_array($details) ? ($details['last_error'] ?? null) : null,
+        ];
+    }
 
     public static function dailyCallCount(): int
     {
         return (int) Cache::get(self::dailyCapCacheKey(), 0);
     }
 
+    /**
+     * When the Gemini quota breaker is open, the moment it closes; null when closed.
+     */
+    public static function quotaPausedUntil(): ?CarbonImmutable
+    {
+        $until = Cache::get(self::QUOTA_BREAKER_CACHE_KEY);
+        if (! is_numeric($until) || (int) $until <= now()->getTimestamp()) {
+            return null;
+        }
+
+        return CarbonImmutable::createFromTimestamp((int) $until);
+    }
+
     public function parse(string $rawQuery, array $defaults = []): SearchIntentDTO
     {
         $maxQueryLen = max(50, (int) config('travel.max_query_length', 500));
         $boundedQuery = mb_substr(trim($rawQuery), 0, $maxQueryLen);
-        $structured = $this->fallbackParser->parseCountrySearch($boundedQuery, $defaults);
-        if ($structured !== null) {
-            return $structured;
-        }
 
         $apiKey = trim((string) config('travel.gemini.api_key', ''), " \t\n\r\0\x0B\"'");
         if ($apiKey === '') {
@@ -48,7 +96,7 @@ class GeminiIntentParser implements IntentParserInterface
 
         $today = CarbonImmutable::today()->toDateString();
         $cacheParses = (bool) config('travel.gemini.cache_parses', true);
-        $parseCacheKey = 'travel:gemini:parse:v8:'.md5($today.'|'.strtolower($boundedQuery).'|'.json_encode($defaults));
+        $parseCacheKey = 'travel:gemini:parse:v9:'.md5($today.'|'.strtolower($boundedQuery).'|'.json_encode($defaults));
 
         if ($cacheParses) {
             $cached = Cache::get($parseCacheKey);
@@ -65,6 +113,12 @@ class GeminiIntentParser implements IntentParserInterface
             }
         }
 
+        if (self::quotaPausedUntil() !== null) {
+            $this->recordStatus('quota_paused');
+
+            return $this->fallbackWithReason($boundedQuery, $defaults, self::QUOTA_PAUSED_NOTE);
+        }
+
         $dailyCap = (int) config('travel.gemini.daily_call_cap', 50);
         $currentCalls = self::dailyCallCount();
         if ($dailyCap > 0 && $currentCalls >= $dailyCap) {
@@ -72,7 +126,8 @@ class GeminiIntentParser implements IntentParserInterface
         }
 
         $primaryModel = trim((string) config('travel.gemini.model', self::DEFAULT_MODEL), " \t\n\r\0\x0B\"'") ?: self::DEFAULT_MODEL;
-        $timeout = max(1, (int) config('travel.gemini.timeout', 3));
+        $retryModel = trim((string) config('travel.gemini.retry_model', self::DEFAULT_RETRY_MODEL), " \t\n\r\0\x0B\"'") ?: self::DEFAULT_RETRY_MODEL;
+        $timeout = max(1, (int) config('travel.gemini.timeout', 8));
         $maxTokens = max(256, (int) config('travel.gemini.max_output_tokens', 1024));
         $defaultOrigin = strtoupper(trim((string) ($defaults['origin_iata'] ?? 'DXB'))) ?: 'DXB';
         $defaultPassport = strtoupper(trim((string) ($defaults['passport_country'] ?? 'IN'))) ?: 'IN';
@@ -109,10 +164,9 @@ class GeminiIntentParser implements IntentParserInterface
                 ],
             ],
             'generationConfig' => array_filter([
-                'temperature' => 0.1,
                 'maxOutputTokens' => $maxTokens,
                 'responseMimeType' => 'application/json',
-                'thinkingConfig' => str_starts_with($primaryModel, 'gemini-2.5') ? ['thinkingBudget' => 0] : null,
+                'thinkingConfig' => $this->thinkingConfigFor($primaryModel),
                 'responseSchema' => [
                     'type' => 'OBJECT',
                     'properties' => [
@@ -151,27 +205,56 @@ class GeminiIntentParser implements IntentParserInterface
             ]),
         ];
 
+        $modelUsed = $primaryModel;
+
         try {
             $response = $this->postGenerateContent($apiKey, $primaryModel, $timeout, $requestBody);
 
-            // If a misconfigured/retired model name triggers HTTP 400/404, retry once with the known-good default model
-            if ($primaryModel !== self::DEFAULT_MODEL && in_array($response->status(), [400, 404], true)) {
+            // If primary model is missing/overloaded (404/503) or rejects schema/params (400 other than bad API key), retry once with verified retry model
+            $errorReason = (string) (collect((array) $response->json('error.details', []))->pluck('reason')->filter()->first() ?? '');
+            $shouldRetryModel = $retryModel !== $primaryModel
+                && $errorReason !== 'API_KEY_INVALID'
+                && in_array($response->status(), [400, 404, 503], true);
+
+            if ($shouldRetryModel) {
                 Log::warning('travel.gemini.model_retry', [
                     'primary_model' => $primaryModel,
-                    'retry_model' => self::DEFAULT_MODEL,
+                    'retry_model' => $retryModel,
                     'status' => $response->status(),
+                    'error_body' => mb_substr($response->body(), 0, 500),
                 ]);
                 $retryBody = $requestBody;
-                unset($retryBody['generationConfig']['thinkingConfig']);
-                $response = $this->postGenerateContent($apiKey, self::DEFAULT_MODEL, $timeout, $retryBody);
+                $retryThinking = $this->thinkingConfigFor($retryModel);
+                if ($retryThinking !== null) {
+                    $retryBody['generationConfig']['thinkingConfig'] = $retryThinking;
+                } else {
+                    unset($retryBody['generationConfig']['thinkingConfig']);
+                }
+                $modelUsed = $retryModel;
+                $response = $this->postGenerateContent($apiKey, $retryModel, $timeout, $retryBody);
             }
 
-            $this->recordStatus($this->responseStatus($response));
+            if ($response->status() === 429) {
+                $this->openQuotaBreaker($response);
+                $this->recordStatus('quota_paused', 429, $modelUsed, mb_substr($response->body(), 0, 500));
+                Log::warning('travel.gemini.quota_exceeded', [
+                    'model' => $modelUsed,
+                    'status' => 429,
+                    'paused_until' => self::quotaPausedUntil()?->toIso8601String(),
+                    'error' => mb_substr($response->body(), 0, 500),
+                ]);
+
+                return $this->fallbackWithReason($boundedQuery, $defaults, self::QUOTA_PAUSED_NOTE);
+            }
 
             if (! $response->successful()) {
+                $errBody = mb_substr($response->body(), 0, 500);
+                $publicCode = $this->responseStatus($response);
+                $this->recordStatus($publicCode, $response->status(), $modelUsed, $publicCode);
                 Log::warning('travel.gemini.failed', [
+                    'model' => $modelUsed,
                     'status' => $response->status(),
-                    'error' => mb_substr((string) $response->json('error.message', ''), 0, 500),
+                    'error_body' => $errBody,
                 ]);
 
                 return $this->fallbackWithReason(
@@ -181,17 +264,19 @@ class GeminiIntentParser implements IntentParserInterface
                 );
             }
 
+            $this->recordStatus('ok', $response->status(), $modelUsed, null);
+
             $payload = $response->json();
             $text = data_get($payload, 'candidates.0.content.parts.0.text');
             if (! is_string($text) || trim($text) === '') {
-                $this->recordStatus('empty_response');
+                $this->recordStatus('empty_response', $response->status(), $modelUsed, 'Empty text candidate');
 
                 return $this->fallbackWithReason($boundedQuery, $defaults, 'Empty Gemini response; used deterministic fallback.');
             }
 
             $decoded = json_decode($text, true);
             if (! is_array($decoded)) {
-                $this->recordStatus('invalid_json');
+                $this->recordStatus('invalid_json', $response->status(), $modelUsed, mb_substr($text, 0, 300));
 
                 return $this->fallbackWithReason($boundedQuery, $defaults, 'Invalid JSON from Gemini; used deterministic fallback.');
             }
@@ -238,16 +323,76 @@ class GeminiIntentParser implements IntentParserInterface
 
             return $dto;
         } catch (\Throwable $e) {
-            $this->recordStatus($e instanceof ConnectionException ? 'timeout_or_connection_error' : 'error');
-            Log::warning('travel.gemini.failed', ['error' => mb_substr($e->getMessage(), 0, 500)]);
+            $err = mb_substr($e->getMessage(), 0, 500);
+            $publicStatus = $e instanceof ConnectionException ? 'timeout_or_connection_error' : 'error';
+            $this->recordStatus($publicStatus, null, $modelUsed, $publicStatus);
+            Log::warning('travel.gemini.failed', [
+                'model' => $modelUsed,
+                'error' => $err,
+            ]);
 
             return $this->fallbackWithReason($boundedQuery, $defaults, 'Gemini timeout/error; used deterministic fallback.');
         }
     }
 
-    private function recordStatus(string $status): void
+    /**
+     * Pause Gemini calls until the quota resets: the next Pacific midnight for a per-day quota,
+     * otherwise the RetryInfo delay Google sent (default 60 seconds).
+     */
+    private function openQuotaBreaker(Response $response): void
     {
+        $details = collect((array) $response->json('error.details', []))->filter(static fn (mixed $detail): bool => is_array($detail));
+
+        $isDailyQuota = $details
+            ->flatMap(fn (array $detail): array => (array) ($detail['violations'] ?? []))
+            ->contains(fn (mixed $violation): bool => is_array($violation)
+                && str_contains((string) ($violation['quotaId'] ?? ''), 'PerDay'));
+
+        if ($isDailyQuota) {
+            $until = CarbonImmutable::now('America/Los_Angeles')->addDay()->startOfDay();
+        } else {
+            $retryDelay = (string) ($details->first(
+                fn (array $detail): bool => isset($detail['retryDelay'])
+            )['retryDelay'] ?? '');
+            $seconds = preg_match('/^(\d+(?:\.\d+)?)s$/', $retryDelay, $matches) === 1
+                ? (int) ceil((float) $matches[1])
+                : self::DEFAULT_QUOTA_PAUSE_SECONDS;
+            $until = CarbonImmutable::now()->addSeconds(max(1, $seconds));
+        }
+
+        Cache::put(self::QUOTA_BREAKER_CACHE_KEY, $until->getTimestamp(), $until);
+    }
+
+    private function recordStatus(
+        string $status,
+        ?int $httpStatus = null,
+        ?string $modelUsed = null,
+        ?string $error = null,
+    ): void {
         Cache::put(self::STATUS_CACHE_KEY, $status, now()->addDay());
+        Cache::put(self::DETAILS_CACHE_KEY, [
+            'status' => $status,
+            'last_http_status' => $httpStatus,
+            'model_used' => $modelUsed,
+            'last_checked_at' => CarbonImmutable::now()->toIso8601String(),
+            'last_error' => $error,
+        ], now()->addDay());
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    private function thinkingConfigFor(string $model): ?array
+    {
+        if (str_starts_with($model, 'gemini-3')) {
+            return ['thinkingLevel' => 'minimal'];
+        }
+
+        if (str_starts_with($model, 'gemini-2.5')) {
+            return ['thinkingBudget' => 0];
+        }
+
+        return null;
     }
 
     /**

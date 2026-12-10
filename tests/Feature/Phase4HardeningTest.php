@@ -65,26 +65,25 @@ class Phase4HardeningTest extends TestCase
         config()->set('travel.ai_parser', 'gemini');
         config()->set('travel.gemini.api_key', 'test-key');
         config()->set('travel.gemini.cache_parses', false);
-        config()->set('travel.flight_provider', 'travelpayouts');
-        config()->set('travel.travelpayouts.api_token', 'test-token');
+        config()->set('travel.flight_provider', 'duffel');
+        config()->set('travel.duffel.access_token', 'duffel_test_token');
 
         Http::fake([
             'generativelanguage.googleapis.com/*' => Http::response(['error' => 'down'], 500),
-            'api.travelpayouts.com/*' => Http::response(['error' => 'down'], 503),
+            'api.duffel.com/*' => Http::response(['errors' => [['message' => 'down']]], 503),
         ]);
 
         $response = $this->get('/?q='.urlencode('Dubai Indian passport 3 days 1500 AED'));
 
         $response->assertOk();
         $response->assertDontSee('Graceful Fallback');
-        $response->assertSee('No matching flights found for those exact filters');
+        $response->assertSee('No live price');
 
         $this->assertDatabaseHas('search_logs', [
             'parser_used' => 'rule_fallback',
-            'provider_used' => 'travelpayouts',
+            'provider_used' => 'none',
             'had_fallback' => 1,
             'error_code' => 'gemini_http_error',
-            'results_count' => 0,
         ]);
     }
 
@@ -106,7 +105,9 @@ class Phase4HardeningTest extends TestCase
         $this->assertTrue($intent->hadFallback);
         Http::assertSentCount(1);
         $this->getJson('/health')
-            ->assertJsonPath('gemini_status', 'http_400 API_KEY_INVALID')
+            ->assertJsonPath('gemini_status.status', 'http_400 API_KEY_INVALID')
+            ->assertJsonPath('gemini_status.last_http_status', 400)
+            ->assertJsonPath('gemini_status.model_used', 'gemini-3.5-flash-lite')
             ->assertDontSee('12345');
     }
 
@@ -120,7 +121,9 @@ class Phase4HardeningTest extends TestCase
         $intent = app(GeminiIntentParser::class)->parse('somewhere chill next weekend');
 
         $this->assertTrue($intent->hadFallback);
-        $this->getJson('/health')->assertJsonPath('gemini_status', 'timeout_or_connection_error');
+        $this->getJson('/health')
+            ->assertJsonPath('gemini_status.status', 'timeout_or_connection_error')
+            ->assertJsonPath('gemini_status.model_used', 'gemini-3.5-flash-lite');
     }
 
     public function test_database_backup_command_creates_and_prunes_sqlite_backups(): void
