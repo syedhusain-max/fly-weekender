@@ -823,6 +823,61 @@ html.dark #fw-results-map.leaflet-container {
     text-decoration: none;
 }
 
+/* Search loader: split-flap departures board (components/skipvisa-loader) */
+.fw-flap {
+    --flap-h: 3.25rem;
+    width: max-content;
+}
+.fw-flap__window {
+    height: var(--flap-h);
+    overflow: hidden;
+}
+.fw-flap__strip {
+    animation: fw-flap-cycle 9s steps(10) infinite;
+}
+.fw-flap__row {
+    display: flex;
+    gap: 0.3rem;
+    height: var(--flap-h);
+}
+.fw-flap__cell {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: var(--flap-h);
+    border-radius: 6px;
+    background: var(--fw-surface);
+    box-shadow: var(--shadow-border);
+    color: var(--fw-ink);
+    font-family: var(--font-mono);
+    font-size: 1.6rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+.fw-flap__cell::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1px;
+    background: var(--fw-canvas);
+}
+.fw-flap__pulse {
+    animation: fw-flap-pulse 1.2s ease-in-out infinite;
+}
+@keyframes fw-flap-cycle {
+    to { transform: translateY(calc(var(--flap-h) * -10)); }
+}
+@keyframes fw-flap-pulse {
+    50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fw-flap__strip,
+    .fw-flap__pulse {
+        animation: none !important;
+    }
+}
+
 [x-cloak] {
     display: none !important;
 }
